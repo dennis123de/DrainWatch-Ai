@@ -43,6 +43,7 @@ Copy-Item .env.example .env
 python -m pip install -e "./backend[dev]"
 python -m pip install -e "./geo[dev,spatial]"
 npm --prefix frontend install
+python -m pip install pre-commit
 pre-commit install
 ```
 
