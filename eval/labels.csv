@@ -1,0 +1,5 @@
+image_id,lat,lon,consensus_level,consensus_severity,blockage_type,notes,mock
+MOCK-001,6.4972,3.3521,severe,85,plastic,PLACEHOLDER row - replace with real DATA-01 labels,true
+MOCK-002,6.4945,3.3568,moderate,60,mixed,PLACEHOLDER row - replace with real DATA-01 labels,true
+MOCK-003,6.5021,3.3492,low,25,sediment,PLACEHOLDER row - replace with real DATA-01 labels,true
+MOCK-004,6.4988,3.3618,none,0,none,PLACEHOLDER row - replace with real DATA-01 labels,true

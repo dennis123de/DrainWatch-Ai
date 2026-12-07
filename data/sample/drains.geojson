@@ -1,0 +1,142 @@
+{
+  "type": "FeatureCollection",
+  "name": "MOCK_DRAINS_SAMPLE",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-001",
+        "name": "MOCK - Bode Thomas Junction Culvert",
+        "severity": 85,
+        "blockage_type": "plastic",
+        "confidence": 0.91,
+        "homes_exposed": 142,
+        "criticality": 0.92,
+        "catchment_id": "ZONE-A",
+        "status": "reported",
+        "last_report_at": "2026-12-06T14:20:00Z",
+        "mock": true
+      },
+      "geometry": { "type": "Point", "coordinates": [3.3521, 6.4972] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-002",
+        "name": "MOCK - Adeniran Ogunsanya Market Drain",
+        "severity": 72,
+        "blockage_type": "mixed",
+        "confidence": 0.86,
+        "homes_exposed": 118,
+        "criticality": 0.78,
+        "catchment_id": "ZONE-A",
+        "status": "reported",
+        "last_report_at": "2026-12-06T15:05:00Z",
+        "mock": true
+      },
+      "geometry": { "type": "Point", "coordinates": [3.3568, 6.4945] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-003",
+        "name": "MOCK - Ogunlana Drive Channel",
+        "severity": 64,
+        "blockage_type": "sediment",
+        "confidence": 0.82,
+        "homes_exposed": 88,
+        "criticality": 0.65,
+        "catchment_id": "ZONE-B",
+        "status": "scheduled",
+        "last_report_at": "2026-12-06T11:40:00Z",
+        "mock": true
+      },
+      "geometry": { "type": "Point", "coordinates": [3.3492, 6.5021] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-004",
+        "name": "MOCK - Lawanson Bus Stop Inlet",
+        "severity": 90,
+        "blockage_type": "plastic",
+        "confidence": 0.94,
+        "homes_exposed": 165,
+        "criticality": 0.98,
+        "catchment_id": "ZONE-B",
+        "status": "reported",
+        "last_report_at": "2026-12-06T16:10:00Z",
+        "mock": true
+      },
+      "geometry": { "type": "Point", "coordinates": [3.3445, 6.5068] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-005",
+        "name": "MOCK - Akerele Street Outfall",
+        "severity": 45,
+        "blockage_type": "vegetation",
+        "confidence": 0.79,
+        "homes_exposed": 54,
+        "criticality": 0.44,
+        "catchment_id": "ZONE-C",
+        "status": "reported",
+        "last_report_at": "2026-12-06T09:15:00Z",
+        "mock": true
+      },
+      "geometry": { "type": "Point", "coordinates": [3.3595, 6.5042] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-006",
+        "name": "MOCK - Randle Avenue Grate",
+        "severity": 20,
+        "blockage_type": "sediment",
+        "confidence": 0.88,
+        "homes_exposed": 38,
+        "criticality": 0.31,
+        "catchment_id": "ZONE-C",
+        "status": "cleared",
+        "last_report_at": "2026-12-05T17:30:00Z",
+        "mock": true
+      },
+      "geometry": { "type": "Point", "coordinates": [3.3618, 6.4988] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-007",
+        "name": "MOCK - Shitta Roundabout Culvert",
+        "severity": 78,
+        "blockage_type": "mixed",
+        "confidence": 0.84,
+        "homes_exposed": 130,
+        "criticality": 0.85,
+        "catchment_id": "ZONE-A",
+        "status": "reported",
+        "last_report_at": "2026-12-06T13:50:00Z",
+        "mock": true
+      },
+      "geometry": { "type": "Point", "coordinates": [3.3542, 6.4998] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-008",
+        "name": "MOCK - Itire Road Side Drain",
+        "severity": 55,
+        "blockage_type": "plastic",
+        "confidence": 0.76,
+        "homes_exposed": 72,
+        "criticality": 0.56,
+        "catchment_id": "ZONE-B",
+        "status": "unverified",
+        "last_report_at": "2026-12-06T12:00:00Z",
+        "mock": true
+      },
+      "geometry": { "type": "Point", "coordinates": [3.3468, 6.5005] }
+    }
+  ]
+}

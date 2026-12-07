@@ -1,0 +1,784 @@
+{
+  "labels": [
+    { "name": "area:geo", "color": "0e8a16", "description": "Geospatial pipeline, DEM, catchments" },
+    { "name": "area:ai", "color": "5319e7", "description": "Vision severity scoring and evaluation" },
+    { "name": "area:backend", "color": "1d76db", "description": "FastAPI, SQLite, risk engine, optimiser" },
+    { "name": "area:frontend", "color": "0075ca", "description": "React, Vite, Tailwind, Leaflet UI" },
+    { "name": "area:data", "color": "fbca04", "description": "Field photos, labels, drain/flood datasets" },
+    { "name": "area:devops", "color": "cfd3d7", "description": "Repo setup, CI, deployment, releases" },
+    { "name": "area:validation", "color": "d93f0b", "description": "Historical flood backtesting" },
+    { "name": "area:demo", "color": "e99695", "description": "Demo flow, pitch, video, QA" },
+    { "name": "area:docs", "color": "fef2c0", "description": "Documentation and agreements" },
+    { "name": "role:geo", "color": "c2e0c6", "description": "Suggested role: Geo Lead" },
+    { "name": "role:ai", "color": "d4c5f9", "description": "Suggested role: AI Lead" },
+    { "name": "role:backend", "color": "bfdadc", "description": "Suggested role: Backend Lead" },
+    { "name": "role:frontend", "color": "c5def5", "description": "Suggested role: Frontend Lead" },
+    { "name": "role:product", "color": "f9d0c4", "description": "Suggested role: Product / Field Lead" },
+    { "name": "type:feature", "color": "a2eeef", "description": "New capability" },
+    { "name": "type:chore", "color": "ededed", "description": "Setup, ops, QA, or maintenance" },
+    { "name": "type:research", "color": "d876e3", "description": "Investigation or data gathering" },
+    { "name": "type:bug", "color": "d73a4a", "description": "Something is broken" },
+    { "name": "type:docs", "color": "0075ca", "description": "Documentation or pitch deck" },
+    { "name": "priority:must", "color": "b60205", "description": "Must-build for hackathon submission" },
+    { "name": "priority:should", "color": "fbca04", "description": "Important polish/hardening" },
+    { "name": "priority:stretch", "color": "0e8a16", "description": "Only if ahead before Day 2 freeze" },
+    { "name": "risk:high", "color": "b60205", "description": "High schedule or technical risk" },
+    { "name": "status:blocked", "color": "000000", "description": "Blocked by dependency or external factor" },
+    { "name": "gate", "color": "e11d48", "description": "Decision or freeze gate" },
+    { "name": "size:S", "color": "ededed", "description": "Up to 2 hours" },
+    { "name": "size:M", "color": "d4c5f9", "description": "Up to half a day" },
+    { "name": "size:L", "color": "fbca04", "description": "Up to a day" }
+  ],
+  "milestones": [
+    {
+      "title": "M0 Setup (tonight, before Day 1)",
+      "description": "Environment, repo, API contract freeze, and AOI selection before Build Day 1."
+    },
+    {
+      "title": "M1 Build Day 1",
+      "description": "Core ingestion, DEM/catchments, photo collection, vision scoring, and initial UI."
+    },
+    {
+      "title": "M2 Build Day 2 (feature freeze at end of day)",
+      "description": "Criticality, real geo integration, crew optimiser, simulator, backtest, and pitch draft. Feature freeze at end of day."
+    },
+    {
+      "title": "M3 Day 3: test, polish, submit",
+      "description": "Feature freeze active: bug fixes, cross-device QA, failure drills, backup video, and submission only."
+    },
+    {
+      "title": "Stretch (only if ahead; never on Day 3)",
+      "description": "Optional enhancements only if all M1/M2 must-builds are solid before Day 2 freeze."
+    }
+  ],
+  "issues": [
+    {
+      "id": "SETUP-01",
+      "title": "SETUP-01: Everyone runs the scaffold and the geo toolchain works on every machine",
+      "milestone": "M0 Setup (tonight, before Day 1)",
+      "labels": ["area:devops", "type:chore", "priority:must", "risk:high", "role:backend", "size:M"],
+      "role": "backend",
+      "size": "M",
+      "context": "Every teammate needs a working local dev environment before Build Day 1 starts so nobody loses hours on setup.",
+      "tasks": [
+        "Clone repo, copy `.env.example` to `.env`, run `make install`, `make dev`, and `make test`",
+        "Verify GDAL/rasterio works on each machine or verify the Docker image for `geo/`",
+        "Enable pre-commit hooks (`pre-commit install`)"
+      ],
+      "ac": [
+        "Each team member confirms working setup in issue comments",
+        "Any setup fixes are documented in `README.md` or `data/README.md`"
+      ],
+      "deps": []
+    },
+    {
+      "id": "SETUP-02",
+      "title": "SETUP-02: Repo settings, API keys and hello-world deployment",
+      "milestone": "M0 Setup (tonight, before Day 1)",
+      "labels": ["area:devops", "type:chore", "priority:must", "role:backend", "size:M"],
+      "role": "backend",
+      "size": "M",
+      "context": "We need public URLs early so field testing and phone demos work on mobile data.",
+      "tasks": [
+        "Protect `main` (CI must pass; reviews optional so small PRs merge fast)",
+        "Share vision-provider API key via password manager with a budget cap",
+        "Deploy hello-world backend and frontend on free-tier hosting with CORS and env vars"
+      ],
+      "ac": [
+        "Public URLs load and respond from a phone on mobile data",
+        "Every teammate can run real vision scoring locally"
+      ],
+      "deps": []
+    },
+    {
+      "id": "SETUP-03",
+      "title": "SETUP-03: Freeze the API contract and data model (30-minute review)",
+      "milestone": "M0 Setup (tonight, before Day 1)",
+      "labels": ["area:docs", "type:chore", "priority:must", "gate", "role:backend", "size:S"],
+      "role": "backend",
+      "size": "S",
+      "context": "Freezing the contract early lets frontend, backend, AI, and geo work in parallel without integration surprises.",
+      "tasks": [
+        "Review `docs/API_CONTRACT.md` and `docs/DATA_MODEL.md` as a team (30 minutes)"
+      ],
+      "ac": [
+        "All roles approve `docs/API_CONTRACT.md` and `docs/DATA_MODEL.md`",
+        "Any later schema/contract changes require a dedicated issue"
+      ],
+      "deps": []
+    },
+    {
+      "id": "SETUP-04",
+      "title": "SETUP-04: Task board and working agreements for a 3-day sprint",
+      "milestone": "M0 Setup (tonight, before Day 1)",
+      "labels": ["area:devops", "type:chore", "priority:should", "role:product", "size:S"],
+      "role": "product",
+      "size": "S",
+      "context": "Clear sprint cadence keeps a 3-day hackathon focused and prevents Day 3 scope creep.",
+      "tasks": [
+        "Set up GitHub Project board (if token allows)",
+        "Agree on two short syncs per day, merge-fast rules, Day 2 feature freeze, and definition of done"
+      ],
+      "ac": [
+        "Working agreements are recorded in `CONTRIBUTING.md`"
+      ],
+      "deps": []
+    },
+    {
+      "id": "GEO-01",
+      "title": "GEO-01: Choose the AOI (one catchment) and record the decision",
+      "milestone": "M0 Setup (tonight, before Day 1)",
+      "labels": ["area:geo", "type:research", "priority:must", "gate", "role:geo", "size:M"],
+      "role": "geo",
+      "size": "M",
+      "context": "Focusing on ONE Lagos catchment makes the demo deep and believable rather than citywide and shallow.",
+      "tasks": [
+        "Time-box to 1 hour: evaluate candidate catchments against known flood history, relief, building coverage, and foot-accessible drains (a few hundred to a few thousand buildings)",
+        "Pick the first candidate that meets the criteria (do not over-optimise)",
+        "Commit `geo/aoi/aoi.geojson` and record the decision in `docs/DATA_SOURCES.md`"
+      ],
+      "ac": [
+        "Decision and rationale documented in `docs/DATA_SOURCES.md`",
+        "`geo/aoi/aoi.geojson` committed"
+      ],
+      "deps": []
+    },
+    {
+      "id": "GEO-02",
+      "title": "GEO-02: Download and clip the DEM and building footprints for the AOI",
+      "milestone": "M1 Build Day 1",
+      "labels": ["area:geo", "area:data", "type:chore", "priority:must", "role:geo", "size:M"],
+      "role": "geo",
+      "size": "M",
+      "context": "We need clipped terrain and building footprints for the chosen AOI before computing catchments and exposure.",
+      "tasks": [
+        "Implement `geo fetch-dem` to download and clip DEM to `aoi.geojson`",
+        "Implement `geo fetch-buildings` to fetch and clip Google/Microsoft building footprints",
+        "Record exact URLs and licences in `docs/DATA_SOURCES.md`"
+      ],
+      "ac": [
+        "Reproducible via `geo fetch-dem` and `geo fetch-buildings`",
+        "Sources and licences recorded; large raw/processed files are NOT committed"
+      ],
+      "deps": ["GEO-01"]
+    },
+    {
+      "id": "GEO-03",
+      "title": "GEO-03: Flow direction, accumulation and catchments, with a go/no-go by midday",
+      "milestone": "M1 Build Day 1",
+      "labels": ["area:geo", "type:feature", "priority:must", "gate", "risk:high", "role:geo", "size:L"],
+      "role": "geo",
+      "size": "L",
+      "context": "Lagos terrain is very flat, so DEM flow routing must be QA'd early with a hard midday fallback gate.",
+      "tasks": [
+        "Handle flat terrain (fill depressions, resolve flats), map streams, and delineate catchments",
+        "Overlay catchments on satellite imagery and buildings for QA",
+        "If flow routing looks wrong by midday, switch immediately to fallback: hand-traced channels or OSM waterways with distance-to-channel + relative elevation as exposure proxy (document in `docs/LIMITATIONS.md`)"
+      ],
+      "ac": [
+        "Go/no-go decision posted in issue comments with QA screenshots",
+        "One working exposure method ready by end of Day 1"
+      ],
+      "deps": ["GEO-02"]
+    },
+    {
+      "id": "GEO-04",
+      "title": "GEO-04: Seed the drain layer (drains.geojson) for the AOI",
+      "milestone": "M1 Build Day 1",
+      "labels": ["area:geo", "area:data", "type:feature", "priority:must", "role:geo", "size:L"],
+      "role": "geo",
+      "size": "L",
+      "context": "OpenStreetMap rarely maps urban micro-drains, so we need a seeded layer of real drains in our AOI.",
+      "tasks": [
+        "Extract drain/culvert points from OSM, street imagery, satellite, and on-foot survey",
+        "Assign stable IDs, coordinates, landmark names, and source attributes"
+      ],
+      "ac": [
+        "At least 30 real drains (target 40–60) with coordinates, landmark name, and source",
+        "No `mock` flags on real AOI drains"
+      ],
+      "deps": ["GEO-01"]
+    },
+    {
+      "id": "DATA-01",
+      "title": "DATA-01: Collect 30+ real drain photos with GPS and label their severity",
+      "milestone": "M1 Build Day 1",
+      "labels": ["area:data", "area:ai", "type:chore", "priority:must", "role:product", "size:L"],
+      "role": "product",
+      "size": "L",
+      "context": "We need real local drain photos for vision prompt evaluation and demo realism.",
+      "tasks": [
+        "Collect 30+ drain photos across varied severity and lighting (safety first; no faces, number plates, or private compounds)",
+        "Have two people independently label each photo on the 4-level scale and settle disagreements"
+      ],
+      "ac": [
+        "Photos + GPS stored in a shared drive (never committed raw to git)",
+        "`eval/labels.csv` committed"
+      ],
+      "deps": []
+    },
+    {
+      "id": "DATA-02",
+      "title": "DATA-02: Pick one documented Lagos flood event and gather evidence of affected areas",
+      "milestone": "M1 Build Day 1",
+      "labels": ["area:validation", "area:data", "type:research", "priority:must", "role:product", "size:M"],
+      "role": "product",
+      "size": "M",
+      "context": "Ground-truth flood evidence lets us run a credible backtest in VAL-01.",
+      "tasks": [
+        "Select one documented Lagos flood event and gather date, rainfall, and affected street/area citations",
+        "Build a table of affected areas inside or near the AOI (flag if nothing overlaps and propose a nearby alternative)"
+      ],
+      "ac": [
+        "`validation/README.md` contains date, rainfall, citations, and affected-areas table"
+      ],
+      "deps": []
+    },
+    {
+      "id": "AI-01",
+      "title": "AI-01: Severity schema, vision prompt, structured call, and offline/mock mode",
+      "milestone": "M1 Build Day 1",
+      "labels": ["area:ai", "type:feature", "priority:must", "role:ai", "size:L"],
+      "role": "ai",
+      "size": "L",
+      "context": "The vision service must return reliable structured JSON quickly and work offline in demo mode.",
+      "tasks": [
+        "Define 0–100 + 4-level rubric, blockage types, `confidence`, `reason`, and `needs_review`",
+        "Implement external vision provider with image resizing, JSON-schema output, retries, and timeouts",
+        "Cache by image hash and ship precomputed results for seeded photos via `DEMO_MODE`"
+      ],
+      "ac": [
+        "Valid schema on 20 of 20 test runs",
+        "Typical response under 5 seconds",
+        "App works with no internet in `DEMO_MODE=mock`"
+      ],
+      "deps": ["SETUP-02"]
+    },
+    {
+      "id": "BE-01",
+      "title": "BE-01: Database models, seed script and rainfall service",
+      "milestone": "M1 Build Day 1",
+      "labels": ["area:backend", "type:feature", "priority:must", "role:backend", "size:L"],
+      "role": "backend",
+      "size": "L",
+      "context": "Backend persistence and live rainfall fetching power the risk index and API endpoints.",
+      "tasks": [
+        "Verify SQLite models (`Drain`, `Report`, `CleanupJob`, `Crew`, `RainfallSnapshot`) and seed script",
+        "Implement Open-Meteo hourly forecast with caching and fallback to last cache or scripted values in `DEMO_MODE`"
+      ],
+      "ac": [
+        "Seeding works cleanly",
+        "`/api/rainfall` returns real Open-Meteo data when online",
+        "An Open-Meteo API failure never crashes the app"
+      ],
+      "deps": ["SETUP-03"]
+    },
+    {
+      "id": "BE-02",
+      "title": "BE-02: POST /api/reports: upload, EXIF GPS, vision call, match to nearest drain",
+      "milestone": "M1 Build Day 1",
+      "labels": ["area:backend", "type:feature", "priority:must", "role:backend", "size:L"],
+      "role": "backend",
+      "size": "L",
+      "context": "Live photo reporting is the core interactive loop of the product and demo.",
+      "tasks": [
+        "Handle photo upload, EXIF GPS extraction, and manual lat/lon fallback",
+        "Call `VisionProvider.score()`, match to nearest drain within configurable radius, merge repeat reports, flag unmatched as candidate new drain"
+      ],
+      "ac": [
+        "Photo to stored report to updated drain rank completes in under 8 seconds"
+      ],
+      "deps": ["BE-01", "AI-01"]
+    },
+    {
+      "id": "BE-03",
+      "title": "BE-03: Risk engine and ranked drains/zones endpoints",
+      "milestone": "M1 Build Day 1",
+      "labels": ["area:backend", "type:feature", "priority:must", "role:backend", "size:L"],
+      "role": "backend",
+      "size": "L",
+      "context": "Drains and zones must be ranked transparently using the heuristic risk formula in `docs/RISK_MODEL.md`.",
+      "tasks": [
+        "Implement risk formula with constants in `config.py` and explainable `risk_breakdown`",
+        "Expose `/api/drains?sort=risk` and `/api/zones` on mock geo data until real data arrives",
+        "Add unit tests for zero severity and no rain"
+      ],
+      "ac": [
+        "All risk unit tests pass",
+        "Drain ranking updates correctly after a new report"
+      ],
+      "deps": ["SETUP-03"]
+    },
+    {
+      "id": "FE-01",
+      "title": "FE-01: App shell and Map view (risk-coloured drains, zone layer, legend, popups)",
+      "milestone": "M1 Build Day 1",
+      "labels": ["area:frontend", "type:feature", "priority:must", "role:frontend", "size:L"],
+      "role": "frontend",
+      "size": "L",
+      "context": "The map is the primary view for city teams and judges.",
+      "tasks": [
+        "Build mobile-first 360px shell with bottom navigation",
+        "Render risk-coloured drain markers, zone polygons, legend, and popups (severity, homes exposed, rain factor, risk)"
+      ],
+      "ac": [
+        "Mobile-first layout works cleanly at 360px",
+        "Smooth rendering with 100+ markers"
+      ],
+      "deps": []
+    },
+    {
+      "id": "FE-02",
+      "title": "FE-02: Mobile report flow (camera/upload, location, result screen)",
+      "milestone": "M1 Build Day 1",
+      "labels": ["area:frontend", "type:feature", "priority:must", "role:frontend", "size:L"],
+      "role": "frontend",
+      "size": "L",
+      "context": "Judges and field users need a fast, reliable mobile camera upload flow.",
+      "tasks": [
+        "Implement camera/file upload, GPS permission handling with manual pin/lat-lon fallback, loading state",
+        "Display result card with severity, reason, and updated rank"
+      ],
+      "ac": [
+        "Works end-to-end on iOS Safari and Android Chrome"
+      ],
+      "deps": []
+    },
+    {
+      "id": "GEO-05",
+      "title": "GEO-05: Per-drain criticality and zone risk layer",
+      "milestone": "M2 Build Day 2 (feature freeze at end of day)",
+      "labels": ["area:geo", "type:feature", "priority:must", "role:geo", "size:L"],
+      "role": "geo",
+      "size": "L",
+      "context": "Criticality distinguishes a drain upstream of 150 homes from one in an empty lot.",
+      "tasks": [
+        "Count buildings downstream and below relative-elevation threshold; normalise to `[0,1]` `criticality`",
+        "Export `drains.geojson` and `zones.geojson` with catchment IDs",
+        "Document method in `docs/RISK_MODEL.md` and run a quick sensitivity check (vary smoothing/threshold)"
+      ],
+      "ac": [
+        "Every drain has `homes_exposed` and `criticality`",
+        "Short stability note states what we can and cannot claim"
+      ],
+      "deps": ["GEO-02", "GEO-03", "GEO-04"]
+    },
+    {
+      "id": "BE-04",
+      "title": "BE-04: Load real geo outputs into the backend and replace mocks",
+      "milestone": "M2 Build Day 2 (feature freeze at end of day)",
+      "labels": ["area:backend", "area:geo", "type:feature", "priority:must", "role:backend", "size:M"],
+      "role": "backend",
+      "size": "M",
+      "context": "Switch `/api/drains` and `/api/zones` from Day 0 sample mocks to real AOI data.",
+      "tasks": [
+        "Load `data/processed/drains.geojson` and `zones.geojson` via `geo_loader` when `DEMO_MODE != mock`"
+      ],
+      "ac": [
+        "`/api/drains` and `/api/zones` serve real AOI data",
+        "Sample mocks are only used when `DEMO_MODE=mock`"
+      ],
+      "deps": ["GEO-05", "BE-03"]
+    },
+    {
+      "id": "AI-02",
+      "title": "AI-02: Evaluate scoring on the labelled set; low-confidence and bad-image handling",
+      "milestone": "M2 Build Day 2 (feature freeze at end of day)",
+      "labels": ["area:ai", "type:research", "priority:must", "role:ai", "size:L"],
+      "role": "ai",
+      "size": "L",
+      "context": "We must measure vision agreement against human labels and handle bad photos safely.",
+      "tasks": [
+        "Run `eval/run_eval.py` against `eval/labels.csv`, build confusion matrix, iterate on prompt",
+        "Detect not-a-drain, too dark/blurry, or multiple drains and flag `needs_review`",
+        "Freeze the vision prompt"
+      ],
+      "ac": [
+        "Honest results table and failure examples recorded in `eval/README.md`",
+        "Bad images never produce a confident wrong score"
+      ],
+      "deps": ["AI-01", "DATA-01"]
+    },
+    {
+      "id": "BE-05",
+      "title": "BE-05: Crew optimiser",
+      "milestone": "M2 Build Day 2 (feature freeze at end of day)",
+      "labels": ["area:backend", "type:feature", "priority:must", "role:backend", "size:L"],
+      "role": "backend",
+      "size": "L",
+      "context": "Given N crews and H hours, the optimiser recommends which drains to clear and in what order.",
+      "tasks": [
+        "Implement greedy value-per-minute assignment with travel time and nearest-neighbour ordering (OR-Tools optional)",
+        "Return ordered route per crew, unscheduled list, and assumptions; test 0 crews and tiny time budgets"
+      ],
+      "ac": [
+        "Completes in under 1 second for 100 drains",
+        "Different inputs yield sensible, different plans",
+        "Edge-case unit tests pass"
+      ],
+      "deps": ["BE-03", "BE-04"]
+    },
+    {
+      "id": "BE-06",
+      "title": "BE-06: Simulation, cleanup jobs and impact endpoints",
+      "milestone": "M2 Build Day 2 (feature freeze at end of day)",
+      "labels": ["area:backend", "type:feature", "priority:must", "role:backend", "size:L"],
+      "role": "backend",
+      "size": "L",
+      "context": "Powers the what-if rainfall simulator, crew completion flow, and impact summary.",
+      "tasks": [
+        "Ensure `/api/simulate` returns `zones_before` and `zones_after` for given rainfall and cleaned drains",
+        "Ensure cleanups can be created, scheduled, and completed (lowering drain risk)",
+        "Ensure `/api/impact` returns drains cleared, homes protected (estimate), and waste removed (estimate) with assumptions"
+      ],
+      "ac": [
+        "All endpoints are schema-valid and explicitly labelled as heuristic estimates"
+      ],
+      "deps": ["BE-03", "BE-05"]
+    },
+    {
+      "id": "FE-03",
+      "title": "FE-03: Ranked list, drain detail (why ranked here) and crew planner UI",
+      "milestone": "M2 Build Day 2 (feature freeze at end of day)",
+      "labels": ["area:frontend", "type:feature", "priority:must", "role:frontend", "size:L"],
+      "role": "frontend",
+      "size": "L",
+      "context": "Operators need to understand why a drain is prioritised and dispatch crews along the optimised route.",
+      "tasks": [
+        "Build sortable drain list and drain detail drawer/view showing severity, exposure, rainfall breakdown, and photo",
+        "Build crew planner form (crews, hours) showing ordered stops, per-crew route on map, and estimated homes protected"
+      ],
+      "ac": [
+        "Sortable list, explainable detail view, and interactive crew route map work on mobile and desktop"
+      ],
+      "deps": ["BE-03", "BE-05"]
+    },
+    {
+      "id": "FE-04",
+      "title": "FE-04: What-if simulator and impact panel",
+      "milestone": "M2 Build Day 2 (feature freeze at end of day)",
+      "labels": ["area:frontend", "type:feature", "priority:must", "role:frontend", "size:L"],
+      "role": "frontend",
+      "size": "L",
+      "context": "The rainfall slider + cleanup toggle is the demo's visual 'wow' moment.",
+      "tasks": [
+        "Build rainfall slider, with/without cleanup toggle, and one-line change summary",
+        "Label all impact tiles as heuristic estimates with an assumptions tooltip"
+      ],
+      "ac": [
+        "Slider and toggle smoothly update zone risks and summary",
+        "Estimates and assumptions clearly labelled"
+      ],
+      "deps": ["BE-06"]
+    },
+    {
+      "id": "FE-05",
+      "title": "FE-05: Loading, error and demo-mode fallback, plus QR and short link",
+      "milestone": "M2 Build Day 2 (feature freeze at end of day)",
+      "labels": ["area:frontend", "area:demo", "type:feature", "priority:must", "role:frontend", "size:M"],
+      "role": "frontend",
+      "size": "M",
+      "context": "Live demos fail when Wi-Fi drops; graceful fallback and a scannable QR code keep the demo resilient.",
+      "tasks": [
+        "Add loading/error states and automatic fallback to cached demo data with a 'Demo data' badge",
+        "Generate QR code and short link pointing to `/report` on the deployed frontend"
+      ],
+      "ac": [
+        "No blank screens even if the backend is offline",
+        "Scanning the QR opens the report page on a phone"
+      ],
+      "deps": ["SETUP-02"]
+    },
+    {
+      "id": "VAL-01",
+      "title": "VAL-01: Backtest: design, run, one figure and one slide",
+      "milestone": "M2 Build Day 2 (feature freeze at end of day)",
+      "labels": ["area:validation", "type:feature", "priority:must", "role:geo", "size:L"],
+      "role": "geo",
+      "size": "L",
+      "context": "Comparing top-risk zones against a documented flood event shows our heuristic aligns with real-world flooding.",
+      "tasks": [
+        "Write the backtest method in `validation/README.md` before inspecting results",
+        "Compare top-risk zones with documented flooded areas against a random baseline",
+        "Produce one clear map/figure and one pitch slide framed as 'consistent with' (no claimed accuracy %)"
+      ],
+      "ac": [
+        "Map and metric with random baseline and honest limitations",
+        "No claimed statistical accuracy percentage"
+      ],
+      "deps": ["DATA-02", "GEO-05"]
+    },
+    {
+      "id": "DEMO-01",
+      "title": "DEMO-01: Pitch deck first draft",
+      "milestone": "M2 Build Day 2 (feature freeze at end of day)",
+      "labels": ["area:demo", "type:docs", "priority:must", "role:product", "size:M"],
+      "role": "product",
+      "size": "M",
+      "context": "Having a complete draft deck by Day 2 freeze leaves Day 3 for polish and rehearsal.",
+      "tasks": [
+        "Draft slides covering problem, solution, why > classifier, demo & validation placeholders, honest limits, and impact"
+      ],
+      "ac": [
+        "Draft exists in shared deck by end of Day 2 and matches `docs/PITCH_OUTLINE.md`"
+      ],
+      "deps": ["DATA-02"]
+    },
+    {
+      "id": "RELEASE-01",
+      "title": "RELEASE-01: Feature freeze, tag the demo build and triage bugs",
+      "milestone": "M3 Day 3: test, polish, submit",
+      "labels": ["area:devops", "type:chore", "priority:must", "gate", "role:product", "size:S"],
+      "role": "product",
+      "size": "S",
+      "context": "Strict Day 3 feature freeze prevents last-minute regressions before judging.",
+      "tasks": [
+        "Enforce feature freeze at start of Day 3 and tag `v0.1-demo`",
+        "Triage open bugs by demo impact"
+      ],
+      "ac": [
+        "Only bug fixes merge after `v0.1-demo`; each fix links to a bug issue"
+      ],
+      "deps": []
+    },
+    {
+      "id": "QA-01",
+      "title": "QA-01: End-to-end test of the demo flow, cross-device and low-bandwidth",
+      "milestone": "M3 Day 3: test, polish, submit",
+      "labels": ["area:demo", "type:chore", "priority:must", "role:product", "size:M"],
+      "role": "product",
+      "size": "M",
+      "context": "Verify the full demo script works on real phones under throttled network conditions.",
+      "tasks": [
+        "Run photo -> score -> map re-rank -> plan -> simulator on iPhone Safari, Android Chrome, and laptop with throttled network",
+        "File any failures as bug issues"
+      ],
+      "ac": [
+        "Scripted QA checklist passes across all target devices"
+      ],
+      "deps": ["RELEASE-01"]
+    },
+    {
+      "id": "QA-02",
+      "title": "QA-02: Failure drills, performance and reset-demo",
+      "milestone": "M3 Day 3: test, polish, submit",
+      "labels": ["area:demo", "type:chore", "priority:must", "role:backend", "size:M"],
+      "role": "backend",
+      "size": "M",
+      "context": "Practice recovering from Wi-Fi loss, API errors, and messy demo state in seconds.",
+      "tasks": [
+        "Drill: no Wi-Fi, vision API down, database reset",
+        "Verify photo-to-result < 5s and map load < 3s on mobile data",
+        "Update `docs/RUNBOOK.md` with symptom + one-step recovery for each failure"
+      ],
+      "ac": [
+        "`make reset-demo` restores a clean seeded state in under 1 minute"
+      ],
+      "deps": ["AI-01"]
+    },
+    {
+      "id": "BE-07",
+      "title": "BE-07: Hardening: upload validation, rate limiting, privacy, contract tests",
+      "milestone": "M3 Day 3: test, polish, submit",
+      "labels": ["area:backend", "type:chore", "priority:should", "role:backend", "size:M"],
+      "role": "backend",
+      "size": "M",
+      "context": "Basic hardening protects the public demo endpoint and documents photo/EXIF privacy.",
+      "tasks": [
+        "Reject non-images and oversize files; add per-IP rate limiting",
+        "Document privacy (no personal data, faces/plates, EXIF retention)",
+        "Verify contract tests for every endpoint and `/docs` OpenAPI"
+      ],
+      "ac": [
+        "All contract and hardening tests pass in CI"
+      ],
+      "deps": []
+    },
+    {
+      "id": "FE-06",
+      "title": "FE-06: Responsive, accessibility and visual polish with basic branding",
+      "milestone": "M3 Day 3: test, polish, submit",
+      "labels": ["area:frontend", "type:chore", "priority:should", "role:frontend", "size:M"],
+      "role": "frontend",
+      "size": "M",
+      "context": "Consistent colours, accessible contrast, and clean 360px/projector layouts make the demo look sharp.",
+      "tasks": [
+        "Verify colour-blind-safe risk palette, touch targets, and zero layout breaks at 360px and projector resolution",
+        "Align logo, colours, and favicon across app, deck, and README"
+      ],
+      "ac": [
+        "No layout breaks at 360px or projector resolution"
+      ],
+      "deps": []
+    },
+    {
+      "id": "VAL-02",
+      "title": "VAL-02: Finalise the limitations and assumptions document",
+      "milestone": "M3 Day 3: test, polish, submit",
+      "labels": ["area:docs", "type:docs", "priority:must", "role:geo", "size:S"],
+      "role": "geo",
+      "size": "S",
+      "context": "Judges respect teams that state exact assumptions and limits clearly.",
+      "tasks": [
+        "Update `docs/LIMITATIONS.md` to match what was actually built (including whether the fallback exposure method was used)"
+      ],
+      "ac": [
+        "`docs/LIMITATIONS.md` accurately reflects the final shipped build"
+      ],
+      "deps": ["VAL-01"]
+    },
+    {
+      "id": "DEMO-02",
+      "title": "DEMO-02: Final demo script, roles and judge Q&A",
+      "milestone": "M3 Day 3: test, polish, submit",
+      "labels": ["area:demo", "type:docs", "priority:must", "role:product", "size:S"],
+      "role": "product",
+      "size": "S",
+      "context": "Tight choreography and crisp Q&A answers win 3-minute hackathon pitches.",
+      "tasks": [
+        "Finalise `docs/DEMO_SCRIPT.md` with exact timings, speaker/clicker roles, and step fallbacks",
+        "Finalise `docs/JUDGE_QA.md` for all core judge questions"
+      ],
+      "ac": [
+        "`docs/DEMO_SCRIPT.md` and `docs/JUDGE_QA.md` reviewed by the whole team"
+      ],
+      "deps": []
+    },
+    {
+      "id": "DEMO-03",
+      "title": "DEMO-03: Finalise the pitch deck with validation, business model and roadmap slides",
+      "milestone": "M3 Day 3: test, polish, submit",
+      "labels": ["area:demo", "type:docs", "priority:must", "role:product", "size:L"],
+      "role": "product",
+      "size": "L",
+      "context": "Complete the pitch deck with live screenshots, validation results, business model, and no-code roadmap.",
+      "tasks": [
+        "Add validation slide and live-demo screenshots",
+        "Add business model (state agencies, flood insurers, estate managers, funders) and roadmap slides (WhatsApp + Pidgin, recycler marketplace, multi-city scaling)",
+        "Export final PDF to `docs/pitch/`"
+      ],
+      "ac": [
+        "Reviewed by all roles with honest-limits wording preserved",
+        "PDF exported to `docs/pitch/`"
+      ],
+      "deps": ["DEMO-01", "VAL-01"]
+    },
+    {
+      "id": "DEMO-04",
+      "title": "DEMO-04: Deploy the final demo and smoke test from a fresh phone",
+      "milestone": "M3 Day 3: test, polish, submit",
+      "labels": ["area:demo", "area:devops", "type:chore", "priority:must", "role:backend", "size:M"],
+      "role": "backend",
+      "size": "M",
+      "context": "Ensure the live public URL has seeded real AOI data and passes smoke tests before judging.",
+      "tasks": [
+        "Deploy `v0.1-demo` (or latest bugfix release) with seeded real AOI data",
+        "Smoke-test QR code and full flow from a fresh phone"
+      ],
+      "ac": [
+        "Public URL and QR work; smoke checklist passes on event morning"
+      ],
+      "deps": ["RELEASE-01", "BE-04", "FE-05"]
+    },
+    {
+      "id": "DEMO-05",
+      "title": "DEMO-05: Record the backup demo video (works with no internet)",
+      "milestone": "M3 Day 3: test, polish, submit",
+      "labels": ["area:demo", "type:chore", "priority:must", "role:product", "size:M"],
+      "role": "product",
+      "size": "M",
+      "context": "An offline 3-minute backup video guarantees we can still present if venue Wi-Fi fails.",
+      "tasks": [
+        "Record a crisp 3-minute walkthrough of the full flow",
+        "Store the video in two places and verify offline playback"
+      ],
+      "ac": [
+        "3-minute video stored in two places and playable offline"
+      ],
+      "deps": ["RELEASE-01"]
+    },
+    {
+      "id": "DEMO-06",
+      "title": "DEMO-06: Rehearse the pitch at least three times with timing",
+      "milestone": "M3 Day 3: test, polish, submit",
+      "labels": ["area:demo", "type:chore", "priority:must", "role:product", "size:M"],
+      "role": "product",
+      "size": "M",
+      "context": "Timed rehearsals eliminate rambling and ensure we finish comfortably under the limit.",
+      "tasks": [
+        "Run at least 3 timed rehearsals with live clicks and fallback practice"
+      ],
+      "ac": [
+        "Rehearsals logged with timings; final run finishes under time limit with ~15s spare"
+      ],
+      "deps": ["DEMO-02", "DEMO-03"]
+    },
+    {
+      "id": "DEMO-07",
+      "title": "DEMO-07: Submission checklist, README polish and repo ready",
+      "milestone": "M3 Day 3: test, polish, submit",
+      "labels": ["area:docs", "type:docs", "priority:must", "role:product", "size:M"],
+      "role": "product",
+      "size": "M",
+      "context": "Final pre-submission check for Devpost/hackathon portal and public GitHub repo.",
+      "tasks": [
+        "Update `README.md` with real screenshots, demo video and deck links, licence, and team credits",
+        "Complete all hackathon submission form fields and verify repo visibility"
+      ],
+      "ac": [
+        "Submission checklist completed with buffer before deadline"
+      ],
+      "deps": ["DEMO-03", "DEMO-05"]
+    },
+    {
+      "id": "STR-01",
+      "title": "STR-01: Before/after cleanup verification (AI, backend and UI)",
+      "milestone": "Stretch (only if ahead; never on Day 3)",
+      "labels": ["area:ai", "area:backend", "area:frontend", "type:feature", "priority:stretch", "role:ai", "size:L"],
+      "role": "ai",
+      "size": "L",
+      "context": "Closing the loop with an after-photo proves a drain was actually cleared.",
+      "tasks": [
+        "Score `after_image` on `PATCH /api/cleanups/{id}/complete`; mark `verified=true` only when AI is confident drain is clear",
+        "Route low-confidence after-photos to `needs_review`"
+      ],
+      "ac": [
+        "After-photo marks drain cleared only when AI is confident; risk drops; low confidence goes to review"
+      ],
+      "deps": ["BE-06"]
+    },
+    {
+      "id": "STR-02",
+      "title": "STR-02: Duplicate and spam detection (GPS metadata, image similarity, reporter reputation)",
+      "milestone": "Stretch (only if ahead; never on Day 3)",
+      "labels": ["area:backend", "area:ai", "type:feature", "priority:stretch", "role:backend", "size:L"],
+      "role": "backend",
+      "size": "L",
+      "context": "Prevents duplicate spam or recycled photos from skewing drain priority.",
+      "tasks": [
+        "Add perceptual image hash / similarity check and GPS consistency check",
+        "Merge duplicates and flag suspicious reports; document false-positive behaviour"
+      ],
+      "ac": [
+        "Duplicates merged; suspicious reports flagged; false-positive behaviour documented"
+      ],
+      "deps": ["BE-02"]
+    },
+    {
+      "id": "STR-03",
+      "title": "STR-03: One extra output or channel: Telegram bot, crew work-order view, or PDF cleanup report (pick one)",
+      "milestone": "Stretch (only if ahead; never on Day 3)",
+      "labels": ["area:backend", "area:frontend", "type:feature", "priority:stretch", "role:backend", "size:M"],
+      "role": "backend",
+      "size": "M",
+      "context": "One polished extra channel can strengthen the field-ops story if core features are ahead of schedule.",
+      "tasks": [
+        "Pick ONE: Telegram reporting bot, mobile crew work-order checklist view, or downloadable PDF cleanup report"
+      ],
+      "ac": [
+        "Chosen extra works end-to-end (mention in pitch only if solid)"
+      ],
+      "deps": ["BE-06"]
+    }
+  ]
+}

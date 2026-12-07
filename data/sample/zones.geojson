@@ -1,0 +1,69 @@
+{
+  "type": "FeatureCollection",
+  "name": "MOCK_ZONES_SAMPLE",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ZONE-A",
+        "name": "MOCK - Surulere South Catchment",
+        "homes_exposed": 390,
+        "mock": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [3.3500, 6.4920],
+            [3.3590, 6.4920],
+            [3.3590, 6.5010],
+            [3.3500, 6.5010],
+            [3.3500, 6.4920]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ZONE-B",
+        "name": "MOCK - Lawanson-Itire Catchment",
+        "homes_exposed": 325,
+        "mock": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [3.3420, 6.4990],
+            [3.3510, 6.4990],
+            [3.3510, 6.5090],
+            [3.3420, 6.5090],
+            [3.3420, 6.4990]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ZONE-C",
+        "name": "MOCK - Akerele-Randle Catchment",
+        "homes_exposed": 92,
+        "mock": true
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [3.3580, 6.4960],
+            [3.3650, 6.4960],
+            [3.3650, 6.5070],
+            [3.3580, 6.5070],
+            [3.3580, 6.4960]
+          ]
+        ]
+      }
+    }
+  ]
+}
