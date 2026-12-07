@@ -18,6 +18,10 @@ configuration for the Vite frontend (`frontend/vercel.json`).
 
 The free Render service may sleep when idle, so its first request can take longer.
 
+The report upload endpoint allows 10 uploads per client IP per minute using
+process-local memory; limits are not shared across multiple app instances.
+Follow [Photo and Location Privacy](PRIVACY.md) when collecting field photos.
+
 | Failure | Symptom | One-Step Recovery |
 | --- | --- | --- |
 | **No Wi-Fi / Internet down** | Open-Meteo or Vision API times out | Set `DEMO_MODE=mock` and `VISION_PROVIDER=mock` in `.env` and restart backend; frontend automatically falls back to `src/mock/` with a "demo data" badge. |

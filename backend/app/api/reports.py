@@ -2,9 +2,12 @@
 
 import json
 import uuid
+import warnings
 from datetime import UTC, datetime
+from io import BytesIO
 
-from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Request, UploadFile
+from PIL import Image, UnidentifiedImageError
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
@@ -13,10 +16,29 @@ from app.models import Drain, Report
 from app.schemas import ReportCreateOut, ReportOut
 from app.services.matching import extract_exif_gps, haversine_km
 from app.services.rainfall import fetch_rainfall
+from app.services.rate_limit import check_upload_rate_limit
 from app.services.risk import compute_risk
 from app.services.vision import get_vision_provider
 
 router = APIRouter(prefix="/api/reports", tags=["reports"])
+
+
+def _validate_image(raw_bytes: bytes) -> None:
+    try:
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", Image.DecompressionBombWarning)
+            with Image.open(BytesIO(raw_bytes)) as uploaded_image:
+                uploaded_image.verify()
+    except (
+        EOFError,
+        Image.DecompressionBombError,
+        Image.DecompressionBombWarning,
+        OSError,
+        SyntaxError,
+        UnidentifiedImageError,
+        ValueError,
+    ) as exc:
+        raise HTTPException(status_code=415, detail="Uploaded file must be a valid image") from exc
 
 
 def _rank_map(drains: list[Drain], rain_24h_mm: float) -> dict[str, int]:
@@ -29,19 +51,38 @@ def _rank_map(drains: list[Drain], rain_24h_mm: float) -> dict[str, int]:
     return {did: idx + 1 for idx, (did, _) in enumerate(scored)}
 
 
-@router.post("", response_model=ReportCreateOut)
+@router.post(
+    "",
+    response_model=ReportCreateOut,
+    responses={
+        413: {"description": "Uploaded image exceeds the configured size limit."},
+        415: {"description": "Uploaded file is not a valid image."},
+        429: {"description": "Too many report uploads from this IP."},
+    },
+)
 async def create_report(
+    request: Request,
     image: UploadFile = File(...),
     lat: float | None = Form(default=None),
     lon: float | None = Form(default=None),
     note: str | None = Form(default=None),
     db: Session = Depends(get_db),
 ) -> ReportCreateOut:
+    client_ip = request.client.host if request.client is not None else "unknown"
+    retry_after = check_upload_rate_limit(client_ip)
+    if retry_after is not None:
+        raise HTTPException(
+            status_code=429,
+            detail="Too many report uploads. Try again later.",
+            headers={"Retry-After": str(retry_after)},
+        )
+
     settings = get_settings()
-    raw_bytes = await image.read()
     max_bytes = settings.UPLOAD_MAX_MB * 1024 * 1024
+    raw_bytes = await image.read(max_bytes + 1)
     if len(raw_bytes) > max_bytes:
         raise HTTPException(status_code=413, detail="Uploaded image exceeds size limit")
+    _validate_image(raw_bytes)
 
     exif_lat, exif_lon = extract_exif_gps(raw_bytes)
     use_lat = lat if lat is not None else exif_lat
