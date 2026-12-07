@@ -48,6 +48,7 @@ def test_all_contract_endpoints() -> None:
         assert "total_24h_mm" in r.json()
 
         # 6. Post report (mock vision provider)
+        drains_before = client.get("/api/drains?sort=risk&limit=500").json()
         r = client.post(
             "/api/reports",
             files={"image": ("drain.png", _make_png_bytes(), "image/png")},
@@ -57,6 +58,20 @@ def test_all_contract_endpoints() -> None:
         rep = r.json()
         assert "report_id" in rep
         assert 0 <= rep["severity"] <= 100
+        assert rep["drain_id"] is not None
+        assert rep["rank_before"] is not None
+        assert rep["rank_after"] is not None
+        assert rep["rank_before"] == next(
+            rank
+            for rank, drain in enumerate(drains_before, start=1)
+            if drain["id"] == rep["drain_id"]
+        )
+        drains_after = client.get("/api/drains?sort=risk&limit=500").json()
+        assert rep["rank_after"] == next(
+            rank
+            for rank, drain in enumerate(drains_after, start=1)
+            if drain["id"] == rep["drain_id"]
+        )
 
         # 7. List reports
         r = client.get("/api/reports")
