@@ -1,7 +1,7 @@
 # API Contract
 
 > [!IMPORTANT]
-> This document is the source of truth signed off in **SETUP-03**. All responses are JSON. Fields marked `estimate` are **heuristic estimates**, not hydraulic modelling.
+> This document is under review in **SETUP-03** and is not yet team-approved. All responses are JSON. Fields marked `estimate` are **heuristic estimates**, not hydraulic modelling.
 
 Base URL (local): `http://localhost:8000`
 
