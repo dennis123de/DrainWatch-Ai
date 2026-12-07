@@ -2,6 +2,22 @@
 
 Quick recovery steps during live testing or judging (`QA-02`).
 
+## Free-Tier Deployment (Render + Vercel)
+
+The repository includes a Render blueprint for the API (`render.yaml`) and a Vercel
+configuration for the Vite frontend (`frontend/vercel.json`).
+
+1. Import the repository into Render as a Blueprint and create the `drainwatch-api`
+   web service. Set `CORS_ORIGINS` to the frontend's Vercel origin (no trailing slash),
+   then redeploy the API.
+2. Import the repository into Vercel with the project root set to `frontend`. Set
+   `VITE_API_URL` to the Render API origin (no trailing slash) and deploy.
+3. Both services default to mock mode. Configure any provider key in the hosting
+   dashboard or team password manager; never commit it. The external vision provider
+   is currently a stub, so a key alone does not enable real vision scoring.
+
+The free Render service may sleep when idle, so its first request can take longer.
+
 | Failure | Symptom | One-Step Recovery |
 | --- | --- | --- |
 | **No Wi-Fi / Internet down** | Open-Meteo or Vision API times out | Set `DEMO_MODE=mock` and `VISION_PROVIDER=mock` in `.env` and restart backend; frontend automatically falls back to `src/mock/` with a "demo data" badge. |
