@@ -1,0 +1,51 @@
+"""Application configuration via environment variables."""
+
+from functools import lru_cache
+from pathlib import Path
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+ROOT_DIR = Path(__file__).resolve().parents[2]
+
+
+class Settings(BaseSettings):
+    """Runtime settings loaded from environment / .env."""
+
+    model_config = SettingsConfigDict(
+        env_file=str(ROOT_DIR / ".env"),
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    APP_VERSION: str = "0.1.0"
+    DATABASE_URL: str = f"sqlite:///{(ROOT_DIR / 'drainwatch.db').as_posix()}"
+    VISION_PROVIDER: str = "mock"
+    VISION_API_KEY: str = ""
+    RAIN_REF_MM: float = 50.0
+    DEMO_MODE: str = "mock"
+    CORS_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173"
+    UPLOAD_MAX_MB: int = 10
+
+    # Risk model constants (docs/RISK_MODEL.md)
+    RISK_CRIT_BASE: float = 0.25
+    RISK_CRIT_WEIGHT: float = 0.75
+    RISK_RAIN_BASE: float = 0.30
+    RISK_RAIN_WEIGHT: float = 0.70
+
+    # Optimiser & impact heuristic constants
+    CLEANUP_BASE_MIN: float = 30.0
+    CLEANUP_SEVERITY_MIN: float = 90.0
+    TRAVEL_SPEED_KMH: float = 15.0
+    DRAIN_VOLUME_ASSUMPTION_KG: float = 75.0
+    MATCH_RADIUS_M: float = 150.0
+
+    DATA_DIR: Path = ROOT_DIR / "data"
+
+    @property
+    def cors_origins_list(self) -> list[str]:
+        return [o.strip() for o in self.CORS_ORIGINS.split(",") if o.strip()]
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()

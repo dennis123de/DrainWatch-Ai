@@ -1,0 +1,149 @@
+"""Reports endpoints (photo upload, EXIF GPS, vision scoring, drain matching)."""
+
+import json
+import uuid
+from datetime import UTC, datetime
+
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile
+from sqlalchemy.orm import Session
+
+from app.config import get_settings
+from app.db import get_db
+from app.models import Drain, Report
+from app.schemas import ReportCreateOut, ReportOut
+from app.services.matching import extract_exif_gps, haversine_km
+from app.services.rainfall import fetch_rainfall
+from app.services.risk import compute_risk
+from app.services.vision import get_vision_provider
+
+router = APIRouter(prefix="/api/reports", tags=["reports"])
+
+
+def _rank_map(drains: list[Drain], rain_24h_mm: float) -> dict[str, int]:
+    scored = []
+    for d in drains:
+        eff = 0.0 if d.status == "cleared" else d.severity
+        risk, _ = compute_risk(eff, d.criticality, rain_24h_mm)
+        scored.append((d.id, risk))
+    scored.sort(key=lambda x: x[1], reverse=True)
+    return {did: idx + 1 for idx, (did, _) in enumerate(scored)}
+
+
+@router.post("", response_model=ReportCreateOut)
+async def create_report(
+    image: UploadFile = File(...),
+    lat: float | None = Form(default=None),
+    lon: float | None = Form(default=None),
+    note: str | None = Form(default=None),
+    db: Session = Depends(get_db),
+) -> ReportCreateOut:
+    settings = get_settings()
+    raw_bytes = await image.read()
+    max_bytes = settings.UPLOAD_MAX_MB * 1024 * 1024
+    if len(raw_bytes) > max_bytes:
+        raise HTTPException(status_code=413, detail="Uploaded image exceeds size limit")
+
+    exif_lat, exif_lon = extract_exif_gps(raw_bytes)
+    use_lat = lat if lat is not None else exif_lat
+    use_lon = lon if lon is not None else exif_lon
+    if use_lat is None or use_lon is None:
+        raise HTTPException(status_code=422, detail="Location (lat/lon or EXIF GPS) is required")
+
+    provider = get_vision_provider()
+    result = provider.score(raw_bytes)
+
+    rain = fetch_rainfall(use_lat, use_lon)
+    all_drains = db.query(Drain).all()
+    ranks_before = _rank_map(all_drains, rain.total_24h_mm)
+
+    nearest_drain: Drain | None = None
+    best_dist_m = float("inf")
+    for d in all_drains:
+        dist_m = haversine_km(use_lat, use_lon, d.lat, d.lon) * 1000.0
+        if dist_m <= settings.MATCH_RADIUS_M and dist_m < best_dist_m:
+            best_dist_m = dist_m
+            nearest_drain = d
+
+    report_id = f"RPT-{uuid.uuid4().hex[:8].upper()}"
+    now = datetime.now(UTC)
+
+    report = Report(
+        id=report_id,
+        drain_id=nearest_drain.id if nearest_drain else None,
+        lat=use_lat,
+        lon=use_lon,
+        exif_lat=exif_lat,
+        exif_lon=exif_lon,
+        note=note,
+        severity=result.severity,
+        blockage_type=result.blockage_type,
+        confidence=result.confidence,
+        reason=result.reason,
+        raw_ai_output=json.dumps(result.raw),
+        needs_review=result.needs_review or nearest_drain is None,
+        created_at=now,
+    )
+    db.add(report)
+
+    rank_before = ranks_before.get(nearest_drain.id) if nearest_drain else None
+    new_risk = 0.0
+    rank_after = None
+
+    if nearest_drain:
+        nearest_drain.severity = result.severity
+        nearest_drain.blockage_type = result.blockage_type
+        nearest_drain.confidence = result.confidence
+        nearest_drain.status = "reported"
+        nearest_drain.last_report_at = now
+        db.commit()
+
+        refreshed = db.query(Drain).all()
+        ranks_after = _rank_map(refreshed, rain.total_24h_mm)
+        rank_after = ranks_after.get(nearest_drain.id)
+        new_risk, _ = compute_risk(
+            nearest_drain.severity, nearest_drain.criticality, rain.total_24h_mm
+        )
+    else:
+        db.commit()
+        new_risk, _ = compute_risk(result.severity, 0.5, rain.total_24h_mm)
+
+    return ReportCreateOut(
+        report_id=report_id,
+        drain_id=nearest_drain.id if nearest_drain else None,
+        severity=result.severity,
+        blockage_type=result.blockage_type,
+        confidence=result.confidence,
+        reason=result.reason,
+        needs_review=report.needs_review,
+        new_risk=new_risk,
+        rank_before=rank_before,
+        rank_after=rank_after,
+        mock=settings.DEMO_MODE == "mock",
+    )
+
+
+@router.get("", response_model=list[ReportOut])
+def list_reports(
+    drain_id: str | None = Query(default=None),
+    db: Session = Depends(get_db),
+) -> list[ReportOut]:
+    query = db.query(Report)
+    if drain_id:
+        query = query.filter(Report.drain_id == drain_id)
+    rows = query.order_by(Report.created_at.desc()).limit(100).all()
+    return [
+        ReportOut(
+            id=r.id,
+            drain_id=r.drain_id,
+            lat=r.lat,
+            lon=r.lon,
+            note=r.note,
+            severity=r.severity,
+            blockage_type=r.blockage_type,  # type: ignore[arg-type]
+            confidence=r.confidence,
+            reason=r.reason,
+            needs_review=r.needs_review,
+            created_at=r.created_at,
+        )
+        for r in rows
+    ]
