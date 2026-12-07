@@ -1,0 +1,102 @@
+import {
+  MOCK_DRAINS,
+  MOCK_IMPACT,
+  MOCK_OPTIMISE,
+  MOCK_SIMULATE,
+  MOCK_ZONES,
+} from "../mock/data";
+import type {
+  Drain,
+  ImpactResponse,
+  OptimiseResponse,
+  ReportCreateResponse,
+  SimulateResponse,
+  ZonesGeoJSON,
+} from "./types";
+
+const BASE_URL = import.meta.env.VITE_API_URL || "";
+
+async function fetchWithFallback<T>(
+  path: string,
+  init: RequestInit | undefined,
+  fallback: T,
+): Promise<{ data: T; usingMock: boolean }> {
+  try {
+    const res = await fetch(`${BASE_URL}${path}`, init);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = (await res.json()) as T;
+    return { data, usingMock: false };
+  } catch {
+    return { data: fallback, usingMock: true };
+  }
+}
+
+export async function getDrains(): Promise<{ data: Drain[]; usingMock: boolean }> {
+  return fetchWithFallback("/api/drains?sort=risk", undefined, MOCK_DRAINS);
+}
+
+export async function getZones(): Promise<{ data: ZonesGeoJSON; usingMock: boolean }> {
+  return fetchWithFallback("/api/zones", undefined, MOCK_ZONES);
+}
+
+export async function submitReport(
+  file: File,
+  lat: number,
+  lon: number,
+  note?: string,
+): Promise<{ data: ReportCreateResponse; usingMock: boolean }> {
+  const form = new FormData();
+  form.append("image", file);
+  form.append("lat", String(lat));
+  form.append("lon", String(lon));
+  if (note) form.append("note", note);
+
+  const fallback: ReportCreateResponse = {
+    report_id: "RPT-MOCK",
+    drain_id: "DRN-004",
+    severity: 86,
+    blockage_type: "plastic",
+    confidence: 0.9,
+    reason: "MOCK offline fallback: heavy plastic accumulation.",
+    needs_review: false,
+    new_risk: 75.1,
+    rank_before: 1,
+    rank_after: 1,
+    mock: true,
+  };
+  return fetchWithFallback("/api/reports", { method: "POST", body: form }, fallback);
+}
+
+export async function runOptimise(
+  crews: number,
+  hours: number,
+): Promise<{ data: OptimiseResponse; usingMock: boolean }> {
+  return fetchWithFallback(
+    "/api/optimise",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ crews, hours }),
+    },
+    MOCK_OPTIMISE,
+  );
+}
+
+export async function runSimulate(
+  rainfallMm: number,
+  cleanedDrainIds: string[],
+): Promise<{ data: SimulateResponse; usingMock: boolean }> {
+  return fetchWithFallback(
+    "/api/simulate",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ rainfall_mm: rainfallMm, cleaned_drain_ids: cleanedDrainIds }),
+    },
+    MOCK_SIMULATE,
+  );
+}
+
+export async function getImpact(): Promise<{ data: ImpactResponse; usingMock: boolean }> {
+  return fetchWithFallback("/api/impact", undefined, MOCK_IMPACT);
+}

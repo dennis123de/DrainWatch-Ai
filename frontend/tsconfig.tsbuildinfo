@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/api/client.ts","./src/api/types.ts","./src/components/layout.tsx","./src/lib/riskcolors.ts","./src/mock/data.ts","./src/pages/impactpage.tsx","./src/pages/mappage.tsx","./src/pages/planpage.tsx","./src/pages/reportpage.tsx","./src/pages/simulatorpage.tsx"],"version":"5.9.3"}
