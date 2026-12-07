@@ -34,6 +34,42 @@ make dev
 
 By default `.env.example` runs with `DEMO_MODE=mock` and `VISION_PROVIDER=mock` so the entire app works offline with seeded sample data from `data/sample/`.
 
+### Windows PowerShell (without `make`)
+
+Install Python 3.11+, Node.js 18+, and npm, then run these commands from the repository root:
+
+```powershell
+Copy-Item .env.example .env
+python -m pip install -e "./backend[dev]"
+python -m pip install -e "./geo[dev,spatial]"
+npm --prefix frontend install
+pre-commit install
+```
+
+The `spatial` extra installs Rasterio and the geospatial dependencies used by the `geo/` tools.
+To start the app, run the backend and frontend in separate terminals:
+
+```powershell
+Set-Location backend
+python -m uvicorn app.main:app --reload --port 8000
+```
+
+```powershell
+Set-Location frontend
+npm run dev
+```
+
+Run the checks from the repository root:
+
+```powershell
+python -m pytest -q -c backend/pyproject.toml backend/tests
+python -m ruff check backend
+python -m pytest -q -c geo/pyproject.toml geo/tests
+python -m ruff check geo
+npm --prefix frontend run lint
+npm --prefix frontend run build
+```
+
 ## Repository Map
 
 | Path | Purpose |
