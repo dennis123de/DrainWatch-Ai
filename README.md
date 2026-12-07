@@ -1,0 +1,79 @@
+# DrainWatch AI
+
+**DrainWatch AI tells city teams which blocked drains to clear first, by combining what a blockage looks like, how many homes sit downstream, and the rain forecast, so cleanup happens before the flood, not after.**
+
+> [!NOTE]
+> Built for **Green Shift Hacks**. All risk scores, homes-protected counts, and waste-removed figures are **heuristic estimates** for prioritisation, not hydraulic modelling.
+
+<!-- Screenshot placeholder: replace with real mobile & desktop screenshots on Day 3 -->
+![DrainWatch AI Demo Screenshot Placeholder](docs/pitch/screenshot-placeholder.png)
+
+## How It Works
+
+1. **See:** A citizen or field worker photographs a drain; AI estimates blockage severity (0–100) and type (`plastic`, `sediment`, `mixed`, `vegetation`, `none`).
+2. **Understand:** Geospatial terrain analysis maps the drain to its catchment and counts downstream, low-lying buildings (**criticality**).
+3. **Predict:** Severity + criticality + 24h rainfall forecast combine into a **flood-risk index** (0–100) per drain and per zone.
+4. **Decide:** Given `N` crews and `H` hours, a greedy route optimiser recommends which drains to clear and in what order to protect the most homes.
+5. **Simulate & Verify:** A what-if rainfall slider shows zone risk with vs. without cleanup, and (stretch) after-photos verify completion.
+
+## Quickstart
+
+**Prerequisites:** Python 3.11+, Node.js 18+, npm.
+
+```bash
+git clone https://github.com/dennis123de/DrainWatch-Ai.git
+cd DrainWatch-Ai
+cp .env.example .env
+make install
+make dev
+```
+
+- **Frontend:** http://localhost:5173
+- **Backend API:** http://localhost:8000 (Swagger/OpenAPI at http://localhost:8000/docs)
+- **Geo CLI:** `make geo-help`
+
+By default `.env.example` runs with `DEMO_MODE=mock` and `VISION_PROVIDER=mock` so the entire app works offline with seeded sample data from `data/sample/`.
+
+## Repository Map
+
+| Path | Purpose |
+| --- | --- |
+| [`backend/`](backend/) | FastAPI service, SQLite models, vision provider interface, risk engine, crew optimiser |
+| [`frontend/`](frontend/) | Mobile-first React + Vite + TypeScript + Tailwind + Leaflet web app |
+| [`geo/`](geo/) | Python CLI (`drainwatch_geo`) for DEM, buildings, flow accumulation, and criticality |
+| [`data/`](data/) | Download instructions (`data/README.md`) and small mock files in `data/sample/` |
+| [`eval/`](eval/) | Vision severity evaluation script and `labels.csv` |
+| [`validation/`](validation/) | Historical flood backtest scripts and notes |
+| [`scripts/`](scripts/) | GitHub issue automation (`create_issues.py`), demo seed/reset helpers |
+| [`docs/`](docs/) | Architecture, API contract, risk model, data sources, limitations, pitch & runbook |
+
+## Documentation
+
+- [Project Brief](docs/PROJECT_BRIEF.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [API Contract](docs/API_CONTRACT.md)
+- [Data Model](docs/DATA_MODEL.md)
+- [Risk Model](docs/RISK_MODEL.md)
+- [Data Sources](docs/DATA_SOURCES.md)
+- [Honest Limitations](docs/LIMITATIONS.md)
+- [Demo Script](docs/DEMO_SCRIPT.md) · [Pitch Outline](docs/PITCH_OUTLINE.md) · [Judge Q&A](docs/JUDGE_QA.md) · [Runbook](docs/RUNBOOK.md)
+
+## Honest Limits
+
+- **Heuristic index, not hydraulic simulation:** The risk score is a relative prioritisation index, not a 2D hydrodynamic flood model.
+- **Coarse terrain data:** Free elevation data (~30 m SRTM/Copernicus) over very flat Lagos terrain is reliable at **neighbourhood scale only**.
+- **Backtest framing:** Historical flood comparison checks consistency with a documented flood event against a baseline, not statistical accuracy.
+- **Incomplete drain maps:** Open data rarely maps urban micro-drains; field seeding is required for the target AOI.
+- **Estimated impact:** Waste removed (kg) and homes protected are heuristic estimates based on configurable assumptions.
+
+## Team
+
+- *Geo Lead* — `role:geo` (AOI, DEM, catchments, criticality, backtest)
+- *AI Lead* — `role:ai` (vision schema, prompt, eval, bad-image handling)
+- *Backend Lead* — `role:backend` (FastAPI, SQLite, risk engine, optimiser, deploy)
+- *Frontend Lead* — `role:frontend` (React + Leaflet mobile-first UI)
+- *Product / Field Lead* — `role:product` (photo collection, flood event research, pitch & demo)
+
+## License
+
+[MIT](LICENSE)
