@@ -1,0 +1,146 @@
+import { useEffect, useMemo, useState } from "react";
+import { ImageOff, MapPin } from "lucide-react";
+import type { Drain } from "../api/types";
+import { riskColor, riskLabel } from "../lib/riskColors";
+
+type SortKey = "risk" | "severity" | "homes" | "rainfall";
+
+export function DrainPriorityPanel({ drains }: { drains: Drain[] }) {
+  const [sortBy, setSortBy] = useState<SortKey>("risk");
+  const [selectedDrainId, setSelectedDrainId] = useState<string | null>(drains[0]?.id ?? null);
+
+  const rankedDrains = useMemo(() => {
+    const getValue = (drain: Drain) => {
+      switch (sortBy) {
+        case "severity": return drain.severity ?? 0;
+        case "homes": return drain.homes_exposed;
+        case "rainfall": return drain.risk_breakdown.rainfall;
+        default: return drain.risk;
+      }
+    };
+    return [...drains].sort((a, b) => getValue(b) - getValue(a));
+  }, [drains, sortBy]);
+
+  useEffect(() => {
+    if (!rankedDrains.some((drain) => drain.id === selectedDrainId)) {
+      setSelectedDrainId(rankedDrains[0]?.id ?? null);
+    }
+  }, [rankedDrains, selectedDrainId]);
+
+  const selectedDrain = rankedDrains.find((drain) => drain.id === selectedDrainId) ?? null;
+
+  return (
+    <section className="space-y-3" aria-labelledby="ranked-drains-heading">
+      <div className="flex flex-wrap items-end justify-between gap-3 px-1">
+        <div>
+          <h3 id="ranked-drains-heading" className="text-base font-bold text-slate-900">Ranked drains</h3>
+          <p className="mt-0.5 text-xs text-slate-500">Select a location to see why it is prioritised.</p>
+        </div>
+        <label className="flex items-center gap-2 text-xs font-medium text-slate-600">
+          Sort by
+          <select value={sortBy} onChange={(event) => setSortBy(event.target.value as SortKey)} className="min-h-10 rounded-lg border border-slate-300 bg-white px-2.5 text-sm text-slate-800 outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100">
+            <option value="risk">Risk score</option>
+            <option value="severity">Severity</option>
+            <option value="homes">Homes exposed</option>
+            <option value="rainfall">Rain factor</option>
+          </select>
+        </label>
+      </div>
+
+      <div className="grid gap-3 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+        <div className="max-h-[460px] space-y-2 overflow-y-auto rounded-2xl border border-slate-200 bg-slate-100/70 p-2" role="list" aria-label="Ranked drains">
+          {rankedDrains.length === 0 && <p className="p-4 text-sm text-slate-500">No drain locations are available.</p>}
+          {rankedDrains.map((drain, index) => {
+            const active = selectedDrainId === drain.id;
+            return (
+              <button
+                key={drain.id}
+                type="button"
+                role="listitem"
+                aria-pressed={active}
+                onClick={() => setSelectedDrainId(drain.id)}
+                className={`flex min-h-[72px] w-full items-center gap-3 rounded-xl border p-3 text-left transition ${active ? "border-teal-300 bg-white shadow-sm ring-1 ring-teal-100" : "border-transparent bg-white/70 hover:border-slate-300 hover:bg-white"}`}
+              >
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white" style={{ backgroundColor: riskColor(drain.risk) }}>{index + 1}</span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate text-sm font-bold text-slate-900">{drain.name || drain.id}</span>
+                  <span className="mt-1 block truncate text-xs text-slate-500">{drain.id} · {drain.status} · ~{drain.homes_exposed} homes</span>
+                </span>
+                <span className="shrink-0 text-right">
+                  <span className="block text-base font-bold text-slate-900">{drain.risk.toFixed(1)}</span>
+                  <span className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">{riskLabel(drain.risk)}</span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {selectedDrain ? <DrainDetail drain={selectedDrain} rank={rankedDrains.findIndex((drain) => drain.id === selectedDrain.id) + 1} /> : (
+          <div className="flex min-h-56 items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white p-5 text-center text-sm text-slate-500">Select a drain to view its risk details.</div>
+        )}
+      </div>
+    </section>
+  );
+}
+
+function DrainDetail({ drain, rank }: { drain: Drain; rank: number }) {
+  const breakdownEntries: [string, number][] = [
+    ["Severity", drain.risk_breakdown.severity],
+    ["Criticality", drain.risk_breakdown.criticality],
+    ["Rain factor", drain.risk_breakdown.rainfall],
+  ];
+  const percent = (value: number) => `${Math.round(Math.max(0, Math.min(value <= 1 ? value * 100 : value, 100)))}%`;
+
+  return (
+    <article className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <div className="flex items-start justify-between gap-3 border-b border-slate-100 p-4">
+        <div className="min-w-0">
+          <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-teal-700">Priority #{rank} · {drain.id}</p>
+          <h4 className="mt-1 truncate text-base font-bold text-slate-950">{drain.name || drain.id}</h4>
+          <p className="mt-1 text-xs capitalize text-slate-500">{drain.status} · {drain.blockage_type} blockage</p>
+        </div>
+        <span className="shrink-0 rounded-xl px-3 py-2 text-center text-sm font-bold text-white" style={{ backgroundColor: riskColor(drain.risk) }}>
+          {drain.risk.toFixed(1)}<span className="block text-[9px] font-semibold uppercase tracking-wide">{riskLabel(drain.risk)} risk</span>
+        </span>
+      </div>
+
+      <div className="grid grid-cols-2 gap-2 p-4 pb-2">
+        <Metric label="Severity" value={`${drain.severity ?? 0}/100`} />
+        <Metric label="Homes exposed" value={`~${drain.homes_exposed}`} />
+        <Metric label="Confidence" value={`${Math.round(drain.confidence * 100)}%`} />
+        <Metric label="Criticality" value={percent(drain.criticality)} />
+      </div>
+
+      <div className="space-y-3 p-4 pt-2">
+        <div>
+          <div className="mb-2 flex items-center justify-between">
+            <h5 className="text-xs font-bold uppercase tracking-wide text-slate-600">Risk factors</h5>
+            <span className="text-[10px] text-slate-400">Model inputs · estimates</span>
+          </div>
+          {breakdownEntries.map(([label, value]) => (
+            <div key={label} className="mb-2 last:mb-0">
+              <div className="mb-1 flex justify-between text-xs text-slate-600"><span>{label}</span><b className="text-slate-800">{percent(value)}</b></div>
+              <div className="h-1.5 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-teal-700" style={{ width: percent(value) }} /></div>
+            </div>
+          ))}
+        </div>
+
+        <div className="flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50 p-3">
+          <ImageOff className="mt-0.5 h-5 w-5 shrink-0 text-slate-400" aria-hidden="true" />
+          <div>
+            <p className="text-xs font-semibold text-slate-700">No drain photo available</p>
+            <p className="mt-0.5 text-[11px] leading-relaxed text-slate-500">The current API does not expose stored report photos. Photo uploads are not retained by this demo.</p>
+          </div>
+        </div>
+
+        <a href={`https://www.openstreetmap.org/?mlat=${drain.lat}&mlon=${drain.lon}#map=17/${drain.lat}/${drain.lon}`} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 rounded-lg px-1 text-xs font-semibold text-teal-800 hover:text-teal-950">
+          <MapPin className="h-4 w-4" aria-hidden="true" /> {drain.lat.toFixed(5)}, {drain.lon.toFixed(5)} · Open map
+        </a>
+      </div>
+    </article>
+  );
+}
+
+function Metric({ label, value }: { label: string; value: string }) {
+  return <div className="rounded-xl bg-slate-50 p-3"><p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">{label}</p><p className="mt-1 text-sm font-bold text-slate-900">{value}</p></div>;
+}

@@ -30,7 +30,7 @@ export function App() {
     <Layout activePage={page} onNavigate={setPage} usingMock={usingMock}>
       {page === "map" && <MapPage drains={drains} zones={zones} />}
       {page === "report" && <ReportPage onSubmitted={refreshData} />}
-      {page === "plan" && <PlanPage />}
+      {page === "plan" && <PlanPage drains={drains} />}
       {page === "simulator" && <SimulatorPage drains={drains} />}
       {page === "impact" && <ImpactPage />}
     </Layout>
