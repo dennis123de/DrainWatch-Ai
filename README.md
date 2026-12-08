@@ -2,6 +2,10 @@
 
 **DrainWatch AI tells city teams which blocked drains to clear first, by combining what a blockage looks like, how many homes sit downstream, and the rain forecast, so cleanup happens before the flood, not after.**
 
+![DrainWatch AI brand mark](frontend/public/drainwatch-mark.svg)
+
+Brand palette: deep teal `#0F766E`, slate `#0F172A`, and amber `#F2B84B`. Risk colors are critical plum `#8F426F`, high orange `#8A4B00`, moderate blue `#005B96`, and low green-teal `#006B50`; the interface always shows the category text too.
+
 > [!NOTE]
 > Built for **Green Shift Hacks**. All risk scores, homes-protected counts, and waste-removed figures are **heuristic estimates** for prioritisation, not hydraulic modelling.
 

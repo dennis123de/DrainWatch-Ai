@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-labelledby="title">
+  <title id="title">DrainWatch AI mark</title>
+  <rect width="48" height="48" rx="13" fill="#0f766e" />
+  <path d="M24 7c-3.1 4.1-5 7.1-5 10a5 5 0 0 0 10 0c0-2.9-1.9-5.9-5-10Z" fill="#f2b84b" />
+  <path d="M12 23h24M12 30h24M17 20v12M24 20v12M31 20v12" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="2.4" />
+  <path d="M10 38c3-2 5-2 8 0s5 2 8 0 5-2 8 0 5 2 8 0" fill="none" stroke="#bfe9df" stroke-linecap="round" stroke-width="2.4" />
+</svg>

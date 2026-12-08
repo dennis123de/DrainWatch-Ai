@@ -29,7 +29,7 @@ export function ImpactPage() {
 
   return (
     <div className="mx-auto w-full max-w-5xl space-y-5 p-3 pb-5 sm:p-5">
-      <header className="flex items-start justify-between gap-3 px-1 pt-1">
+      <header className="flex flex-wrap items-start justify-between gap-2 px-1 pt-1">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-teal-700">Community outcomes</p>
           <h2 className="mt-1 text-xl font-bold tracking-tight text-slate-950">Impact summary</h2>
@@ -65,9 +65,9 @@ function ImpactTile({ label, value, assumptions }: { label: string; value: strin
   return (
     <article className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
       <div className="flex items-start justify-between gap-2">
-        <p className="text-xs font-semibold text-slate-500">{label} <span className="text-[10px] uppercase tracking-wide text-slate-400">· estimate</span></p>
+        <p className="text-xs font-semibold text-slate-500">{label} <span className="text-[10px] uppercase tracking-wide text-slate-600">· estimate</span></p>
         <details className="group relative shrink-0">
-          <summary title="Show assumptions" aria-label={`Show assumptions for ${label}`} className="flex h-7 w-7 cursor-pointer list-none items-center justify-center rounded-full text-slate-400 hover:bg-slate-100 hover:text-slate-700 focus:outline-none focus:ring-2 focus:ring-teal-600 [&::-webkit-details-marker]:hidden">
+          <summary title="Show assumptions" aria-label={`Show assumptions for ${label}`} className="flex h-11 w-11 cursor-pointer list-none items-center justify-center rounded-full text-slate-500 hover:bg-slate-100 hover:text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600 [&::-webkit-details-marker]:hidden">
             <Info className="h-4 w-4" aria-hidden="true" />
           </summary>
           <p className="absolute right-0 top-full z-30 mt-2 w-56 rounded-xl border border-slate-200 bg-white p-3 text-xs leading-relaxed text-slate-700 shadow-xl">{assumptions}</p>

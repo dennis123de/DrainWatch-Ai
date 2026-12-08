@@ -1,8 +1,8 @@
 export function riskColor(risk: number): string {
-  if (risk >= 70) return "#b91c1c"; // high (red-700)
-  if (risk >= 45) return "#d97706"; // medium (amber-600)
-  if (risk >= 20) return "#eab308"; // low-moderate (yellow-500)
-  return "#0f766e"; // low/clear (teal-700)
+  if (risk >= 70) return "#8f426f"; // critical · plum
+  if (risk >= 45) return "#8a4b00"; // high · orange-brown
+  if (risk >= 20) return "#005b96"; // moderate · blue
+  return "#006b50"; // low · green-teal
 }
 
 export function riskLabel(risk: number): string {
