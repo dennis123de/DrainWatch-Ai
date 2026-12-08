@@ -7,3 +7,8 @@
   height: 100%;
   z-index: 1;
 }
+
+/* Keep the fixed navigation clear of the home indicator on modern phones. */
+nav[aria-label="Primary navigation"] {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
