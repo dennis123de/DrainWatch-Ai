@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import L from "leaflet";
 import type { Drain, ZonesGeoJSON } from "../api/types";
 import { riskColor, riskLabel } from "../lib/riskColors";
@@ -11,6 +11,7 @@ interface MapPageProps {
 export function MapPage({ drains, zones }: MapPageProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
+  const canvasRenderer = useMemo(() => L.canvas({ padding: 0.5 }), []);
 
   useEffect(() => {
     if (!containerRef.current) return;
@@ -18,19 +19,21 @@ export function MapPage({ drains, zones }: MapPageProps) {
       mapRef.current.remove();
     }
 
-    const center: [number, number] = drains.length
-      ? [drains[0].lat, drains[0].lon]
-      : [6.5, 3.35];
-
-    const map = L.map(containerRef.current).setView(center, 14);
+    const map = L.map(containerRef.current, { preferCanvas: true, zoomControl: false });
     mapRef.current = map;
+    L.control.zoom({ position: "topright" }).addTo(map);
 
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
       attribution: "&copy; OpenStreetMap contributors",
       maxZoom: 19,
     }).addTo(map);
 
-    L.geoJSON(zones as unknown as GeoJSON.GeoJsonObject, {
+    const escapeHtml = (value: unknown) =>
+      String(value ?? "—").replace(/[&<>"']/g, (char) =>
+        ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]!,
+      );
+
+    const zoneLayer = L.geoJSON(zones as unknown as GeoJSON.GeoJsonObject, {
       style: (feature) => {
         const risk = Number(feature?.properties?.risk ?? 0);
         return {
@@ -42,76 +45,93 @@ export function MapPage({ drains, zones }: MapPageProps) {
       onEachFeature: (feature, layer) => {
         const p = feature.properties || {};
         layer.bindPopup(
-          `<strong>${p.name || p.id}</strong><br/>Zone risk (est.): ${p.risk}/100<br/>Homes exposed: ~${p.homes_exposed}`,
+          `<strong>${escapeHtml(p.name || p.id)}</strong><br/>Zone risk (estimate): ${escapeHtml(p.risk)}/100<br/>Homes exposed: ~${escapeHtml(p.homes_exposed)}<br/>Drains tracked: ${escapeHtml(p.drain_count ?? "—")}`,
         );
       },
     }).addTo(map);
 
+    const markerLayer = L.layerGroup().addTo(map);
     drains.forEach((d) => {
       const color = riskColor(d.risk);
       const marker = L.circleMarker([d.lat, d.lon], {
         radius: 9,
+        renderer: canvasRenderer,
         color: "#ffffff",
         weight: 2,
         fillColor: color,
         fillOpacity: 0.9,
-      }).addTo(map);
+      });
 
       marker.bindPopup(
         `<div style="min-width:170px">
-          <strong>${d.name || d.id}</strong><br/>
-          <span>Risk (est.): <b>${d.risk}/100</b> (${riskLabel(d.risk)})</span><br/>
-          <span>Severity: ${d.severity ?? 0}/100 (${d.blockage_type})</span><br/>
-          <span>Homes exposed: ~${d.homes_exposed}</span><br/>
-          <span>Rain factor: ${d.risk_breakdown.rainfall}</span>
+          <strong>${escapeHtml(d.name || d.id)}</strong><br/>
+          <span>Risk estimate: <b>${escapeHtml(d.risk)}/100</b> (${escapeHtml(riskLabel(d.risk))})</span><br/>
+          <span>Severity: ${escapeHtml(d.severity ?? 0)}/100 (${escapeHtml(d.blockage_type)})</span><br/>
+          <span>Homes exposed: ~${escapeHtml(d.homes_exposed)}</span><br/>
+          <span>Rain factor: ${escapeHtml(d.risk_breakdown.rainfall)}</span><br/>
+          <span>Status: ${escapeHtml(d.status)}</span>
         </div>`,
       );
+      marker.addTo(markerLayer);
     });
+
+    const bounds = L.featureGroup([zoneLayer, markerLayer]).getBounds();
+    if (bounds.isValid()) map.fitBounds(bounds.pad(0.12), { maxZoom: 15 });
+    else map.setView([6.5, 3.35], 14);
 
     return () => {
       map.remove();
       mapRef.current = null;
     };
-  }, [drains, zones]);
+  }, [canvasRenderer, drains, zones]);
 
   return (
-    <div className="flex flex-col">
-      <div className="relative h-[55vh] w-full">
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 p-3 pb-5 sm:p-5">
+      <section className="flex items-end justify-between gap-3 px-1 pt-1">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-teal-700">Surulere · Lagos</p>
+          <h2 className="mt-1 text-xl font-bold tracking-tight text-slate-950">Drain risk map</h2>
+          <p className="mt-1 text-sm text-slate-500">Locations and catchment zones ranked by estimated flood risk.</p>
+        </div>
+        <div className="shrink-0 rounded-xl border border-slate-200 bg-white px-3 py-2 text-right shadow-sm">
+          <div className="text-lg font-bold leading-none text-slate-900">{drains.length}</div>
+          <div className="mt-1 text-[10px] font-medium uppercase tracking-wide text-slate-500">drains</div>
+        </div>
+      </section>
+
+      <div className="relative h-[52vh] min-h-[340px] w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-sm sm:h-[58vh] sm:min-h-[420px]">
         <div ref={containerRef} className="h-full w-full" />
-        <div className="absolute bottom-3 left-3 z-10 rounded-lg bg-white/95 px-3 py-2 text-xs shadow">
-          <div className="mb-1 font-semibold text-slate-700">Risk Index (Estimate)</div>
-          <div className="flex flex-wrap gap-2">
-            <span className="flex items-center gap-1">
-              <span className="h-2.5 w-2.5 rounded-full bg-red-700" /> 70+
-            </span>
-            <span className="flex items-center gap-1">
-              <span className="h-2.5 w-2.5 rounded-full bg-amber-600" /> 45–69
-            </span>
-            <span className="flex items-center gap-1">
-              <span className="h-2.5 w-2.5 rounded-full bg-yellow-500" /> 20–44
-            </span>
-            <span className="flex items-center gap-1">
-              <span className="h-2.5 w-2.5 rounded-full bg-teal-700" /> &lt;20
-            </span>
+        <div className="absolute bottom-3 left-3 z-[400] max-w-[calc(100%-24px)] rounded-xl border border-white/80 bg-white/95 px-3 py-2.5 text-xs shadow-lg backdrop-blur">
+          <div className="mb-2 font-semibold text-slate-800">Risk index · estimate</div>
+          <div className="flex flex-wrap gap-x-3 gap-y-1.5">
+            <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-red-700" /> 70+ Critical</span>
+            <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-amber-600" /> 45–69 High</span>
+            <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-yellow-500" /> 20–44 Moderate</span>
+            <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-teal-700" /> &lt;20 Low</span>
+            <span className="flex items-center gap-1.5"><span className="h-2.5 w-3 rounded-sm border border-slate-500 bg-slate-300/70" /> Catchment zone</span>
           </div>
         </div>
       </div>
 
-      <section className="space-y-2 p-4">
-        <h2 className="text-sm font-semibold text-slate-800">
-          Priority Drains ({drains.length})
-        </h2>
-        <div className="space-y-2">
+      <section className="space-y-3">
+        <div className="flex items-center justify-between px-1">
+          <div>
+            <h2 className="text-base font-bold text-slate-900">Priority drains</h2>
+            <p className="mt-0.5 text-xs text-slate-500">Highest estimated risk first</p>
+          </div>
+          <span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">{drains.length} locations</span>
+        </div>
+        <div className="grid gap-2 sm:grid-cols-2">
           {drains.map((d, idx) => (
             <div
               key={d.id}
-              className="flex items-center justify-between rounded-xl border border-slate-200 bg-white p-3 shadow-sm"
+              className="flex min-w-0 items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white p-3 shadow-sm"
             >
               <div>
-                <div className="text-sm font-semibold text-slate-900">
+                <div className="truncate text-sm font-semibold text-slate-900">
                   #{idx + 1} {d.name || d.id}
                 </div>
-                <div className="text-xs text-slate-500">
+                <div className="mt-1 text-xs text-slate-500">
                   Severity {d.severity ?? 0} · ~{d.homes_exposed} homes exposed · {d.status}
                 </div>
               </div>
