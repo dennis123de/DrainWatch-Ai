@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { BarChart3, Camera, Map, Route, Sliders } from "lucide-react";
+import { ReportShare } from "./ReportShare";
 
 export type PageKey = "map" | "report" | "plan" | "simulator" | "impact";
 
@@ -31,11 +32,14 @@ export function Layout({ activePage, onNavigate, usingMock, children }: LayoutPr
             <p className="text-[11px] text-slate-500">Heuristic flood-risk prioritisation</p>
           </div>
         </div>
-        {usingMock && (
-          <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-medium text-amber-800">
-            Demo data
-          </span>
-        )}
+        <div className="flex items-center gap-2">
+          {usingMock && (
+            <span className="rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-medium text-amber-800">
+              Demo data
+            </span>
+          )}
+          <ReportShare />
+        </div>
       </header>
 
       <main className="flex-1 pb-24">{children}</main>

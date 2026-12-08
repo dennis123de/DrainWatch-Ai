@@ -14,19 +14,24 @@ import type {
 } from "./types";
 
 const BASE_URL = import.meta.env.VITE_API_URL || "";
+const API_TIMEOUT_MS = 12_000;
 
 async function fetchWithFallback<T>(
   path: string,
   init: RequestInit | undefined,
   fallback: T,
 ): Promise<{ data: T; usingMock: boolean }> {
+  const controller = new AbortController();
+  const timeoutId = window.setTimeout(() => controller.abort(), API_TIMEOUT_MS);
   try {
-    const res = await fetch(`${BASE_URL}${path}`, init);
+    const res = await fetch(`${BASE_URL}${path}`, { ...init, signal: controller.signal });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data = (await res.json()) as T;
     return { data, usingMock: false };
   } catch {
     return { data: fallback, usingMock: true };
+  } finally {
+    window.clearTimeout(timeoutId);
   }
 }
 
