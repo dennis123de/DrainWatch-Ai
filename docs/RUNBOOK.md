@@ -11,7 +11,10 @@ configuration for the Vite frontend (`frontend/vercel.json`).
    web service. Set `CORS_ORIGINS` to the frontend's Vercel origin (no trailing slash),
    then redeploy the API.
 2. Import the repository into Vercel with the project root set to `frontend`. Set
-   `VITE_API_URL` to the Render API origin (no trailing slash) and deploy.
+   `VITE_API_URL` to the Render API origin (no trailing slash) and deploy. The report
+   QR code uses the active frontend origin; set `VITE_PUBLIC_URL` to the canonical
+   public frontend origin when you need QR links to use a specific deployed domain.
+   The `/report` path is rewritten to the single-page app and opens the report form.
 3. Both services default to mock mode. Configure any provider key in the hosting
    dashboard or team password manager; never commit it. The external vision provider
    is currently a stub, so a key alone does not enable real vision scoring.
