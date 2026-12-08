@@ -1,11 +1,20 @@
-import { useState, type FormEvent } from "react";
-import { Clock3, Route, Users } from "lucide-react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { Clock3, MapPin, Route, Users } from "lucide-react";
+import L from "leaflet";
 import { runOptimise } from "../api/client";
 import type { Drain, OptimiseResponse } from "../api/types";
 
 interface GeneratedPlan {
   data: OptimiseResponse;
   usingMock: boolean;
+}
+
+const ROUTE_COLORS = ["#0f766e", "#7c3aed", "#c2410c", "#0369a1", "#be123c"];
+
+function escapeHtml(value: unknown) {
+  return String(value ?? "").replace(/[&<>"']/g, (char) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]!,
+  );
 }
 
 export function CrewPlanner({ drains }: { drains: Drain[] }) {
@@ -67,26 +76,104 @@ function PlanResults({ plan, drains }: { plan: GeneratedPlan; drains: Drain[] })
         <div className="col-span-2 rounded-xl border border-slate-200 bg-white p-3 sm:col-span-1"><p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">Stops assigned</p><p className="mt-1 text-xl font-bold text-slate-950">{plan.data.plan.reduce((total, crew) => total + crew.order.length, 0)}</p></div>
       </div>
 
-      <div className="space-y-2">
-        {plan.data.plan.map((crew) => (
-          <section key={crew.crew} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-            <h4 className="mb-3 text-sm font-bold text-slate-900">{crew.crew}<span className="ml-2 text-xs font-medium text-slate-500">{crew.order.length} stops</span></h4>
-            {crew.order.length === 0 ? <p className="text-xs text-slate-500">No stops assigned.</p> : (
-              <ol className="space-y-2">
-                {crew.order.map((stop, index) => {
-                  const drain = drains.find((item) => item.id === stop.drain_id);
-                  return <li key={`${crew.crew}-${stop.drain_id}`} className="flex items-start gap-2.5 text-xs">
-                    <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-teal-800 text-[10px] font-bold text-white">{index + 1}</span>
-                    <span className="min-w-0 flex-1"><b className="block truncate text-slate-800">{drain?.name || stop.drain_id}</b><span className="text-slate-500">ETA {stop.eta_min} min · {stop.duration_min} min work</span></span>
-                  </li>;
-                })}
-              </ol>
-            )}
-          </section>
-        ))}
-        {plan.data.unscheduled.length > 0 && <div className="rounded-xl border border-amber-200 bg-amber-50 p-3"><h4 className="text-xs font-bold text-amber-900">Unscheduled · {plan.data.unscheduled.length}</h4><p className="mt-1 text-xs text-amber-800">{plan.data.unscheduled.map((id) => drains.find((drain) => drain.id === id)?.name || id).join(" · ")}</p></div>}
+      <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
+        <div className="space-y-2">
+          {plan.data.plan.map((crew, index) => {
+            const color = ROUTE_COLORS[index % ROUTE_COLORS.length];
+            return (
+              <section key={crew.crew} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+                <h4 className="mb-3 flex items-center gap-2 text-sm font-bold text-slate-900"><span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: color }} />{crew.crew}<span className="ml-auto text-xs font-medium text-slate-500">{crew.order.length} stops</span></h4>
+                {crew.order.length === 0 ? <p className="text-xs text-slate-500">No stops assigned.</p> : (
+                  <ol className="space-y-2">
+                    {crew.order.map((stop, stopIndex) => {
+                      const drain = drains.find((item) => item.id === stop.drain_id);
+                      return <li key={`${crew.crew}-${stop.drain_id}`} className="flex items-start gap-2.5 text-xs">
+                        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold text-white" style={{ backgroundColor: color }}>{stopIndex + 1}</span>
+                        <span className="min-w-0 flex-1"><b className="block truncate text-slate-800">{drain?.name || stop.drain_id}</b><span className="text-slate-500">ETA {stop.eta_min} min · {stop.duration_min} min work</span></span>
+                      </li>;
+                    })}
+                  </ol>
+                )}
+              </section>
+            );
+          })}
+          {plan.data.unscheduled.length > 0 && <div className="rounded-xl border border-amber-200 bg-amber-50 p-3"><h4 className="text-xs font-bold text-amber-900">Unscheduled · {plan.data.unscheduled.length}</h4><p className="mt-1 text-xs text-amber-800">{plan.data.unscheduled.map((id) => drains.find((drain) => drain.id === id)?.name || id).join(" · ")}</p></div>}
+        </div>
+        <CrewRouteMap crews={plan.data.plan} drains={drains} />
       </div>
       {Object.keys(plan.data.assumptions).length > 0 && <p className="text-[11px] leading-relaxed text-slate-500">Assumptions: {Object.entries(plan.data.assumptions).map(([key, value]) => `${key.replace(/_/g, " ")} ${value}`).join(" · ")}</p>}
     </div>
+  );
+}
+
+function CrewRouteMap({ crews, drains }: { crews: OptimiseResponse["plan"]; drains: Drain[] }) {
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const mapRef = useRef<L.Map | null>(null);
+  const routeLayerRef = useRef<L.LayerGroup | null>(null);
+  const [selectedCrew, setSelectedCrew] = useState(crews[0]?.crew ?? "");
+  const activeCrew = crews.findIndex((crew) => crew.crew === selectedCrew);
+
+  useEffect(() => {
+    if (!containerRef.current) return;
+    const map = L.map(containerRef.current, { zoomControl: false }).setView([6.5, 3.35], 13);
+    mapRef.current = map;
+    L.control.zoom({ position: "topright" }).addTo(map);
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "&copy; OpenStreetMap contributors",
+      maxZoom: 19,
+    }).addTo(map);
+    routeLayerRef.current = L.layerGroup().addTo(map);
+    const resizeFrame = window.requestAnimationFrame(() => map.invalidateSize());
+    return () => {
+      window.cancelAnimationFrame(resizeFrame);
+      map.remove();
+      mapRef.current = null;
+      routeLayerRef.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!crews.some((crew) => crew.crew === selectedCrew)) setSelectedCrew(crews[0]?.crew ?? "");
+  }, [crews, selectedCrew]);
+
+  useEffect(() => {
+    const map = mapRef.current;
+    const layer = routeLayerRef.current;
+    if (!map || !layer) return;
+    layer.clearLayers();
+    const crew = crews.find((item) => item.crew === selectedCrew);
+    const routeColor = ROUTE_COLORS[Math.max(activeCrew, 0) % ROUTE_COLORS.length];
+    const stops = crew?.order.flatMap((stop, index) => {
+      const drain = drains.find((item) => item.id === stop.drain_id);
+      return drain ? [{ drain, stop, index }] : [];
+    }) ?? [];
+
+    if (stops.length > 0) {
+      const latLngs = stops.map(({ drain }) => L.latLng(drain.lat, drain.lon));
+      if (latLngs.length > 1) L.polyline(latLngs, { color: routeColor, weight: 4, opacity: 0.8 }).addTo(layer);
+      stops.forEach(({ drain, stop, index }) => {
+        const marker = L.circleMarker([drain.lat, drain.lon], { radius: 11, color: "white", weight: 2, fillColor: routeColor, fillOpacity: 1 }).addTo(layer);
+        marker.bindTooltip(String(index + 1), { permanent: true, direction: "center", className: "route-number-tooltip" });
+        marker.bindPopup(`<strong>${escapeHtml(drain.name || drain.id)}</strong><br/>Stop ${index + 1}<br/>ETA ${stop.eta_min} min · ${stop.duration_min} min work`);
+      });
+      map.fitBounds(L.latLngBounds(latLngs).pad(0.2), { maxZoom: 15 });
+    } else {
+      map.setView([6.5, 3.35], 13);
+    }
+  }, [activeCrew, crews, drains, selectedCrew]);
+
+  return (
+    <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 p-3">
+        <h4 className="text-sm font-bold text-slate-900">Crew route</h4>
+        <label className="flex items-center gap-2 text-xs font-medium text-slate-500">Show
+          <select value={selectedCrew} onChange={(event) => setSelectedCrew(event.target.value)} className="min-h-9 rounded-lg border border-slate-300 bg-white px-2 text-sm font-semibold text-slate-800">
+            {crews.map((crew, index) => <option key={crew.crew} value={crew.crew}>{crew.crew} · {index + 1}</option>)}
+          </select>
+        </label>
+      </div>
+      <div ref={containerRef} className="h-72 w-full bg-slate-100" />
+      <p className="flex items-center gap-1.5 border-t border-slate-100 px-3 py-2 text-[11px] text-slate-500"><MapPin className="h-3.5 w-3.5 text-teal-700" aria-hidden="true" /> Tap a numbered stop to see its ETA and work time.</p>
+    </section>
   );
 }
