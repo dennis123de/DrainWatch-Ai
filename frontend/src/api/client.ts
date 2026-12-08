@@ -2,7 +2,6 @@ import {
   MOCK_DRAINS,
   MOCK_IMPACT,
   MOCK_OPTIMISE,
-  MOCK_SIMULATE,
   MOCK_ZONES,
 } from "../mock/data";
 import type {
@@ -86,6 +85,46 @@ export async function runSimulate(
   rainfallMm: number,
   cleanedDrainIds: string[],
 ): Promise<{ data: SimulateResponse; usingMock: boolean }> {
+  const rainFactor = (rain: number) => 0.3 + 0.7 * Math.max(0, Math.min(rain / 50, 1));
+  const currentRainFactor = rainFactor(rainfallMm);
+  const referenceRainFactor = rainFactor(42);
+  const zonesBefore: ZonesGeoJSON = {
+    ...MOCK_ZONES,
+    features: MOCK_ZONES.features.map((feature) => ({
+      ...feature,
+      properties: {
+        ...feature.properties,
+        risk: Math.round(feature.properties.risk * currentRainFactor / referenceRainFactor * 10) / 10,
+      },
+    })),
+  };
+  const cleanupFactor = Math.max(0, 1 - cleanedDrainIds.length * 0.2);
+  const zonesAfter: ZonesGeoJSON = {
+    ...zonesBefore,
+    features: zonesBefore.features.map((feature) => ({
+      ...feature,
+      properties: {
+        ...feature.properties,
+        risk: Math.round(feature.properties.risk * cleanupFactor * 10) / 10,
+      },
+    })),
+  };
+  const averageRisk = (zones: ZonesGeoJSON) => zones.features.length
+    ? Math.round(zones.features.reduce((total, feature) => total + feature.properties.risk, 0) / zones.features.length * 10) / 10
+    : 0;
+  const selectedIds = new Set(cleanedDrainIds);
+  const mockResponse: SimulateResponse = {
+    zones_before: zonesBefore,
+    zones_after: zonesAfter,
+    summary: {
+      rainfall_mm: rainfallMm,
+      cleaned_count: selectedIds.size,
+      avg_risk_before: averageRisk(zonesBefore),
+      avg_risk_after: averageRisk(zonesAfter),
+      homes_protected_estimate: MOCK_DRAINS.reduce((total, drain) => total + (selectedIds.has(drain.id) ? drain.homes_exposed : 0), 0),
+      note: "MOCK offline fallback — heuristic estimate only, not hydraulic modelling.",
+    },
+  };
   return fetchWithFallback(
     "/api/simulate",
     {
@@ -93,7 +132,7 @@ export async function runSimulate(
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ rainfall_mm: rainfallMm, cleaned_drain_ids: cleanedDrainIds }),
     },
-    MOCK_SIMULATE,
+    mockResponse,
   );
 }
 
