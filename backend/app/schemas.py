@@ -3,7 +3,7 @@
 from datetime import datetime
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, computed_field
 
 BlockageType = Literal["plastic", "sediment", "mixed", "vegetation", "other", "none"]
 DrainStatus = Literal["reported", "scheduled", "cleared", "unverified"]
@@ -52,6 +52,11 @@ class ReportOut(BaseModel):
     needs_review: bool
     created_at: datetime
 
+    @computed_field
+    @property
+    def candidate_new_drain(self) -> bool:
+        return self.drain_id is None
+
 
 class DrainDetailOut(DrainOut):
     reports: list[ReportOut] = Field(default_factory=list)
@@ -69,6 +74,11 @@ class ReportCreateOut(BaseModel):
     rank_before: int | None
     rank_after: int | None
     mock: bool = True
+
+    @computed_field
+    @property
+    def candidate_new_drain(self) -> bool:
+        return self.drain_id is None
 
 
 class HourlyRain(BaseModel):

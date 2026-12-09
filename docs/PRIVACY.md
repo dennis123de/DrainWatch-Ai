@@ -10,6 +10,8 @@ stores the report and location fields in SQLite, including `exif_lat` and `exif_
 when present. Those coordinates remain with the report until the database or report
 is removed; the application does not currently enforce a retention period.
 
-The configured external vision provider is currently a stub and does not send images
-to a third party. Revisit this notice and the provider's retention terms before
-enabling a real external image-analysis service.
+With `VISION_PROVIDER=gemini` and `DEMO_MODE=live`, resized image pixels are sent
+to Google's Gemini API for assessment. The provider removes EXIF/GPS metadata
+before transmission; visible content is still sent. Consult the API project's
+applicable data-use and retention terms. `DEMO_MODE=mock` performs no external
+vision request. See [vision setup](VISION.md) for configuration and limitations.
