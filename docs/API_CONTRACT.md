@@ -57,6 +57,7 @@ Multipart form data: `image` (file), `lat` (float, optional if EXIF present), `l
   "confidence": 0.91,
   "reason": "Heavy plastic sachet accumulation blocking grate.",
   "needs_review": false,
+  "candidate_new_drain": false,
   "new_risk": 77.2,
   "rank_before": 1,
   "rank_after": 1,
@@ -66,6 +67,34 @@ Multipart form data: `image` (file), `lat` (float, optional if EXIF present), `l
 
 ## `GET /api/reports?drain_id=`
 Lists reports, optionally filtered by `drain_id`.
+
+### Reporting behavior (BE-02)
+
+- Supply both manual coordinates together, or omit both to use EXIF GPS. A complete
+  manual pair overrides EXIF; coordinates from different sources are never mixed.
+  Coordinates must be finite WGS84 values (latitude -90..90, longitude -180..180).
+  Invalid/missing EXIF permits manual fallback; incomplete or invalid location returns 422.
+- The nearest existing drain within `MATCH_RADIUS_M` (default 150 metres, inclusive)
+  receives the report. Equal-distance ties use drain ID order. Repeated observations
+  share the drain, but retain separate report IDs and history. This is not image
+  deduplication or spam detection (STR-02).
+- Unmatched reports have `drain_id=null`, `candidate_new_drain=true`, and
+  `needs_review=true`. They do not automatically create drains. The derived candidate
+  flag is included in both upload results and report history; no schema migration is needed.
+- Accepted assessments update the matched drain's severity and rank. Assessments
+  requiring review leave its existing score/rank unchanged. Report and drain updates
+  commit together. Raw uploaded photo bytes are not retained.
+- Before/after ranks use the same regional forecast and stable drain-ID tie order as
+  `GET /api/drains`; `new_risk` for an unmatched location is only a heuristic estimate.
+- Vision and regional rainfall run concurrently. `REPORT_ANALYSIS_TIMEOUT_SECONDS`
+  defaults to 7 seconds, leaving headroom toward the under-8-second processing target.
+  The deadline covers analysis after upload/validation, not the client's upload time.
+  Provider failures return 503; expired analysis returns 504, with no report/drain write.
+  A timed-out worker may finish its provider/cache operation in the background, but
+  cannot later save a report or update a drain.
+- The local regression suite checks persistence, ranking and timing with controlled
+  providers. Real-photo end-to-end latency requires measurement against live services;
+  the analysis deadline is not evidence of a successful live report within 8 seconds.
 
 ## `GET /api/zones`
 Returns a GeoJSON `FeatureCollection` of catchment/zone polygons with computed heuristic `risk` (0–100), `homes_exposed`, and `drain_count`.

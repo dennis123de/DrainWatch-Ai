@@ -43,7 +43,8 @@ class Settings(BaseSettings):
     CLEANUP_SEVERITY_MIN: float = 90.0
     TRAVEL_SPEED_KMH: float = 15.0
     DRAIN_VOLUME_ASSUMPTION_KG: float = 75.0
-    MATCH_RADIUS_M: float = 150.0
+    MATCH_RADIUS_M: float = Field(default=150.0, ge=0, le=10000, allow_inf_nan=False)
+    REPORT_ANALYSIS_TIMEOUT_SECONDS: float = Field(default=7.0, gt=0, le=30)
 
     DATA_DIR: Path = ROOT_DIR / "data"
 

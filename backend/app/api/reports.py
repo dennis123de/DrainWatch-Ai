@@ -1,5 +1,6 @@
 """Reports endpoints (photo upload, EXIF GPS, vision scoring, drain matching)."""
 
+import asyncio
 import json
 import uuid
 import warnings
@@ -9,13 +10,12 @@ from io import BytesIO
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Request, UploadFile
 from PIL import Image, UnidentifiedImageError
 from sqlalchemy.orm import Session
-from starlette.concurrency import run_in_threadpool
 
 from app.config import get_settings
 from app.db import get_db
 from app.models import Drain, Report
 from app.schemas import ReportCreateOut, ReportOut
-from app.services.matching import extract_exif_gps, haversine_km
+from app.services.matching import extract_exif_gps, haversine_km, resolve_coordinates
 from app.services.rainfall import fetch_rainfall
 from app.services.rate_limit import check_upload_rate_limit
 from app.services.risk import compute_risk
@@ -61,6 +61,7 @@ def _rank_map(drains: list[Drain], rain_24h_mm: float) -> dict[str, int]:
         415: {"description": "Uploaded file is not a valid image."},
         429: {"description": "Too many report uploads from this IP."},
         503: {"description": "Vision assessment unavailable; report was not saved."},
+        504: {"description": "Analysis deadline exceeded; report was not saved."},
     },
 )
 async def create_report(
@@ -88,19 +89,27 @@ async def create_report(
     _validate_image(raw_bytes)
 
     exif_lat, exif_lon = extract_exif_gps(raw_bytes)
-    use_lat = lat if lat is not None else exif_lat
-    use_lon = lon if lon is not None else exif_lon
-    if use_lat is None or use_lon is None:
-        raise HTTPException(status_code=422, detail="Location (lat/lon or EXIF GPS) is required")
+    try:
+        use_lat, use_lon = resolve_coordinates(lat, lon, exif_lat, exif_lon)
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
 
     try:
         provider = get_vision_provider()
-        result = await run_in_threadpool(provider.score, raw_bytes)
+        # Workers never use this request's database session. Rainfall owns its own
+        # cache session; both slow external operations run concurrently.
+        async with asyncio.timeout(settings.REPORT_ANALYSIS_TIMEOUT_SECONDS):
+            result, rain = await asyncio.gather(
+                asyncio.to_thread(provider.score, raw_bytes),
+                asyncio.to_thread(fetch_rainfall),
+            )
     except VisionUnavailable as exc:
         raise HTTPException(status_code=503, detail=str(exc)) from exc
+    except TimeoutError as exc:
+        raise HTTPException(status_code=504, detail="Analysis timed out; please retry") from exc
 
-    rain = fetch_rainfall(use_lat, use_lon)
-    all_drains = db.query(Drain).all()
+    # Use the same regional forecast and deterministic tie order as GET /api/drains.
+    all_drains = db.query(Drain).order_by(Drain.id).all()
     ranks_before = _rank_map(all_drains, rain.total_24h_mm)
 
     nearest_drain: Drain | None = None
@@ -111,7 +120,7 @@ async def create_report(
             best_dist_m = dist_m
             nearest_drain = d
 
-    report_id = f"RPT-{uuid.uuid4().hex[:8].upper()}"
+    report_id = f"RPT-{uuid.uuid4().hex[:24].upper()}"
     now = datetime.now(UTC)
 
     report = Report(
@@ -142,22 +151,25 @@ async def create_report(
         nearest_drain.confidence = result.confidence
         nearest_drain.status = "reported"
         nearest_drain.last_report_at = now
-        db.commit()
-
-        refreshed = db.query(Drain).all()
-        ranks_after = _rank_map(refreshed, rain.total_24h_mm)
+        ranks_after = _rank_map(all_drains, rain.total_24h_mm)
         rank_after = ranks_after.get(nearest_drain.id)
         new_risk, _ = compute_risk(
             nearest_drain.severity, nearest_drain.criticality, rain.total_24h_mm
         )
     else:
-        db.commit()
         if nearest_drain:
             effective = 0.0 if nearest_drain.status == "cleared" else nearest_drain.severity
             new_risk, _ = compute_risk(effective, nearest_drain.criticality, rain.total_24h_mm)
             rank_after = rank_before
         else:
             new_risk, _ = compute_risk(result.severity, 0.5, rain.total_24h_mm)
+
+    # Persist the observation and the drain update in one transaction.
+    try:
+        db.commit()
+    except Exception:
+        db.rollback()
+        raise
 
     return ReportCreateOut(
         report_id=report_id,
