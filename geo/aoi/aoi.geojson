@@ -1,0 +1,27 @@
+{
+  "type": "FeatureCollection",
+  "name": "SURULERE_BODE_THOMAS_STUDY_AOI",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Provisional Bode Thomas drainage study area, Surulere",
+        "boundary_status": "provisional study area; not a hydrologically delineated catchment",
+        "boundary_source": "OpenStreetMap way 280398140 extent buffered approximately 250 metres",
+        "mock": false
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [3.3461, 6.4858],
+            [3.3636, 6.4858],
+            [3.3636, 6.4926],
+            [3.3461, 6.4926],
+            [3.3461, 6.4858]
+          ]
+        ]
+      }
+    }
+  ]
+}
