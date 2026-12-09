@@ -3,6 +3,7 @@ import { Clock3, MapPin, Route, Users } from "lucide-react";
 import L from "leaflet";
 import { runOptimise } from "../api/client";
 import type { Drain, OptimiseResponse } from "../api/types";
+import { toValidLatLng } from "../lib/mapCoordinates";
 
 interface GeneratedPlan {
   data: OptimiseResponse;
@@ -139,26 +140,28 @@ function CrewRouteMap({ crews, drains }: { crews: OptimiseResponse["plan"]; drai
   useEffect(() => {
     const map = mapRef.current;
     const layer = routeLayerRef.current;
-    if (!map || !layer) return;
+    if (!map || !layer || mapRef.current !== map || !map.getContainer().isConnected) return;
     layer.clearLayers();
     const crew = crews.find((item) => item.crew === selectedCrew);
     const routeColor = ROUTE_COLORS[Math.max(activeCrew, 0) % ROUTE_COLORS.length];
     const stops = crew?.order.flatMap((stop, index) => {
       const drain = drains.find((item) => item.id === stop.drain_id);
-      return drain ? [{ drain, stop, index }] : [];
+      const position = drain ? toValidLatLng(drain.lat, drain.lon) : null;
+      return drain && position ? [{ drain, stop, index, position }] : [];
     }) ?? [];
 
     if (stops.length > 0) {
-      const latLngs = stops.map(({ drain }) => L.latLng(drain.lat, drain.lon));
+      const latLngs = stops.map(({ position }) => L.latLng(position));
       if (latLngs.length > 1) L.polyline(latLngs, { color: routeColor, weight: 4, opacity: 0.8 }).addTo(layer);
-      stops.forEach(({ drain, stop, index }) => {
-        const marker = L.circleMarker([drain.lat, drain.lon], { radius: 11, color: "white", weight: 2, fillColor: routeColor, fillOpacity: 1 }).addTo(layer);
+      stops.forEach(({ drain, stop, index, position }) => {
+        const marker = L.circleMarker(position, { radius: 11, color: "white", weight: 2, fillColor: routeColor, fillOpacity: 1 }).addTo(layer);
         marker.bindTooltip(String(index + 1), { permanent: true, direction: "center", className: "route-number-tooltip" });
         marker.bindPopup(`<strong>${escapeHtml(drain.name || drain.id)}</strong><br/>Stop ${index + 1}<br/>ETA ${stop.eta_min} min · ${stop.duration_min} min work`);
       });
-      map.fitBounds(L.latLngBounds(latLngs).pad(0.2), { maxZoom: 15 });
+      const bounds = L.latLngBounds(latLngs);
+      if (mapRef.current === map && bounds.isValid()) map.fitBounds(bounds.pad(0.2), { maxZoom: 15 });
     } else {
-      map.setView([6.5, 3.35], 13);
+      if (mapRef.current === map) map.setView([6.5, 3.35], 13);
     }
   }, [activeCrew, crews, drains, selectedCrew]);
 

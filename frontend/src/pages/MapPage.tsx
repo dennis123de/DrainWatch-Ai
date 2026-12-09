@@ -2,10 +2,23 @@ import { useEffect, useMemo, useRef } from "react";
 import L from "leaflet";
 import type { Drain, ZonesGeoJSON } from "../api/types";
 import { riskColor, riskLabel } from "../lib/riskColors";
+import { toValidLatLng } from "../lib/mapCoordinates";
 
 interface MapPageProps {
   drains: Drain[];
   zones: ZonesGeoJSON;
+}
+
+function extendGeoJsonBounds(bounds: L.LatLngBounds, coordinates: unknown) {
+  if (!Array.isArray(coordinates)) return;
+
+  if (typeof coordinates[0] === "number" && typeof coordinates[1] === "number") {
+    const position = toValidLatLng(coordinates[1], coordinates[0]);
+    if (position) bounds.extend(position);
+    return;
+  }
+
+  coordinates.forEach((coordinate) => extendGeoJsonBounds(bounds, coordinate));
 }
 
 export function MapPage({ drains, zones }: MapPageProps) {
@@ -33,7 +46,7 @@ export function MapPage({ drains, zones }: MapPageProps) {
         ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]!,
       );
 
-    const zoneLayer = L.geoJSON(zones as unknown as GeoJSON.GeoJsonObject, {
+    L.geoJSON(zones as unknown as GeoJSON.GeoJsonObject, {
       style: (feature) => {
         const risk = Number(feature?.properties?.risk ?? 0);
         return {
@@ -52,8 +65,11 @@ export function MapPage({ drains, zones }: MapPageProps) {
 
     const markerLayer = L.layerGroup().addTo(map);
     drains.forEach((d) => {
+      const position = toValidLatLng(d.lat, d.lon);
+      if (!position) return;
+
       const color = riskColor(d.risk);
-      const marker = L.circleMarker([d.lat, d.lon], {
+      const marker = L.circleMarker(position, {
         radius: 9,
         renderer: canvasRenderer,
         color: "#ffffff",
@@ -75,9 +91,17 @@ export function MapPage({ drains, zones }: MapPageProps) {
       marker.addTo(markerLayer);
     });
 
-    const bounds = L.featureGroup([zoneLayer, markerLayer]).getBounds();
-    if (bounds.isValid()) map.fitBounds(bounds.pad(0.12), { maxZoom: 15 });
-    else map.setView([6.5, 3.35], 14);
+    const bounds = L.latLngBounds([]);
+    zones.features.forEach((feature) => extendGeoJsonBounds(bounds, feature.geometry.coordinates));
+    drains.forEach((drain) => {
+      const position = toValidLatLng(drain.lat, drain.lon);
+      if (position) bounds.extend(position);
+    });
+
+    if (mapRef.current === map && map.getContainer().isConnected) {
+      if (bounds.isValid()) map.fitBounds(bounds.pad(0.12), { maxZoom: 15 });
+      else map.setView([6.5, 3.35], 14);
+    }
 
     return () => {
       map.remove();
