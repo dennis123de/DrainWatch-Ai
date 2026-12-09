@@ -3,6 +3,7 @@
 from functools import lru_cache
 from pathlib import Path
 
+from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
@@ -21,6 +22,11 @@ class Settings(BaseSettings):
     DATABASE_URL: str = f"sqlite:///{(ROOT_DIR / 'drainwatch.db').as_posix()}"
     VISION_PROVIDER: str = "mock"
     VISION_API_KEY: str = ""
+    VISION_MODEL: str = "gemini-3.5-flash-lite"
+    VISION_TIMEOUT_SECONDS: float = Field(default=4.0, gt=0, le=30)
+    VISION_MAX_RETRIES: int = Field(default=1, ge=0, le=3)
+    VISION_MAX_IMAGE_EDGE: int = Field(default=1024, ge=128, le=2048)
+    VISION_CACHE_SIZE: int = Field(default=256, ge=1, le=4096)
     RAIN_REF_MM: float = 50.0
     DEMO_MODE: str = "mock"
     CORS_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173"

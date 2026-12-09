@@ -1,27 +1,41 @@
-"""Deterministic offline mock vision provider for tests and demo fallback."""
+"""Precomputed demo fixtures; never presented as real visual inference."""
 
 import hashlib
+import json
+from functools import lru_cache
+from pathlib import Path
 
-from app.schemas import BlockageType
-from app.services.vision.base import SeverityResult, VisionProvider
+from app.services.vision.base import SeverityResult, VisionAssessment, VisionProvider
 
-_TYPES: list[BlockageType] = ["plastic", "mixed", "sediment", "vegetation", "plastic"]
+MANIFEST = Path(__file__).with_name("demo_scores.json")
+
+
+@lru_cache(maxsize=1)
+def load_demo_scores():
+    data = json.loads(MANIFEST.read_text(encoding="utf-8"))
+    samples = {
+        key: VisionAssessment.model_validate(value) for key, value in data["samples"].items()
+    }
+    return samples, data["image_hashes"]
 
 
 class MockVisionProvider(VisionProvider):
-    """Deterministic offline scorer keyed on SHA-256 of image bytes."""
+    """Replay registered photo hashes; otherwise choose a labelled demo fixture."""
 
     def score(self, image_bytes: bytes) -> SeverityResult:
-        digest = hashlib.sha256(image_bytes or b"empty").digest()
-        severity = float(45 + (digest[0] % 51))  # 45..95 deterministic range
-        btype = _TYPES[digest[1] % len(_TYPES)]
-        confidence = round(0.75 + (digest[2] % 21) / 100.0, 2)
-        needs_review = confidence < 0.78
+        digest = hashlib.sha256(image_bytes).hexdigest()
+        samples, hashes = load_demo_scores()
+        matched = digest in hashes
+        sample_id = hashes.get(digest, list(samples)[int(digest[:8], 16) % len(samples)])
+        assessment = samples[sample_id]
         return SeverityResult(
-            severity=severity,
-            blockage_type=btype,
-            confidence=confidence,
-            reason=f"MOCK scorer: detected {btype} blockage (severity {severity:.0f}/100).",
-            needs_review=needs_review,
-            raw={"provider": "mock", "sha256_prefix": digest[:4].hex()},
+            **assessment.model_dump(exclude={"level", "reason"}),
+            reason="MOCK demo fixture, not image analysis: " + assessment.reason,
+            raw={
+                "provider": "mock",
+                "image_sha256": digest,
+                "sample_id": sample_id,
+                "level": assessment.level,
+                "precomputed_photo_match": matched,
+            },
         )

@@ -1,0 +1,9 @@
+{
+  "samples": {
+    "MOCK-001": {"severity": 85.0, "level": "severe", "blockage_type": "plastic", "confidence": 0.9, "reason": "Illustrative severe plastic obstruction.", "needs_review": false},
+    "MOCK-002": {"severity": 60.0, "level": "moderate", "blockage_type": "mixed", "confidence": 0.9, "reason": "Illustrative partial obstruction by mixed waste.", "needs_review": false},
+    "MOCK-003": {"severity": 25.0, "level": "low", "blockage_type": "sediment", "confidence": 0.9, "reason": "Illustrative minor sediment obstruction.", "needs_review": false},
+    "MOCK-004": {"severity": 0.0, "level": "none", "blockage_type": "none", "confidence": 0.9, "reason": "Illustrative clear drain.", "needs_review": false}
+  },
+  "image_hashes": {}
+}
