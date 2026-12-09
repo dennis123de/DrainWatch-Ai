@@ -101,6 +101,7 @@ npm --prefix frontend run build
 - [Demo Script](docs/DEMO_SCRIPT.md) · [Pitch Outline](docs/PITCH_OUTLINE.md) · [Judge Q&A](docs/JUDGE_QA.md) · [Runbook](docs/RUNBOOK.md)
 - [Contributing and working agreements](CONTRIBUTING.md)
 - [Release freeze and bug triage](docs/RELEASE.md)
+- [Cross-device QA checklist](docs/QA_CHECKLIST.md)
 
 ## Honest Limits
 
