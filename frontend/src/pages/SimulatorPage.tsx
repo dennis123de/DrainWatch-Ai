@@ -74,9 +74,9 @@ export function SimulatorPage({ drains }: SimulatorPageProps) {
               value={rainfallMm}
               aria-valuetext={`${rainfallMm} millimeters of rain`}
               onChange={(event) => setRainfallMm(Number(event.target.value))}
-              className="h-3 w-full cursor-pointer accent-teal-700"
+              className="h-11 w-full cursor-pointer accent-teal-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 focus-visible:ring-offset-2"
             />
-            <div className="mt-1 flex justify-between text-[10px] font-medium text-slate-400"><span>0 mm · Dry</span><span>60 mm</span><span>120 mm · Heavy</span></div>
+            <div className="mt-1 flex justify-between text-[10px] font-medium text-slate-600"><span>0 mm · Dry</span><span>60 mm</span><span>120 mm · Heavy</span></div>
           </div>
 
           <div className="border-t border-slate-100 pt-4">
@@ -91,9 +91,9 @@ export function SimulatorPage({ drains }: SimulatorPageProps) {
                 aria-checked={withCleanup}
                 aria-label="Include cleanup of the three highest-risk drains"
                 onClick={() => setWithCleanup((enabled) => !enabled)}
-                className={`relative inline-flex h-7 w-12 shrink-0 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-teal-600 focus:ring-offset-2 ${withCleanup ? "bg-teal-700" : "bg-slate-300"}`}
+                className={`relative inline-flex h-11 w-16 shrink-0 items-center rounded-full transition-colors focus:outline-none focus:ring-2 focus:ring-teal-600 focus:ring-offset-2 ${withCleanup ? "bg-teal-700" : "bg-slate-300"}`}
               >
-                <span className={`inline-block h-5 w-5 transform rounded-full bg-white shadow transition-transform ${withCleanup ? "translate-x-6" : "translate-x-1"}`} />
+                <span className={`inline-block h-6 w-6 transform rounded-full bg-white shadow transition-transform ${withCleanup ? "translate-x-9" : "translate-x-1"}`} />
               </button>
             </div>
             <div className="mt-3 flex items-center gap-2 rounded-lg bg-slate-50 px-3 py-2 text-xs text-slate-600">
@@ -130,7 +130,7 @@ export function SimulatorPage({ drains }: SimulatorPageProps) {
                       <p className="mt-1 text-xs text-slate-500">~{zone.properties.homes_exposed} homes exposed</p>
                     </div>
                     <span className="shrink-0 rounded-lg px-2.5 py-1.5 text-sm font-bold text-white" style={{ backgroundColor: riskColor(zone.properties.risk) }}>
-                      {zone.properties.risk.toFixed(1)}<span className="ml-1 text-[9px] font-semibold">{riskLabel(zone.properties.risk)}</span>
+                      {zone.properties.risk.toFixed(1)}<span className="ml-1 text-[10px] font-semibold">{riskLabel(zone.properties.risk)}</span>
                     </span>
                   </div>
                   <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2 text-[10px] text-slate-500">

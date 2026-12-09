@@ -24,12 +24,10 @@ export function Layout({ activePage, onNavigate, usingMock, children }: LayoutPr
     <div className="flex min-h-screen flex-col bg-slate-50">
       <header className="sticky top-0 z-[500] flex items-center justify-between border-b border-slate-200/80 bg-white/95 px-4 py-3 shadow-sm backdrop-blur">
         <div className="flex items-center gap-2">
-          <span className="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-teal-700 text-xs font-bold text-white">
-            DW
-          </span>
+          <img src="/drainwatch-mark.svg" alt="" className="h-9 w-9 shrink-0" />
           <div>
             <h1 className="text-sm font-bold leading-tight text-slate-900">DrainWatch AI</h1>
-            <p className="text-[11px] text-slate-500">Heuristic flood-risk prioritisation</p>
+            <p className="hidden text-[11px] text-slate-500 sm:block">Heuristic flood-risk prioritisation</p>
           </div>
         </div>
         <div className="flex items-center gap-2">
@@ -56,7 +54,7 @@ export function Layout({ activePage, onNavigate, usingMock, children }: LayoutPr
               type="button"
               onClick={() => onNavigate(key)}
               aria-current={active ? "page" : undefined}
-              className={`flex min-w-[56px] flex-col items-center gap-1 rounded-xl px-2 py-1.5 text-[11px] font-semibold transition-colors ${
+              className={`flex min-h-11 min-w-[56px] flex-col items-center justify-center gap-1 rounded-xl px-2 py-1.5 text-[11px] font-semibold transition-colors ${
                 active ? "bg-teal-50 text-teal-800" : "text-slate-500 hover:bg-slate-50 hover:text-slate-800"
               }`}
             >

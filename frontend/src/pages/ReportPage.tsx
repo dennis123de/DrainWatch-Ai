@@ -175,7 +175,7 @@ export function ReportPage({ onSubmitted }: ReportPageProps) {
               type="button"
               onClick={useDeviceGps}
               disabled={locating}
-              className="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-lg border border-teal-200 bg-white px-2.5 text-xs font-semibold text-teal-800 hover:bg-teal-50 disabled:opacity-60"
+              className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-lg border border-teal-200 bg-white px-2.5 text-xs font-semibold text-teal-800 hover:bg-teal-50 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:ring-offset-2 disabled:opacity-60"
             >
               <LocateFixed className={`h-4 w-4 ${locating ? "animate-pulse" : ""}`} aria-hidden="true" />
               {locating ? "Finding…" : "Use GPS"}
@@ -219,7 +219,7 @@ export function ReportPage({ onSubmitted }: ReportPageProps) {
             type="button"
             aria-expanded={showPinMap}
             onClick={() => setShowPinMap((visible) => !visible)}
-            className="inline-flex min-h-10 items-center gap-2 rounded-lg px-1 text-xs font-semibold text-teal-800 hover:text-teal-950"
+            className="inline-flex min-h-11 items-center gap-2 rounded-lg px-1 text-xs font-semibold text-teal-800 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:ring-offset-2"
           >
             <MapPin className="h-4 w-4" aria-hidden="true" />
             {showPinMap ? "Hide map pin" : "Choose location on map"}
@@ -228,7 +228,7 @@ export function ReportPage({ onSubmitted }: ReportPageProps) {
         </section>
 
         <section className="space-y-2 border-t border-slate-100 pt-4">
-          <label htmlFor="report-note" className="block text-sm font-bold text-slate-900">What did you see? <span className="font-normal text-slate-400">Optional</span></label>
+          <label htmlFor="report-note" className="block text-sm font-bold text-slate-900">What did you see? <span className="font-normal text-slate-600">Optional</span></label>
           <textarea
             id="report-note"
             value={note}
@@ -238,7 +238,7 @@ export function ReportPage({ onSubmitted }: ReportPageProps) {
             placeholder="For example: plastic waste blocking the inlet after heavy rain"
             className="w-full resize-y rounded-xl border border-slate-300 px-3 py-2.5 text-sm text-slate-900 outline-none placeholder:text-slate-400 focus:border-teal-600 focus:ring-2 focus:ring-teal-100"
           />
-          <p className="text-right text-[11px] text-slate-400">{note.length}/500</p>
+          <p className="text-right text-[11px] text-slate-600">{note.length}/500</p>
         </section>
 
         {error && <p role="alert" className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2.5 text-sm text-rose-800">{error}</p>}
@@ -368,7 +368,7 @@ function ResultCard({ result, onReset }: { result: ReportResult; onReset: () => 
 
       {report.needs_review && <p className="rounded-lg border border-amber-200 bg-amber-100 px-3 py-2 text-xs font-medium text-amber-900">This report needs a field review before the result is treated as confirmed.</p>}
 
-      <button type="button" onClick={onReset} className="inline-flex min-h-10 items-center gap-2 rounded-lg px-2 text-sm font-semibold text-teal-900 hover:bg-white/70">
+      <button type="button" onClick={onReset} className="inline-flex min-h-11 items-center gap-2 rounded-lg px-2 text-sm font-semibold text-teal-900 hover:bg-white/70 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:ring-offset-2">
         <RotateCcw className="h-4 w-4" aria-hidden="true" /> Report another drain
       </button>
     </section>

@@ -9,3 +9,9 @@
 7. **Honest Limits:** Heuristic index (not hydraulic modelling), 30 m DEM over flat terrain (neighbourhood scale), estimated waste/homes metrics.
 8. **Business Model & Impact:** State drainage agencies (e.g. LAWMA/Ministry of Environment), flood insurers, estate managers, climate funds.
 9. **Roadmap (No-Code Future):** WhatsApp + Pidgin reporting, waste-picker/recycler marketplace paying per kg, multi-city scaling.
+
+## Deck branding
+
+- Use the shared [DrainWatch AI mark](../frontend/public/drainwatch-mark.svg) on the title and closing slides; use it as the app favicon too.
+- Keep the base palette consistent: deep teal `#0F766E`, slate `#0F172A`, and amber `#F2B84B`.
+- Use the app's color-blind-safe risk palette in risk charts and legends: critical plum `#8F426F`, high orange `#8A4B00`, moderate blue `#005B96`, and low green-teal `#006B50`. Always include the written risk label with color.

@@ -10,7 +10,7 @@ interface GeneratedPlan {
   usingMock: boolean;
 }
 
-const ROUTE_COLORS = ["#0f766e", "#7c3aed", "#c2410c", "#0369a1", "#be123c"];
+const ROUTE_COLORS = ["#005b96", "#8f426f", "#8a4b00", "#006b50", "#475569"];
 
 function escapeHtml(value: unknown) {
   return String(value ?? "").replace(/[&<>"']/g, (char) =>
@@ -56,7 +56,7 @@ export function CrewPlanner({ drains }: { drains: Drain[] }) {
           <span className="mb-1.5 flex items-center gap-1.5"><Clock3 className="h-4 w-4 text-slate-400" aria-hidden="true" /> Shift hours</span>
           <input type="number" min={1} max={24} step={0.5} required value={hours} onChange={(event) => setHours(Number(event.target.value))} className="min-h-11 w-full rounded-lg border border-slate-300 px-3 text-base outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100" />
         </label>
-        <button type="submit" disabled={loading} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-teal-800 px-5 text-sm font-bold text-white shadow-sm hover:bg-teal-900 disabled:cursor-wait disabled:opacity-70 sm:col-span-1">
+        <button type="submit" disabled={loading} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-teal-800 px-5 text-sm font-bold text-white shadow-sm hover:bg-teal-900 focus:outline-none focus:ring-2 focus:ring-teal-700 focus:ring-offset-2 disabled:cursor-wait disabled:opacity-70 sm:col-span-1">
           <Route className="h-4 w-4" aria-hidden="true" /> {loading ? "Planning route…" : "Generate plan"}
         </button>
         {error && <p role="alert" className="text-sm text-rose-700 sm:col-span-3">{error}</p>}
@@ -170,7 +170,7 @@ function CrewRouteMap({ crews, drains }: { crews: OptimiseResponse["plan"]; drai
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 p-3">
         <h4 className="text-sm font-bold text-slate-900">Crew route</h4>
         <label className="flex items-center gap-2 text-xs font-medium text-slate-500">Show
-          <select value={selectedCrew} onChange={(event) => setSelectedCrew(event.target.value)} className="min-h-9 rounded-lg border border-slate-300 bg-white px-2 text-sm font-semibold text-slate-800">
+          <select value={selectedCrew} onChange={(event) => setSelectedCrew(event.target.value)} className="min-h-11 rounded-lg border border-slate-300 bg-white px-2 text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:ring-offset-2">
             {crews.map((crew, index) => <option key={crew.crew} value={crew.crew}>{crew.crew} · {index + 1}</option>)}
           </select>
         </label>

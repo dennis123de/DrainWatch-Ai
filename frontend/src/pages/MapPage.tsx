@@ -124,14 +124,14 @@ export function MapPage({ drains, zones }: MapPageProps) {
       </section>
 
       <div className="relative h-[52vh] min-h-[340px] w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 shadow-sm sm:h-[58vh] sm:min-h-[420px]">
-        <div ref={containerRef} className="h-full w-full" />
+        <div ref={containerRef} role="region" aria-label="Interactive map of drain locations and catchment zones by estimated risk. Ranked drain details follow." className="h-full w-full" />
         <div className="absolute bottom-3 left-3 z-[400] max-w-[calc(100%-24px)] rounded-xl border border-white/80 bg-white/95 px-3 py-2.5 text-xs shadow-lg backdrop-blur">
           <div className="mb-2 font-semibold text-slate-800">Risk index · estimate</div>
           <div className="flex flex-wrap gap-x-3 gap-y-1.5">
-            <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-red-700" /> 70+ Critical</span>
-            <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-amber-600" /> 45–69 High</span>
-            <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-yellow-500" /> 20–44 Moderate</span>
-            <span className="flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-teal-700" /> &lt;20 Low</span>
+            <span className="flex items-center gap-1.5"><span aria-hidden="true" className="h-3 w-3 rounded-full ring-1 ring-white" style={{ backgroundColor: riskColor(70) }} /> 70+ Critical</span>
+            <span className="flex items-center gap-1.5"><span aria-hidden="true" className="h-3 w-3 rounded-full ring-1 ring-white" style={{ backgroundColor: riskColor(45) }} /> 45–69 High</span>
+            <span className="flex items-center gap-1.5"><span aria-hidden="true" className="h-3 w-3 rounded-full ring-1 ring-white" style={{ backgroundColor: riskColor(20) }} /> 20–44 Moderate</span>
+            <span className="flex items-center gap-1.5"><span aria-hidden="true" className="h-3 w-3 rounded-full ring-1 ring-white" style={{ backgroundColor: riskColor(0) }} /> &lt;20 Low</span>
             <span className="flex items-center gap-1.5"><span className="h-2.5 w-3 rounded-sm border border-slate-500 bg-slate-300/70" /> Catchment zone</span>
           </div>
         </div>
@@ -163,7 +163,7 @@ export function MapPage({ drains, zones }: MapPageProps) {
                 className="rounded-lg px-2.5 py-1 text-xs font-bold text-white"
                 style={{ backgroundColor: riskColor(d.risk) }}
               >
-                {d.risk}
+                {d.risk} <span className="ml-1">{riskLabel(d.risk)}</span>
               </span>
             </div>
           ))}

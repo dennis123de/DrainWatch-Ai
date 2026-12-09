@@ -8,6 +8,13 @@
   z-index: 1;
 }
 
+.leaflet-control-zoom a {
+  width: 44px !important;
+  height: 44px !important;
+  line-height: 44px !important;
+  font-size: 24px !important;
+}
+
 /* Keep the fixed navigation clear of the home indicator on modern phones. */
 nav[aria-label="Primary navigation"] {
   padding-bottom: max(0.5rem, env(safe-area-inset-bottom));

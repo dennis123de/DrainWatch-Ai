@@ -38,7 +38,7 @@ export function DrainPriorityPanel({ drains }: { drains: Drain[] }) {
         </div>
         <label className="flex items-center gap-2 text-xs font-medium text-slate-600">
           Sort by
-          <select value={sortBy} onChange={(event) => setSortBy(event.target.value as SortKey)} className="min-h-10 rounded-lg border border-slate-300 bg-white px-2.5 text-sm text-slate-800 outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100">
+          <select value={sortBy} onChange={(event) => setSortBy(event.target.value as SortKey)} className="min-h-11 rounded-lg border border-slate-300 bg-white px-2.5 text-sm text-slate-800 outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100">
             <option value="risk">Risk score</option>
             <option value="severity">Severity</option>
             <option value="homes">Homes exposed</option>
@@ -100,7 +100,7 @@ function DrainDetail({ drain, rank }: { drain: Drain; rank: number }) {
           <p className="mt-1 text-xs capitalize text-slate-500">{drain.status} · {drain.blockage_type} blockage</p>
         </div>
         <span className="shrink-0 rounded-xl px-3 py-2 text-center text-sm font-bold text-white" style={{ backgroundColor: riskColor(drain.risk) }}>
-          {drain.risk.toFixed(1)}<span className="block text-[9px] font-semibold uppercase tracking-wide">{riskLabel(drain.risk)} risk</span>
+          {drain.risk.toFixed(1)}<span className="block text-[10px] font-semibold uppercase tracking-wide">{riskLabel(drain.risk)} risk</span>
         </span>
       </div>
 
@@ -115,7 +115,7 @@ function DrainDetail({ drain, rank }: { drain: Drain; rank: number }) {
         <div>
           <div className="mb-2 flex items-center justify-between">
             <h5 className="text-xs font-bold uppercase tracking-wide text-slate-600">Risk factors</h5>
-            <span className="text-[10px] text-slate-400">Model inputs · estimates</span>
+            <span className="text-[10px] text-slate-600">Model inputs · estimates</span>
           </div>
           {breakdownEntries.map(([label, value]) => (
             <div key={label} className="mb-2 last:mb-0">
@@ -133,7 +133,7 @@ function DrainDetail({ drain, rank }: { drain: Drain; rank: number }) {
           </div>
         </div>
 
-        <a href={`https://www.openstreetmap.org/?mlat=${drain.lat}&mlon=${drain.lon}#map=17/${drain.lat}/${drain.lon}`} target="_blank" rel="noreferrer" className="inline-flex min-h-10 items-center gap-2 rounded-lg px-1 text-xs font-semibold text-teal-800 hover:text-teal-950">
+        <a href={`https://www.openstreetmap.org/?mlat=${drain.lat}&mlon=${drain.lon}#map=17/${drain.lat}/${drain.lon}`} target="_blank" rel="noreferrer" className="inline-flex min-h-11 items-center gap-2 rounded-lg px-1 text-xs font-semibold text-teal-800 hover:text-teal-950 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:ring-offset-2">
           <MapPin className="h-4 w-4" aria-hidden="true" /> {drain.lat.toFixed(5)}, {drain.lon.toFixed(5)} · Open map
         </a>
       </div>
