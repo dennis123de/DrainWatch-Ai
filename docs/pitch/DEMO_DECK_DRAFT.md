@@ -4,6 +4,9 @@
 slides into the team deck and replace the marked placeholders after the backtest
 and demo screenshots are ready. Do not present placeholder values as results.
 
+**Presentable browser deck:** [Open DEMO_DECK_DRAFT.html](DEMO_DECK_DRAFT.html).
+The external shared presentation is not connected in this workspace.
+
 **Branding:** Use the [DrainWatch AI mark](../../frontend/public/drainwatch-mark.svg),
 deep teal `#0F766E`, slate `#0F172A`, and amber `#F2B84B`. Keep written labels
 beside risk colors. Follow [the pitch outline](../PITCH_OUTLINE.md).

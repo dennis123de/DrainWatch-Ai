@@ -1,6 +1,7 @@
 # Pitch Deck Outline (Green Shift Hacks)
 
-First-draft slide content is in [docs/pitch/DEMO_DECK_DRAFT.md](pitch/DEMO_DECK_DRAFT.md).
+The slide text is in [DEMO_DECK_DRAFT.md](pitch/DEMO_DECK_DRAFT.md), with a
+[presentable HTML slideshow](pitch/DEMO_DECK_DRAFT.html).
 
 1. **Title & Hook:** DrainWatch AI — Clear the right drains *before* the rain hits.
 2. **The Problem:** Urban flooding in Lagos driven by plastic/sachet-choked drains, reactive cleanup, and no prioritisation or proof.
