@@ -14,8 +14,43 @@ def test_cli_help() -> None:
     assert "criticality" in result.stdout
 
 
-def test_cli_subcommands_run() -> None:
-    for cmd in ["fetch-dem", "fetch-buildings", "flow", "criticality", "export"]:
+def test_remaining_cli_subcommands_run(monkeypatch) -> None:
+    from drainwatch_geo import cli
+
+    monkeypatch.setattr(cli, "_compute_flow", lambda *args: print("[STUB]"))
+    monkeypatch.setattr(cli, "_compute_exposure_proxy", lambda *args: print("[STUB]"))
+    for cmd in ["flow", "exposure-proxy", "criticality", "export"]:
         result = runner.invoke(app, [cmd])
         assert result.exit_code == 0
         assert "[STUB]" in result.stdout
+
+
+def test_fetch_commands_delegate_to_pipeline(tmp_path, monkeypatch) -> None:
+    from drainwatch_geo import cli
+
+    calls = []
+    monkeypatch.setattr(cli, "_fetch_dem", lambda *args: calls.append(("dem", args)))
+    monkeypatch.setattr(
+        cli,
+        "_fetch_buildings",
+        lambda *args: calls.append(("buildings", args)),
+    )
+    aoi = tmp_path / "aoi.geojson"
+    out_dir = tmp_path / "processed"
+    aoi.write_text("{}", encoding="utf-8")
+
+    dem_result = runner.invoke(
+        app,
+        ["fetch-dem", "--aoi", str(aoi), "--out-dir", str(out_dir)],
+    )
+    buildings_result = runner.invoke(
+        app,
+        ["fetch-buildings", "--aoi", str(aoi), "--out-dir", str(out_dir)],
+    )
+
+    assert dem_result.exit_code == 0
+    assert buildings_result.exit_code == 0
+    assert [call[0] for call in calls] == ["dem", "buildings"]
+    assert calls[0][1][0] == aoi
+    assert calls[0][1][2] == out_dir
+    assert calls[1][1] == (aoi, out_dir)

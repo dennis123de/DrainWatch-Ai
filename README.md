@@ -100,7 +100,9 @@ npm --prefix frontend run build
 - [Photo and Location Privacy](docs/PRIVACY.md)
 - [Honest Limitations](docs/LIMITATIONS.md)
 - [Demo Script](docs/DEMO_SCRIPT.md) · [Pitch Outline](docs/PITCH_OUTLINE.md) · [Judge Q&A](docs/JUDGE_QA.md) · [Runbook](docs/RUNBOOK.md)
+- [Contributing and working agreements](CONTRIBUTING.md)
 - [Release freeze and bug triage](docs/RELEASE.md)
+- [Cross-device QA checklist](docs/QA_CHECKLIST.md)
 
 ## Honest Limits
 

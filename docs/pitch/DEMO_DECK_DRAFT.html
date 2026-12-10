@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0f766e" />
+    <title>DrainWatch AI — Pitch Deck Draft</title>
+    <style>
+      :root { color-scheme: light; --teal:#0f766e; --teal-dark:#064e49; --slate:#0f172a; --muted:#526170; --amber:#f2b84b; --paper:#f6f8f6; --line:#dce5e2; --plum:#8f426f; --orange:#8a4b00; --blue:#005b96; --green:#006b50; }
+      * { box-sizing:border-box; }
+      body { margin:0; background:#0b2427; color:var(--slate); font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+      button { font:inherit; }
+      .stage { display:grid; min-height:calc(100svh - 68px); place-items:center; padding:24px; }
+      .slide { display:none; position:relative; width:min(100%, 1280px); aspect-ratio:16/9; min-height:560px; max-height:calc(100svh - 120px); overflow:auto; padding:clamp(34px,5vw,76px); border-radius:20px; background:var(--paper); box-shadow:0 24px 80px #06141680; }
+      .slide.active { display:flex; flex-direction:column; }
+      .eyebrow { margin:0 0 16px; color:var(--teal); font-size:clamp(12px,1vw,17px); font-weight:800; letter-spacing:.16em; text-transform:uppercase; }
+      h1,h2,h3,p { margin-top:0; }
+      h1 { max-width:860px; margin-bottom:22px; color:var(--slate); font-size:clamp(46px,6.1vw,86px); line-height:.98; letter-spacing:-.06em; }
+      h2 { max-width:1040px; margin-bottom:28px; color:var(--slate); font-size:clamp(34px,4.2vw,58px); line-height:1.04; letter-spacing:-.045em; }
+      h3 { margin-bottom:10px; font-size:clamp(18px,2vw,26px); }
+      p,li { color:var(--muted); font-size:clamp(17px,1.8vw,25px); line-height:1.42; }
+      .brand { display:flex; align-items:center; gap:14px; margin-bottom:auto; color:var(--teal-dark); font-size:15px; font-weight:800; letter-spacing:.04em; }
+      .mark { width:52px; height:52px; flex:none; }
+      .hero { justify-content:center; background:radial-gradient(circle at 85% 20%, #cce4dd 0 14%, transparent 14.2%), linear-gradient(135deg,#f6f8f6 0%,#e5f1ed 100%); }
+      .hero h1 { max-width:850px; }
+      .hero .hook { max-width:780px; color:var(--teal-dark); font-size:clamp(21px,2.4vw,34px); font-weight:650; }
+      .hero .flowline { display:inline-flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
+      .chip { display:inline-flex; align-items:center; gap:8px; padding:10px 15px; border:1px solid #bdd5cf; border-radius:999px; background:#ffffffc9; color:var(--teal-dark); font-size:clamp(14px,1.25vw,18px); font-weight:750; }
+      .slide-no { position:absolute; right:clamp(28px,4vw,58px); bottom:24px; color:#72817e; font-size:14px; font-weight:700; }
+      .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; }
+      .grid.two { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .card { min-width:0; padding:clamp(18px,2.4vw,30px); border:1px solid var(--line); border-radius:18px; background:#fff; }
+      .card p:last-child { margin-bottom:0; }
+      .card strong { color:var(--slate); }
+      .bigquote { max-width:980px; margin:0 0 30px; color:var(--teal-dark); font-size:clamp(27px,3.8vw,50px); font-weight:800; line-height:1.1; letter-spacing:-.035em; }
+      .equation { display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:12px; margin:16px 0 24px; }
+      .factor { min-width:190px; padding:22px 18px; border-radius:16px; background:#e6f1ee; text-align:center; }
+      .factor b { display:block; color:var(--teal-dark); font-size:20px; }
+      .factor small { display:block; margin-top:7px; color:var(--muted); font-size:14px; }
+      .times { color:#7a8a86; font-size:28px; font-weight:600; }
+      .steps { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin:12px 0 22px; }
+      .step { padding:18px; border-top:5px solid var(--teal); border-radius:12px; background:#fff; }
+      .step em { display:block; margin-bottom:10px; color:var(--teal); font-size:16px; font-style:normal; font-weight:850; }
+      .step strong { color:var(--slate); font-size:clamp(16px,1.55vw,21px); }
+      .placeholder { display:grid; min-height:150px; place-items:center; padding:24px; border:2px dashed #9ab5ad; border-radius:18px; background:#edf4f1; color:#42645c; font-size:18px; font-weight:750; text-align:center; }
+      .status { padding:22px; border-left:7px solid var(--amber); border-radius:10px; background:#fff3d4; color:#704600; font-size:clamp(19px,2vw,27px); font-weight:800; }
+      .risk { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
+      .risk span { padding:8px 12px; border-radius:999px; color:#fff; font-size:14px; font-weight:800; }
+      .risk .critical { background:var(--plum); } .risk .high { background:var(--orange); } .risk .moderate { background:var(--blue); } .risk .low { background:var(--green); }
+      .roadmap { display:flex; align-items:stretch; gap:14px; margin:12px 0 24px; }
+      .roadmap .card { flex:1; }
+      .arrow { align-self:center; color:var(--teal); font-size:26px; font-weight:900; }
+      details.notes { margin-top:auto; padding-top:16px; color:#5b6b66; font-size:14px; }
+      details.notes summary { width:max-content; cursor:pointer; color:#667872; font-size:13px; font-weight:750; }
+      details.notes p { max-width:1000px; margin:10px 0 0; color:#53645f; font-size:15px; }
+      .controls { display:flex; min-height:68px; align-items:center; justify-content:center; gap:18px; color:#d5e5e1; }
+      .controls button { min-width:100px; min-height:44px; padding:8px 16px; border:1px solid #67908a; border-radius:12px; background:#123b3e; color:white; cursor:pointer; font-weight:750; }
+      .controls button:disabled { opacity:.45; cursor:not-allowed; }
+      .controls button:focus-visible { outline:3px solid var(--amber); outline-offset:3px; }
+      #counter { min-width:72px; text-align:center; font-variant-numeric:tabular-nums; }
+      #progress { position:fixed; top:0; left:0; z-index:5; height:5px; background:var(--amber); transition:width .2s ease; }
+      @media (max-width:760px) {
+        .stage { min-height:calc(100svh - 64px); padding:10px; }
+        .slide { min-height:calc(100svh - 88px); max-height:none; aspect-ratio:auto; padding:30px 24px 54px; border-radius:14px; }
+        .grid,.grid.two { grid-template-columns:1fr; }
+        .steps { grid-template-columns:repeat(2,minmax(0,1fr)); }
+        .roadmap { flex-direction:column; }
+        .arrow { align-self:center; transform:rotate(90deg); }
+      }
+      @media print {
+        @page { size:13.333in 7.5in; margin:0; }
+        body { background:#fff; }
+        .stage { display:block; min-height:0; padding:0; }
+        .slide,.slide.active { display:flex !important; width:13.333in; height:7.5in; min-height:0; max-height:none; aspect-ratio:auto; overflow:hidden; padding:.7in; border-radius:0; box-shadow:none; break-after:page; page-break-after:always; }
+        .controls,#progress { display:none !important; }
+        details.notes { display:none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="progress" aria-hidden="true"></div>
+    <main class="stage" aria-label="DrainWatch AI pitch deck">
+      <section class="slide hero active" aria-labelledby="s1-title">
+        <div class="brand"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#0f766e"/><path d="M24 7c-3.1 4.1-5 7.1-5 10a5 5 0 0 0 10 0c0-2.9-1.9-5.9-5-10Z" fill="#f2b84b"/><path d="M12 23h24M12 30h24M17 20v12M24 20v12M31 20v12" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="2.4"/><path d="M10 38c3-2 5-2 8 0s5 2 8 0 5-2 8 0 5 2 8 0" fill="none" stroke="#bfe9df" stroke-linecap="round" stroke-width="2.4"/></svg> GREEN SHIFT HACKS</div>
+        <p class="eyebrow">A field decision-support demo for Surulere, Lagos</p>
+        <h1 id="s1-title">Clear the right drains before the rain.</h1>
+        <p class="hook">DrainWatch AI helps city teams decide which blocked drains to clear first.</p>
+        <div class="flowline"><span class="chip">Photo reports</span><span class="chip">Estimated exposure</span><span class="chip">Rainfall forecast</span><span class="chip">Ranked cleanup plan</span></div>
+        <details class="notes"><summary>Speaker notes</summary><p>Introduce this as a field decision-support demo for one Surulere study area, not a citywide flood prediction system. Add team names before presenting.</p></details><span class="slide-no">01</span>
+      </section>
+
+      <section class="slide" aria-labelledby="s2-title">
+        <p class="eyebrow">The problem</p><h2 id="s2-title">Crews need a ranked work list, not another disconnected report.</h2>
+        <div class="grid">
+          <article class="card"><h3>Reports arrive</h3><p>Photos and observations tell teams where a drain may be blocked.</p></article>
+          <article class="card"><h3>Priority is unclear</h3><p>A blockage score alone does not show downstream exposure or approaching rain.</p></article>
+          <article class="card"><h3>Time is limited</h3><p>Field teams need an explainable order of work for the crews and hours they have.</p></article>
+        </div>
+        <details class="notes"><summary>Speaker notes</summary><p>Frame this as an operational prioritisation problem. Do not imply DrainWatch replaces drainage inspections or flood warning systems. Avoid unsupported citywide flooding statistics.</p></details><span class="slide-no">02</span>
+      </section>
+
+      <section class="slide" aria-labelledby="s3-title">
+        <p class="eyebrow">Why not just a classifier?</p><h2 id="s3-title">A severe blockage is not automatically the highest priority.</h2>
+        <div class="equation"><div class="factor"><b>Severity</b><small>Estimated from a drain photo</small></div><span class="times">×</span><div class="factor"><b>Exposure</b><small>Estimated from mapped buildings and terrain</small></div><span class="times">×</span><div class="factor"><b>Rainfall</b><small>Forecast input for relative risk</small></div></div>
+        <p class="bigquote">A 0–100 relative prioritisation index — not a flood-depth prediction.</p>
+        <div class="risk"><span class="critical">Critical</span><span class="high">High</span><span class="moderate">Moderate</span><span class="low">Low</span></div>
+        <details class="notes"><summary>Speaker notes</summary><p>Explain that location and rainfall add operational context an image classifier cannot provide. The score is a heuristic and category labels accompany its colors.</p></details><span class="slide-no">03</span>
+      </section>
+
+      <section class="slide" aria-labelledby="s4-title">
+        <p class="eyebrow">How it works</p><h2 id="s4-title">From a field report to a crew plan.</h2>
+        <div class="steps"><div class="step"><em>01 · REPORT</em><strong>Photo + location</strong></div><div class="step"><em>02 · ASSESS</em><strong>Severity + blockage type</strong></div><div class="step"><em>03 · PRIORITISE</em><strong>Exposure + rainfall → risk</strong></div><div class="step"><em>04 · DISPATCH</em><strong>Ranked map + crew route</strong></div></div>
+        <div class="placeholder">Screenshot placeholders: report result · risk map · crew planner · rainfall simulator</div>
+        <details class="notes"><summary>Speaker notes</summary><p>Replace the placeholder with screenshots from the current build. The report scorer can use deterministic demo fallback; clearly identify sample output when that mode is active.</p></details><span class="slide-no">04</span>
+      </section>
+
+      <section class="slide" aria-labelledby="s5-title">
+        <p class="eyebrow">Live demo</p><h2 id="s5-title">Report → map → plan → simulator.</h2>
+        <div class="grid two"><article class="card"><h3>1 · Report and rank</h3><p>Open the QR report form, submit a safe sample photo, then show the result and drain priority on the map.</p></article><article class="card"><h3>2 · Plan and compare</h3><p>Set 3 crews and 8 hours, generate the route, then compare rainfall scenarios with and without cleanup.</p></article></div>
+        <p style="margin-top:22px"><strong>Demo values are estimates.</strong> Keep the offline fallback ready.</p>
+        <details class="notes"><summary>Speaker notes</summary><p>Capture screenshots or a screen recording after the cross-device QA run. Keep homes-protected and risk-change figures labeled as estimates.</p></details><span class="slide-no">05</span>
+      </section>
+
+      <section class="slide" aria-labelledby="s6-title">
+        <p class="eyebrow">Validation · current status</p><h2 id="s6-title">The regional flood report is context, not proof for this study area.</h2>
+        <div class="status">Backtest and random-baseline comparison pending.</div>
+        <div class="grid two" style="margin-top:20px"><article class="card"><h3>What is documented</h3><p>A June 2026 report names flooded areas across Lagos. Rainfall archive values are gridded estimates, not local rain-gauge readings.</p></article><article class="card"><h3>What is not verified</h3><p>No reported affected street has been confirmed inside the provisional Bode Thomas study area.</p></article></div>
+        <details class="notes"><summary>Speaker notes</summary><p>Only add the top-risk vs. random-baseline chart after issue #25 is complete. If a valid spatial comparison is available, say “consistent with,” not prediction accuracy.</p></details><span class="slide-no">06</span>
+      </section>
+
+      <section class="slide" aria-labelledby="s7-title">
+        <p class="eyebrow">Operational impact</p><h2 id="s7-title">Make limited crew time count.</h2>
+        <div class="grid three"><article class="card"><h3>Ranked work</h3><p>Turn reports into an ordered list for a chosen crew count and shift.</p></article><article class="card"><h3>Visible assumptions</h3><p>Show the risk factors behind the order so teams can challenge the estimate.</p></article><article class="card"><h3>Scenario planning</h3><p>Compare risk estimates with and without assumed cleanup.</p></article></div>
+        <div class="placeholder" style="margin-top:20px">Impact metric placeholder — insert only values checked against the current demo data and assumptions.</div>
+        <details class="notes"><summary>Speaker notes</summary><p>The prototype supports prioritisation; it does not prove a specific number of homes was protected or waste removed.</p></details><span class="slide-no">07</span>
+      </section>
+
+      <section class="slide" aria-labelledby="s8-title">
+        <p class="eyebrow">Honest limits</p><h2 id="s8-title">Useful prioritisation, with clear limits.</h2>
+        <div class="grid two"><article class="card"><h3>Heuristic index</h3><p>Not hydraulic modelling or a flood-depth forecast.</p></article><article class="card"><h3>Coarse terrain</h3><p>~30 m elevation data over very flat terrain; neighbourhood scale only.</p></article><article class="card"><h3>Incomplete mapping</h3><p>Drain and building coverage is incomplete; the study area and exposure remain provisional.</p></article><article class="card"><h3>Photo uncertainty</h3><p>Image quality can affect scoring; low-confidence cases need field review.</p></article></div>
+        <details class="notes"><summary>Speaker notes</summary><p>State that the Bode Thomas boundary is not a validated watershed. Homes-protected and waste-removed figures are estimates, not measured outcomes.</p></details><span class="slide-no">08</span>
+      </section>
+
+      <section class="slide" aria-labelledby="s9-title">
+        <p class="eyebrow">Potential users · roadmap</p><h2 id="s9-title">Start with one catchment. Validate with crews. Expand carefully.</h2>
+        <div class="roadmap"><article class="card"><h3>Prototype</h3><p>Ranked map and cleanup plan for one study area.</p></article><span class="arrow">→</span><article class="card"><h3>Field pilot</h3><p>Validate exposure data and workflow with drainage teams.</p></article><span class="arrow">→</span><article class="card"><h3>Future options</h3><p>WhatsApp/Pidgin reporting, recycler coordination, more catchments.</p></article></div>
+        <p><strong>Potential users:</strong> city drainage teams and estate managers. Insurers and climate funders are partners to validate, not secured customers.</p>
+        <details class="notes"><summary>Speaker notes</summary><p>Mark all roadmap items as future work. Close with the decision-support value: clear the right drains before the rain.</p></details><span class="slide-no">09</span>
+      </section>
+    </main>
+    <nav class="controls" aria-label="Slide controls"><button id="prev" type="button" aria-label="Previous slide">← Previous</button><span id="counter" aria-live="polite">1 / 9</span><button id="next" type="button" aria-label="Next slide">Next →</button></nav>
+    <script>
+      const slides=[...document.querySelectorAll('.slide')];let current=0;const counter=document.querySelector('#counter');const progress=document.querySelector('#progress');const prev=document.querySelector('#prev');const next=document.querySelector('#next');
+      function show(index){current=Math.max(0,Math.min(slides.length-1,index));slides.forEach((slide,i)=>{slide.classList.toggle('active',i===current);slide.setAttribute('aria-hidden',String(i!==current));});counter.textContent=`${current+1} / ${slides.length}`;progress.style.width=`${((current+1)/slides.length)*100}%`;prev.disabled=current===0;next.disabled=current===slides.length-1;}
+      prev.addEventListener('click',()=>show(current-1));next.addEventListener('click',()=>show(current+1));document.addEventListener('keydown',event=>{if(event.key==='ArrowRight'||event.key==='PageDown'||event.key===' '){event.preventDefault();show(current+1);}else if(event.key==='ArrowLeft'||event.key==='PageUp'){event.preventDefault();show(current-1);}else if(event.key==='Home'){show(0);}else if(event.key==='End'){show(slides.length-1);}});show(0);
+    </script>
+  </body>
+</html>
