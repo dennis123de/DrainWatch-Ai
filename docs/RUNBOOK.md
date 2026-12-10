@@ -21,9 +21,9 @@ SQLite; live-mode routes exclude any stale mock records left in that database.
    QR code uses the active frontend origin; set `VITE_PUBLIC_URL` to the canonical
    public frontend origin when you need QR links to use a specific deployed domain.
    The `/report` path is rewritten to the single-page app and opens the report form.
-3. Both services default to mock mode. Configure any provider key in the hosting
-   dashboard or team password manager; never commit it. The external vision provider
-   is currently a stub, so a key alone does not enable real vision scoring.
+3. The Render API runs in live mode; use `DEMO_MODE=mock` only for local/offline
+   recovery. `VISION_PROVIDER=mock` remains the default because the external vision
+   provider is currently a stub; a key alone does not enable real vision scoring.
 
 The free Render service may sleep when idle, so its first request can take longer.
 
