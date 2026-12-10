@@ -21,6 +21,8 @@ def test_remaining_cli_subcommands_run(monkeypatch) -> None:
     monkeypatch.setattr(cli, "_compute_flow", lambda *args: print("[STUB]"))
     monkeypatch.setattr(cli, "_compute_exposure_proxy", lambda *args: print("[STUB]"))
     monkeypatch.setattr(cli, "_fetch_drains", lambda *args: print("[STUB]"))
+    monkeypatch.setattr(cli, "_compute_criticality", lambda *args: print("[STUB]"))
+    monkeypatch.setattr(cli, "_export_outputs", lambda *args: print("[STUB]"))
     for cmd in ["fetch-drains", "flow", "exposure-proxy", "criticality", "export"]:
         result = runner.invoke(app, [cmd])
         assert result.exit_code == 0
@@ -71,3 +73,34 @@ def test_fetch_commands_delegate_to_pipeline(tmp_path, monkeypatch) -> None:
     assert calls[0][1][2] == out_dir
     assert calls[1][1] == (aoi, out_dir)
     assert calls[2][1] == (aoi, tmp_path / "dem.tif", out_dir)
+
+
+def test_criticality_command_passes_dem_and_threshold(tmp_path, monkeypatch) -> None:
+    from drainwatch_geo import cli
+
+    calls = []
+    monkeypatch.setattr(cli, "_compute_criticality", lambda *args: calls.append(args))
+    paths = [tmp_path / name for name in ("drains.geojson", "buildings.geojson", "zones.geojson")]
+    dem = tmp_path / "dem.tif"
+    out_dir = tmp_path / "output"
+    result = runner.invoke(
+        app,
+        [
+            "criticality",
+            "--drains",
+            str(paths[0]),
+            "--buildings",
+            str(paths[1]),
+            "--catchments",
+            str(paths[2]),
+            "--dem",
+            str(dem),
+            "--rel-elev-m",
+            "1.5",
+            "--out-dir",
+            str(out_dir),
+        ],
+    )
+
+    assert result.exit_code == 0
+    assert calls == [(paths[0], paths[1], paths[2], dem, 1.5, out_dir)]

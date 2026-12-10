@@ -90,16 +90,27 @@ def exposure_proxy(
 
 @app.command("criticality")
 def criticality(
-    drains: Path = typer.Option(Path("../data/sample/drains.geojson"), help="Drains GeoJSON"),
-    buildings: Path = typer.Option(Path("../data/processed/buildings.geojson"), help="Buildings"),
+    drains: Path = typer.Option(
+        GeoConfig().output_dir / "drains.geojson",
+        help="Drains GeoJSON",
+    ),
+    buildings: Path = typer.Option(
+        GeoConfig().output_dir / "buildings.geojson",
+        help="Building footprints GeoJSON",
+    ),
     catchments: Path = typer.Option(
-        Path("../data/processed/catchments.geojson"), help="Catchments"
+        GeoConfig().output_dir / "catchments.geojson",
+        help="Catchments GeoJSON",
+    ),
+    dem: Path = typer.Option(
+        GeoConfig().output_dir / "dem_clipped.tif",
+        help="Clipped DEM used to estimate relative elevation",
     ),
     rel_elev_m: float = typer.Option(GeoConfig().rel_elevation_threshold_m, help="Rel elev (m)"),
     out_dir: Path = typer.Option(GeoConfig().output_dir, help="Output directory"),
 ) -> None:
     """Compute per-drain homes_exposed and criticality."""
-    _compute_criticality(drains, buildings, catchments, rel_elev_m, out_dir)
+    _compute_criticality(drains, buildings, catchments, dem, rel_elev_m, out_dir)
 
 
 @app.command("export")
