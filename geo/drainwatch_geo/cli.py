@@ -8,6 +8,7 @@ from drainwatch_geo.buildings import fetch_buildings as _fetch_buildings
 from drainwatch_geo.config import GeoConfig
 from drainwatch_geo.criticality import compute_criticality as _compute_criticality
 from drainwatch_geo.dem import fetch_dem as _fetch_dem
+from drainwatch_geo.drains import fetch_drains as _fetch_drains
 from drainwatch_geo.export import export_outputs as _export_outputs
 from drainwatch_geo.flow import compute_flow as _compute_flow
 from drainwatch_geo.waterways import compute_exposure_proxy as _compute_exposure_proxy
@@ -33,6 +34,19 @@ def fetch_buildings(
 ) -> None:
     """Download and clip building footprints to the AOI."""
     _fetch_buildings(aoi, out_dir)
+
+
+@app.command("fetch-drains")
+def fetch_drains(
+    aoi: Path = typer.Option(GeoConfig().aoi_path, help="Path to AOI GeoJSON"),
+    dem: Path = typer.Option(
+        GeoConfig().output_dir / "dem_clipped.tif",
+        help="Clipped DEM path used to rank candidate locations",
+    ),
+    out_dir: Path = typer.Option(GeoConfig().output_dir, help="Output directory"),
+) -> None:
+    """Fetch provisional OSM road-junction drainage candidates."""
+    _fetch_drains(aoi, dem, out_dir)
 
 
 @app.command("flow")
