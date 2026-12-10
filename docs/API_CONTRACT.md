@@ -153,6 +153,7 @@ cleanup durations, travel speed, and impact values are heuristic assumptions.
 ## `POST /api/simulate`
 Request: `{ "rainfall_mm": 60.0, "cleaned_drain_ids": ["DRN-004", "DRN-001"] }`
 Response: `{ "zones_before": <FeatureCollection>, "zones_after": <FeatureCollection>, "summary": { "avg_risk_before": 62.4, "avg_risk_after": 31.8, "homes_protected_estimate": 307, "note": "Heuristic estimate" } }`
+Unknown or non-visible drain IDs in `cleaned_drain_ids` return `404`.
 
 ## `POST /api/cleanups` & `PATCH /api/cleanups/{id}/complete`
 - `POST /api/cleanups`: `{ "drain_id": "DRN-004", "crew": "Crew 1" }` → returns cleanup job record.

@@ -1,20 +1,28 @@
 """What-if rainfall & cleanup simulation endpoint."""
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from app.api.zones import build_zones_geojson
 from app.db import get_db
-from app.models import Drain
 from app.schemas import SimulateIn, SimulateOut
+from app.services.data_scope import query_visible_drains
 
 router = APIRouter(prefix="/api/simulate", tags=["simulate"])
 
 
 @router.post("", response_model=SimulateOut)
 def run_simulation(body: SimulateIn, db: Session = Depends(get_db)) -> SimulateOut:
-    drains = db.query(Drain).all()
-    cleaned_set = set(body.cleaned_drain_ids)
+    drains = query_visible_drains(db).all()
+    requested_cleaned_ids = set(body.cleaned_drain_ids)
+    known_drain_ids = {drain.id for drain in drains}
+    unknown_drain_ids = requested_cleaned_ids - known_drain_ids
+    if unknown_drain_ids:
+        raise HTTPException(
+            status_code=404,
+            detail=f"Drain not found: {', '.join(sorted(unknown_drain_ids))}",
+        )
+    cleaned_set = requested_cleaned_ids
 
     zones_before = build_zones_geojson(drains, body.rainfall_mm, cleaned_ids=set())
     zones_after = build_zones_geojson(drains, body.rainfall_mm, cleaned_ids=cleaned_set)

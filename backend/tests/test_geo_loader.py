@@ -13,7 +13,7 @@ from app.api import zones as zones_api
 from app.db import Base
 from app.models import Drain
 from app.seed import seed as seed_module
-from app.services import geo_loader
+from app.services import data_scope, geo_loader
 
 
 def _write_collection(path: Path, features: list[dict]) -> None:
@@ -66,8 +66,7 @@ def _zone_feature() -> dict:
 def _set_settings(monkeypatch, settings: SimpleNamespace) -> None:
     monkeypatch.setattr(geo_loader, "get_settings", lambda: settings)
     monkeypatch.setattr(seed_module, "get_settings", lambda: settings)
-    monkeypatch.setattr(drains_api, "get_settings", lambda: settings)
-    monkeypatch.setattr(zones_api, "get_settings", lambda: settings)
+    monkeypatch.setattr(data_scope, "get_settings", lambda: settings)
 
 
 def test_geo_loader_uses_samples_only_in_mock_mode(tmp_path, monkeypatch) -> None:
@@ -105,6 +104,24 @@ def test_non_mock_geo_loader_fails_instead_of_falling_back_to_samples(
 
     with pytest.raises(FileNotFoundError, match="Real geo data is required"):
         geo_loader.load_drains_geojson()
+
+
+def test_committed_live_aoi_layers_are_provisional_real_data(monkeypatch) -> None:
+    repo_root = Path(__file__).resolve().parents[2]
+    settings = SimpleNamespace(DEMO_MODE="live", DATA_DIR=repo_root / "data")
+    _set_settings(monkeypatch, settings)
+
+    drains = geo_loader.load_drains_geojson()["features"]
+    zones = geo_loader.load_zones_geojson()["features"]
+
+    assert len(drains) >= 30
+    assert all(feature["properties"]["mock"] is False for feature in drains)
+    assert all(
+        feature["properties"]["verification_status"] == "provisional_osm_derived"
+        for feature in drains
+    )
+    assert len(zones) >= 1
+    assert all(feature["properties"]["mock"] is False for feature in zones)
 
 
 def test_live_mode_seeds_real_drains_and_routes_hide_stale_mocks(tmp_path, monkeypatch) -> None:
