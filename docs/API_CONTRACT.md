@@ -144,6 +144,12 @@ Response:
 }
 ```
 
+Selection is greedy by estimated exposure value per travel-plus-cleanup minute.
+The next stop is recalculated from the crew's current location; ties prefer the
+shorter travel time and then drain ID. Drains that cannot fit within the crew's
+remaining time budget are returned in `unscheduled`. Zero crews is valid, and
+cleanup durations, travel speed, and impact values are heuristic assumptions.
+
 ## `POST /api/simulate`
 Request: `{ "rainfall_mm": 60.0, "cleaned_drain_ids": ["DRN-004", "DRN-001"] }`
 Response: `{ "zones_before": <FeatureCollection>, "zones_after": <FeatureCollection>, "summary": { "avg_risk_before": 62.4, "avg_risk_after": 31.8, "homes_protected_estimate": 307, "note": "Heuristic estimate" } }`

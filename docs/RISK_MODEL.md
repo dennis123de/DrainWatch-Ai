@@ -52,6 +52,7 @@ provisional catchment boundaries are consumed without smoothing.
 - **Optimiser objective:** Greedy selection by `value / total_time_min`, where:
   $$\text{value} = \text{homes\_exposed} \times s \times (0.30 + 0.70 \cdot r)$$
   subject to each crew's `hours * 60` minute budget, with nearest-neighbour ordering from the crew's current position.
+- **Deterministic ties:** Equal value-per-minute choices prefer the shorter travel time, then the lexicographically smaller drain ID. Candidates that do not fit the remaining time budget stay unscheduled.
 
 ## Waste Removed (Estimate)
 

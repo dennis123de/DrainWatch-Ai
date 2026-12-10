@@ -31,7 +31,7 @@ def optimise_crews(
             plan=[],
             homes_protected_estimate=0,
             risk_reduced=0.0,
-            unscheduled=[d.id for d in candidates],
+            unscheduled=sorted(d.id for d in candidates),
             assumptions={
                 "travel_speed_kmh": settings.TRAVEL_SPEED_KMH,
                 "cleanup_base_min": settings.CLEANUP_BASE_MIN,
@@ -57,7 +57,7 @@ def optimise_crews(
 
         while remaining:
             best_id = None
-            best_score = -1.0
+            best_priority = None
             best_travel = 0.0
             best_dur = 0.0
 
@@ -69,10 +69,13 @@ def optimise_crews(
                 if elapsed + total_min > budget_min:
                     continue
                 s = clamp((d.severity or 0.0) / 100.0)
-                value = d.homes_exposed * s * (settings.RISK_RAIN_BASE + settings.RISK_RAIN_WEIGHT * r)
+                value = (
+                    d.homes_exposed * s * (settings.RISK_RAIN_BASE + settings.RISK_RAIN_WEIGHT * r)
+                )
                 score = value / max(total_min, 1.0)
-                if score > best_score:
-                    best_score = score
+                priority = (-score, travel_min, did)
+                if best_priority is None or priority < best_priority:
+                    best_priority = priority
                     best_id = did
                     best_travel = travel_min
                     best_dur = dur_min
@@ -101,7 +104,7 @@ def optimise_crews(
         plan=plans,
         homes_protected_estimate=homes_protected,
         risk_reduced=round(risk_reduced, 1),
-        unscheduled=list(remaining.keys()),
+        unscheduled=sorted(remaining),
         assumptions={
             "travel_speed_kmh": settings.TRAVEL_SPEED_KMH,
             "cleanup_base_min": settings.CLEANUP_BASE_MIN,
