@@ -11,7 +11,7 @@ services:
       - key: PYTHON_VERSION
         value: 3.11.11
       - key: DEMO_MODE
-        value: mock
+        value: live
       - key: VISION_PROVIDER
         value: mock
       - key: CORS_ORIGINS

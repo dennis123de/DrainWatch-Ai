@@ -3,10 +3,10 @@
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
-from app.config import get_settings
 from app.db import get_db
 from app.models import Drain
 from app.schemas import DrainDetailOut, DrainOut, ReportOut
+from app.services.data_scope import query_visible_drains
 from app.services.rainfall import fetch_rainfall
 from app.services.risk import compute_risk
 
@@ -41,9 +41,7 @@ def list_drains(
     db: Session = Depends(get_db),
 ) -> list[DrainOut]:
     rain = fetch_rainfall()
-    query = db.query(Drain)
-    if get_settings().DEMO_MODE != "mock":
-        query = query.filter(Drain.mock.is_(False))
+    query = query_visible_drains(db)
     drains = query.order_by(Drain.id).all()
     items = [_to_drain_out(d, rain.total_24h_mm) for d in drains]
     if sort == "severity":
@@ -55,9 +53,7 @@ def list_drains(
 
 @router.get("/{drain_id}", response_model=DrainDetailOut)
 def get_drain(drain_id: str, db: Session = Depends(get_db)) -> DrainDetailOut:
-    query = db.query(Drain).filter(Drain.id == drain_id)
-    if get_settings().DEMO_MODE != "mock":
-        query = query.filter(Drain.mock.is_(False))
+    query = query_visible_drains(db).filter(Drain.id == drain_id)
     drain = query.first()
     if not drain:
         raise HTTPException(status_code=404, detail="Drain not found")

@@ -1,0 +1,1928 @@
+{
+  "type": "FeatureCollection",
+  "name": "Bode Thomas OSM-derived drainage candidates",
+  "source": "https://api.openstreetmap.org/api/0.6/map",
+  "attribution": "© OpenStreetMap contributors",
+  "generated_at": "2026-12-10T07:47:36.899519+00:00",
+  "osm_base_timestamp": null,
+  "bbox": [
+    3.3461,
+    6.4858,
+    3.3636,
+    6.4926
+  ],
+  "candidate_count": 46,
+  "verification_status": "provisional_osm_derived",
+  "ordering": "DEM elevation ascending, then distance to mapped waterway ascending",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-OSM-1802512419",
+        "name": "Babs Animashaun Street / Ajegunle Canal crossing (OSM drainage candidate)",
+        "severity": null,
+        "blockage_type": "none",
+        "confidence": 0.0,
+        "homes_exposed": 0,
+        "criticality": 0.0,
+        "catchment_id": null,
+        "status": "unverified",
+        "last_report_at": null,
+        "mock": false,
+        "source": "osm_waterway_and_road_junctions",
+        "verification_status": "provisional_osm_derived",
+        "candidate_type": "road_waterway_crossing",
+        "osm_node_id": "1802512419",
+        "osm_url": "https://www.openstreetmap.org/node/1802512419",
+        "osm_way_ids": [
+          "152826751",
+          "280398136"
+        ],
+        "street_names": [
+          "Babs Animashaun Street",
+          "Ajegunle Canal"
+        ],
+        "dem_elevation_m_estimate": 2.0,
+        "nearest_waterway": "Ajegunle Canal",
+        "waterway_distance_m_estimate": 5.47,
+        "crossing_waterways": [
+          "Ajegunle Canal"
+        ],
+        "homes_exposed_is_estimate": true,
+        "criticality_method": "building-footprint proxy within provisional D8 catchment and relative-elevation threshold"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.3486407,
+          6.4920547
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-OSM-2400903272",
+        "name": "Western Avenue / Ajegunle Creek crossing (OSM drainage candidate)",
+        "severity": null,
+        "blockage_type": "none",
+        "confidence": 0.0,
+        "homes_exposed": 0,
+        "criticality": 0.0,
+        "catchment_id": null,
+        "status": "unverified",
+        "last_report_at": null,
+        "mock": false,
+        "source": "osm_waterway_and_road_junctions",
+        "verification_status": "provisional_osm_derived",
+        "candidate_type": "road_waterway_crossing",
+        "osm_node_id": "2400903272",
+        "osm_url": "https://www.openstreetmap.org/node/2400903272",
+        "osm_way_ids": [
+          "166893834",
+          "231756314"
+        ],
+        "street_names": [
+          "Western Avenue",
+          "Ajegunle Creek"
+        ],
+        "dem_elevation_m_estimate": 2.0,
+        "nearest_waterway": "Ajegunle Creek",
+        "waterway_distance_m_estimate": 13.32,
+        "crossing_waterways": [
+          "Ajegunle Creek"
+        ],
+        "homes_exposed_is_estimate": true,
+        "criticality_method": "building-footprint proxy within provisional D8 catchment and relative-elevation threshold"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.3632521,
+          6.4897695
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-OSM-2400903299",
+        "name": "Western Avenue / Ajegunle Creek crossing (OSM drainage candidate)",
+        "severity": null,
+        "blockage_type": "none",
+        "confidence": 0.0,
+        "homes_exposed": 0,
+        "criticality": 0.0,
+        "catchment_id": null,
+        "status": "unverified",
+        "last_report_at": null,
+        "mock": false,
+        "source": "osm_waterway_and_road_junctions",
+        "verification_status": "provisional_osm_derived",
+        "candidate_type": "road_waterway_crossing",
+        "osm_node_id": "2400903299",
+        "osm_url": "https://www.openstreetmap.org/node/2400903299",
+        "osm_way_ids": [
+          "166893834",
+          "231756298"
+        ],
+        "street_names": [
+          "Western Avenue",
+          "Ajegunle Creek"
+        ],
+        "dem_elevation_m_estimate": 2.0,
+        "nearest_waterway": "Ajegunle Creek",
+        "waterway_distance_m_estimate": 14.6,
+        "crossing_waterways": [
+          "Ajegunle Creek"
+        ],
+        "homes_exposed_is_estimate": true,
+        "criticality_method": "building-footprint proxy within provisional D8 catchment and relative-elevation threshold"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.3633375,
+          6.4897889
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-OSM-1802511699",
+        "name": "Alhaji Muniru Close / Taoridi Street junction near Ajegunle Canal (OSM drainage candidate)",
+        "severity": null,
+        "blockage_type": "none",
+        "confidence": 0.0,
+        "homes_exposed": 52,
+        "criticality": 0.2842,
+        "catchment_id": "CAT-003",
+        "status": "unverified",
+        "last_report_at": null,
+        "mock": false,
+        "source": "osm_waterway_and_road_junctions",
+        "verification_status": "provisional_osm_derived",
+        "candidate_type": "street_junction",
+        "osm_node_id": "1802511699",
+        "osm_url": "https://www.openstreetmap.org/node/1802511699",
+        "osm_way_ids": [
+          "169080012",
+          "206634560"
+        ],
+        "street_names": [
+          "Alhaji Muniru Close",
+          "Taoridi Street"
+        ],
+        "dem_elevation_m_estimate": 3.0,
+        "nearest_waterway": "Ajegunle Canal",
+        "waterway_distance_m_estimate": 178.96,
+        "homes_exposed_is_estimate": true,
+        "criticality_method": "building-footprint proxy within provisional D8 catchment and relative-elevation threshold"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.3477583,
+          6.4887953
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-OSM-2162808362",
+        "name": "Adamu Orisha Crescent / Curtis Adeniyi Jones Close junction (OSM drainage candidate)",
+        "severity": null,
+        "blockage_type": "none",
+        "confidence": 0.0,
+        "homes_exposed": 0,
+        "criticality": 0.0,
+        "catchment_id": null,
+        "status": "unverified",
+        "last_report_at": null,
+        "mock": false,
+        "source": "osm_waterway_and_road_junctions",
+        "verification_status": "provisional_osm_derived",
+        "candidate_type": "street_junction",
+        "osm_node_id": "2162808362",
+        "osm_url": "https://www.openstreetmap.org/node/2162808362",
+        "osm_way_ids": [
+          "206280949",
+          "90288349"
+        ],
+        "street_names": [
+          "Adamu Orisha Crescent",
+          "Curtis Adeniyi Jones Close"
+        ],
+        "dem_elevation_m_estimate": 3.0,
+        "nearest_waterway": "Ajegunle Canal",
+        "waterway_distance_m_estimate": 638.59,
+        "homes_exposed_is_estimate": true,
+        "criticality_method": "building-footprint proxy within provisional D8 catchment and relative-elevation threshold"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.3552584,
+          6.4924605
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-OSM-1802511836",
+        "name": "Balogun Close / Taoridi Street junction near Ajegunle Canal (OSM drainage candidate)",
+        "severity": null,
+        "blockage_type": "none",
+        "confidence": 0.0,
+        "homes_exposed": 74,
+        "criticality": 0.4044,
+        "catchment_id": "CAT-003",
+        "status": "unverified",
+        "last_report_at": null,
+        "mock": false,
+        "source": "osm_waterway_and_road_junctions",
+        "verification_status": "provisional_osm_derived",
+        "candidate_type": "street_junction",
+        "osm_node_id": "1802511836",
+        "osm_url": "https://www.openstreetmap.org/node/1802511836",
+        "osm_way_ids": [
+          "169080012",
+          "206634555"
+        ],
+        "street_names": [
+          "Balogun Close",
+          "Taoridi Street"
+        ],
+        "dem_elevation_m_estimate": 4.0,
+        "nearest_waterway": "Ajegunle Canal",
+        "waterway_distance_m_estimate": 152.22,
+        "homes_exposed_is_estimate": true,
+        "criticality_method": "building-footprint proxy within provisional D8 catchment and relative-elevation threshold"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.3475222,
+          6.4889026
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-OSM-1472631312",
+        "name": "Iponri Estate Road / Western Avenue junction near Ajegunle Creek (OSM drainage candidate)",
+        "severity": null,
+        "blockage_type": "none",
+        "confidence": 0.0,
+        "homes_exposed": 0,
+        "criticality": 0.0,
+        "catchment_id": null,
+        "status": "unverified",
+        "last_report_at": null,
+        "mock": false,
+        "source": "osm_waterway_and_road_junctions",
+        "verification_status": "provisional_osm_derived",
+        "candidate_type": "street_junction",
+        "osm_node_id": "1472631312",
+        "osm_url": "https://www.openstreetmap.org/node/1472631312",
+        "osm_way_ids": [
+          "1364452484",
+          "1541019433"
+        ],
+        "street_names": [
+          "Iponri Estate Road",
+          "Western Avenue"
+        ],
+        "dem_elevation_m_estimate": 4.0,
+        "nearest_waterway": "Ajegunle Creek",
+        "waterway_distance_m_estimate": 153.05,
+        "homes_exposed_is_estimate": true,
+        "criticality_method": "building-footprint proxy within provisional D8 catchment and relative-elevation threshold"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.3627298,
+          6.4911809
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-OSM-12635318139",
+        "name": "Iponri Estate Road / Western Avenue junction near Ajegunle Creek (OSM drainage candidate)",
+        "severity": null,
+        "blockage_type": "none",
+        "confidence": 0.0,
+        "homes_exposed": 0,
+        "criticality": 0.0,
+        "catchment_id": null,
+        "status": "unverified",
+        "last_report_at": null,
+        "mock": false,
+        "source": "osm_waterway_and_road_junctions",
+        "verification_status": "provisional_osm_derived",
+        "candidate_type": "street_junction",
+        "osm_node_id": "12635318139",
+        "osm_url": "https://www.openstreetmap.org/node/12635318139",
+        "osm_way_ids": [
+          "1364452483",
+          "1541019433"
+        ],
+        "street_names": [
+          "Iponri Estate Road",
+          "Western Avenue"
+        ],
+        "dem_elevation_m_estimate": 4.0,
+        "nearest_waterway": "Ajegunle Creek",
+        "waterway_distance_m_estimate": 181.81,
+        "homes_exposed_is_estimate": true,
+        "criticality_method": "building-footprint proxy within provisional D8 catchment and relative-elevation threshold"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.3626576,
+          6.4914316
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-OSM-91273468",
+        "name": "Ishau Adewale Street / Sabiu Ajose Cresent junction (OSM drainage candidate)",
+        "severity": null,
+        "blockage_type": "none",
+        "confidence": 0.0,
+        "homes_exposed": 38,
+        "criticality": 0.2077,
+        "catchment_id": "CAT-002",
+        "status": "unverified",
+        "last_report_at": null,
+        "mock": false,
+        "source": "osm_waterway_and_road_junctions",
+        "verification_status": "provisional_osm_derived",
+        "candidate_type": "street_junction",
+        "osm_node_id": "91273468",
+        "osm_url": "https://www.openstreetmap.org/node/91273468",
+        "osm_way_ids": [
+          "10561270",
+          "10561271"
+        ],
+        "street_names": [
+          "Ishau Adewale Street",
+          "Sabiu Ajose Cresent"
+        ],
+        "dem_elevation_m_estimate": 4.0,
+        "nearest_waterway": "Ajegunle Creek",
+        "waterway_distance_m_estimate": 335.83,
+        "homes_exposed_is_estimate": true,
+        "criticality_method": "building-footprint proxy within provisional D8 catchment and relative-elevation threshold"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.3585676,
+          6.48988
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-OSM-91273411",
+        "name": "Modupe Johnson Cresent / Sabiu Ajose Cresent junction (OSM drainage candidate)",
+        "severity": null,
+        "blockage_type": "none",
+        "confidence": 0.0,
+        "homes_exposed": 0,
+        "criticality": 0.0,
+        "catchment_id": null,
+        "status": "unverified",
+        "last_report_at": null,
+        "mock": false,
+        "source": "osm_waterway_and_road_junctions",
+        "verification_status": "provisional_osm_derived",
+        "candidate_type": "street_junction",
+        "osm_node_id": "91273411",
+        "osm_url": "https://www.openstreetmap.org/node/91273411",
+        "osm_way_ids": [
+          "10219985",
+          "10561270"
+        ],
+        "street_names": [
+          "Modupe Johnson Cresent",
+          "Sabiu Ajose Cresent"
+        ],
+        "dem_elevation_m_estimate": 4.0,
+        "nearest_waterway": "Ajegunle Creek",
+        "waterway_distance_m_estimate": 490.81,
+        "homes_exposed_is_estimate": true,
+        "criticality_method": "building-footprint proxy within provisional D8 catchment and relative-elevation threshold"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.3580157,
+          6.4916237
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-OSM-2845164245",
+        "name": "Bode Thomas Street / Eko Club close junction (OSM drainage candidate)",
+        "severity": null,
+        "blockage_type": "none",
+        "confidence": 0.0,
+        "homes_exposed": 0,
+        "criticality": 0.0,
+        "catchment_id": null,
+        "status": "unverified",
+        "last_report_at": null,
+        "mock": false,
+        "source": "osm_waterway_and_road_junctions",
+        "verification_status": "provisional_osm_derived",
+        "candidate_type": "street_junction",
+        "osm_node_id": "2845164245",
+        "osm_url": "https://www.openstreetmap.org/node/2845164245",
+        "osm_way_ids": [
+          "206277497",
+          "280398140"
+        ],
+        "street_names": [
+          "Bode Thomas Street",
+          "Eko Club close"
+        ],
+        "dem_elevation_m_estimate": 4.0,
+        "nearest_waterway": "Ajegunle Canal",
+        "waterway_distance_m_estimate": 523.65,
+        "homes_exposed_is_estimate": true,
+        "criticality_method": "building-footprint proxy within provisional D8 catchment and relative-elevation threshold"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.3533956,
+          6.4899287
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-OSM-5187510426",
+        "name": "Adeniran Ogunsanya Street / Bode Thomas Street junction (OSM drainage candidate)",
+        "severity": null,
+        "blockage_type": "none",
+        "confidence": 0.0,
+        "homes_exposed": 0,
+        "criticality": 0.0,
+        "catchment_id": null,
+        "status": "unverified",
+        "last_report_at": null,
+        "mock": false,
+        "source": "osm_waterway_and_road_junctions",
+        "verification_status": "provisional_osm_derived",
+        "candidate_type": "street_junction",
+        "osm_node_id": "5187510426",
+        "osm_url": "https://www.openstreetmap.org/node/5187510426",
+        "osm_way_ids": [
+          "10636727",
+          "280398140"
+        ],
+        "street_names": [
+          "Adeniran Ogunsanya Street",
+          "Bode Thomas Street"
+        ],
+        "dem_elevation_m_estimate": 4.0,
+        "nearest_waterway": "Ajegunle Creek",
+        "waterway_distance_m_estimate": 574.38,
+        "homes_exposed_is_estimate": true,
+        "criticality_method": "building-footprint proxy within provisional D8 catchment and relative-elevation threshold"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.3561717,
+          6.4897989
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-OSM-2400903208",
+        "name": "Western Avenue / Ajegunle Creek crossing (OSM drainage candidate)",
+        "severity": null,
+        "blockage_type": "none",
+        "confidence": 0.0,
+        "homes_exposed": 0,
+        "criticality": 0.0,
+        "catchment_id": null,
+        "status": "unverified",
+        "last_report_at": null,
+        "mock": false,
+        "source": "osm_waterway_and_road_junctions",
+        "verification_status": "provisional_osm_derived",
+        "candidate_type": "road_waterway_crossing",
+        "osm_node_id": "2400903208",
+        "osm_url": "https://www.openstreetmap.org/node/2400903208",
+        "osm_way_ids": [
+          "166893834",
+          "231756310"
+        ],
+        "street_names": [
+          "Western Avenue",
+          "Ajegunle Creek"
+        ],
+        "dem_elevation_m_estimate": 5.0,
+        "nearest_waterway": "Ajegunle Creek",
+        "waterway_distance_m_estimate": 14.62,
+        "crossing_waterways": [
+          "Ajegunle Creek"
+        ],
+        "homes_exposed_is_estimate": true,
+        "criticality_method": "building-footprint proxy within provisional D8 catchment and relative-elevation threshold"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.363459,
+          6.4898338
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-OSM-1802512390",
+        "name": "Babs Animashaun Street / Taoridi Street junction near Ajegunle Canal (OSM drainage candidate)",
+        "severity": null,
+        "blockage_type": "none",
+        "confidence": 0.0,
+        "homes_exposed": 0,
+        "criticality": 0.0,
+        "catchment_id": null,
+        "status": "unverified",
+        "last_report_at": null,
+        "mock": false,
+        "source": "osm_waterway_and_road_junctions",
+        "verification_status": "provisional_osm_derived",
+        "candidate_type": "street_junction",
+        "osm_node_id": "1802512390",
+        "osm_url": "https://www.openstreetmap.org/node/1802512390",
+        "osm_way_ids": [
+          "169080012",
+          "280398137"
+        ],
+        "street_names": [
+          "Babs Animashaun Street",
+          "Taoridi Street"
+        ],
+        "dem_elevation_m_estimate": 5.0,
+        "nearest_waterway": "Ajegunle Canal",
+        "waterway_distance_m_estimate": 110.51,
+        "homes_exposed_is_estimate": true,
+        "criticality_method": "building-footprint proxy within provisional D8 catchment and relative-elevation threshold"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.348626,
+          6.4905116
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-OSM-5187510442",
+        "name": "Babs Animashaun Street / Chief Natufe Street junction (OSM drainage candidate)",
+        "severity": null,
+        "blockage_type": "none",
+        "confidence": 0.0,
+        "homes_exposed": 93,
+        "criticality": 0.5082,
+        "catchment_id": "CAT-003",
+        "status": "unverified",
+        "last_report_at": null,
+        "mock": false,
+        "source": "osm_waterway_and_road_junctions",
+        "verification_status": "provisional_osm_derived",
+        "candidate_type": "street_junction",
+        "osm_node_id": "5187510442",
+        "osm_url": "https://www.openstreetmap.org/node/5187510442",
+        "osm_way_ids": [
+          "10219989",
+          "92451124"
+        ],
+        "street_names": [
+          "Babs Animashaun Street",
+          "Chief Natufe Street"
+        ],
+        "dem_elevation_m_estimate": 5.0,
+        "nearest_waterway": "Ajegunle Canal",
+        "waterway_distance_m_estimate": 315.94,
+        "homes_exposed_is_estimate": true,
+        "criticality_method": "building-footprint proxy within provisional D8 catchment and relative-elevation threshold"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.34858,
+          6.4878658
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-OSM-1047196665",
+        "name": "Animashaun Street / Bode Thomas Street junction (OSM drainage candidate)",
+        "severity": null,
+        "blockage_type": "none",
+        "confidence": 0.0,
+        "homes_exposed": 0,
+        "criticality": 0.0,
+        "catchment_id": null,
+        "status": "unverified",
+        "last_report_at": null,
+        "mock": false,
+        "source": "osm_waterway_and_road_junctions",
+        "verification_status": "provisional_osm_derived",
+        "candidate_type": "street_junction",
+        "osm_node_id": "1047196665",
+        "osm_url": "https://www.openstreetmap.org/node/1047196665",
+        "osm_way_ids": [
+          "280398140",
+          "90288328"
+        ],
+        "street_names": [
+          "Animashaun Street",
+          "Bode Thomas Street"
+        ],
+        "dem_elevation_m_estimate": 5.0,
+        "nearest_waterway": "Ajegunle Canal",
+        "waterway_distance_m_estimate": 356.31,
+        "homes_exposed_is_estimate": true,
+        "criticality_method": "building-footprint proxy within provisional D8 catchment and relative-elevation threshold"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.3499396,
+          6.4886862
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-OSM-1047196162",
+        "name": "Aibu Street / Oyediran Street junction (OSM drainage candidate)",
+        "severity": null,
+        "blockage_type": "none",
+        "confidence": 0.0,
+        "homes_exposed": 119,
+        "criticality": 0.6503,
+        "catchment_id": "CAT-001",
+        "status": "unverified",
+        "last_report_at": null,
+        "mock": false,
+        "source": "osm_waterway_and_road_junctions",
+        "verification_status": "provisional_osm_derived",
+        "candidate_type": "street_junction",
+        "osm_node_id": "1047196162",
+        "osm_url": "https://www.openstreetmap.org/node/1047196162",
+        "osm_way_ids": [
+          "281439187",
+          "90288342"
+        ],
+        "street_names": [
+          "Aibu Street",
+          "Oyediran Street"
+        ],
+        "dem_elevation_m_estimate": 5.0,
+        "nearest_waterway": "Ajegunle Canal",
+        "waterway_distance_m_estimate": 537.67,
+        "homes_exposed_is_estimate": true,
+        "criticality_method": "building-footprint proxy within provisional D8 catchment and relative-elevation threshold"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.3524743,
+          6.4887641
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-OSM-84627341",
+        "name": "Bode Thomas Street / Ajegunle Creek crossing (OSM drainage candidate)",
+        "severity": null,
+        "blockage_type": "none",
+        "confidence": 0.0,
+        "homes_exposed": 0,
+        "criticality": 0.0,
+        "catchment_id": null,
+        "status": "unverified",
+        "last_report_at": null,
+        "mock": false,
+        "source": "osm_waterway_and_road_junctions",
+        "verification_status": "provisional_osm_derived",
+        "candidate_type": "road_waterway_crossing",
+        "osm_node_id": "84627341",
+        "osm_url": "https://www.openstreetmap.org/node/84627341",
+        "osm_way_ids": [
+          "166893834",
+          "280398138"
+        ],
+        "street_names": [
+          "Bode Thomas Street",
+          "Ajegunle Creek"
+        ],
+        "dem_elevation_m_estimate": 6.0,
+        "nearest_waterway": "Ajegunle Creek",
+        "waterway_distance_m_estimate": 10.48,
+        "crossing_waterways": [
+          "Ajegunle Creek"
+        ],
+        "homes_exposed_is_estimate": true,
+        "criticality_method": "building-footprint proxy within provisional D8 catchment and relative-elevation threshold"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.3612357,
+          6.4881994
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-OSM-91273555",
+        "name": "Bode Thomas Street / Iponri Estate Road junction near Ajegunle Creek (OSM drainage candidate)",
+        "severity": null,
+        "blockage_type": "none",
+        "confidence": 0.0,
+        "homes_exposed": 0,
+        "criticality": 0.0,
+        "catchment_id": null,
+        "status": "unverified",
+        "last_report_at": null,
+        "mock": false,
+        "source": "osm_waterway_and_road_junctions",
+        "verification_status": "provisional_osm_derived",
+        "candidate_type": "street_junction",
+        "osm_node_id": "91273555",
+        "osm_url": "https://www.openstreetmap.org/node/91273555",
+        "osm_way_ids": [
+          "10561275",
+          "280398140"
+        ],
+        "street_names": [
+          "Bode Thomas Street",
+          "Iponri Estate Road"
+        ],
+        "dem_elevation_m_estimate": 6.0,
+        "nearest_waterway": "Ajegunle Creek",
+        "waterway_distance_m_estimate": 21.78,
+        "homes_exposed_is_estimate": true,
+        "criticality_method": "building-footprint proxy within provisional D8 catchment and relative-elevation threshold"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.3609675,
+          6.488315
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-OSM-91273550",
+        "name": "Bode Thomas Street / Eric Manuel Cresent junction near Ajegunle Creek (OSM drainage candidate)",
+        "severity": null,
+        "blockage_type": "none",
+        "confidence": 0.0,
+        "homes_exposed": 0,
+        "criticality": 0.0,
+        "catchment_id": null,
+        "status": "unverified",
+        "last_report_at": null,
+        "mock": false,
+        "source": "osm_waterway_and_road_junctions",
+        "verification_status": "provisional_osm_derived",
+        "candidate_type": "street_junction",
+        "osm_node_id": "91273550",
+        "osm_url": "https://www.openstreetmap.org/node/91273550",
+        "osm_way_ids": [
+          "10561274",
+          "280398140"
+        ],
+        "street_names": [
+          "Bode Thomas Street",
+          "Eric Manuel Cresent"
+        ],
+        "dem_elevation_m_estimate": 6.0,
+        "nearest_waterway": "Ajegunle Creek",
+        "waterway_distance_m_estimate": 68.84,
+        "homes_exposed_is_estimate": true,
+        "criticality_method": "building-footprint proxy within provisional D8 catchment and relative-elevation threshold"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.3605799,
+          6.4884909
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-OSM-84627433",
+        "name": "Bode Thomas Street / Iponri Estate Road junction near Ajegunle Creek (OSM drainage candidate)",
+        "severity": null,
+        "blockage_type": "none",
+        "confidence": 0.0,
+        "homes_exposed": 0,
+        "criticality": 0.0,
+        "catchment_id": null,
+        "status": "unverified",
+        "last_report_at": null,
+        "mock": false,
+        "source": "osm_waterway_and_road_junctions",
+        "verification_status": "provisional_osm_derived",
+        "candidate_type": "street_junction",
+        "osm_node_id": "84627433",
+        "osm_url": "https://www.openstreetmap.org/node/84627433",
+        "osm_way_ids": [
+          "10561276",
+          "133792623"
+        ],
+        "street_names": [
+          "Bode Thomas Street",
+          "Iponri Estate Road"
+        ],
+        "dem_elevation_m_estimate": 6.0,
+        "nearest_waterway": "Ajegunle Creek",
+        "waterway_distance_m_estimate": 80.69,
+        "homes_exposed_is_estimate": true,
+        "criticality_method": "building-footprint proxy within provisional D8 catchment and relative-elevation threshold"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.3622616,
+          6.4884523
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-OSM-91273525",
+        "name": "Basheer Augusto Street / Eric Manuel Cresent junction near Ajegunle Creek (OSM drainage candidate)",
+        "severity": null,
+        "blockage_type": "none",
+        "confidence": 0.0,
+        "homes_exposed": 0,
+        "criticality": 0.0,
+        "catchment_id": null,
+        "status": "unverified",
+        "last_report_at": null,
+        "mock": false,
+        "source": "osm_waterway_and_road_junctions",
+        "verification_status": "provisional_osm_derived",
+        "candidate_type": "street_junction",
+        "osm_node_id": "91273525",
+        "osm_url": "https://www.openstreetmap.org/node/91273525",
+        "osm_way_ids": [
+          "10561273",
+          "10561274"
+        ],
+        "street_names": [
+          "Basheer Augusto Street",
+          "Eric Manuel Cresent"
+        ],
+        "dem_elevation_m_estimate": 6.0,
+        "nearest_waterway": "Ajegunle Creek",
+        "waterway_distance_m_estimate": 95.33,
+        "homes_exposed_is_estimate": true,
+        "criticality_method": "building-footprint proxy within provisional D8 catchment and relative-elevation threshold"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.3607408,
+          6.4893064
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-OSM-2175184898",
+        "name": "Eric Manuel Cresent / Mustapha Close junction near Ajegunle Creek (OSM drainage candidate)",
+        "severity": null,
+        "blockage_type": "none",
+        "confidence": 0.0,
+        "homes_exposed": 0,
+        "criticality": 0.0,
+        "catchment_id": null,
+        "status": "unverified",
+        "last_report_at": null,
+        "mock": false,
+        "source": "osm_waterway_and_road_junctions",
+        "verification_status": "provisional_osm_derived",
+        "candidate_type": "street_junction",
+        "osm_node_id": "2175184898",
+        "osm_url": "https://www.openstreetmap.org/node/2175184898",
+        "osm_way_ids": [
+          "10561274",
+          "207324982"
+        ],
+        "street_names": [
+          "Eric Manuel Cresent",
+          "Mustapha Close"
+        ],
+        "dem_elevation_m_estimate": 6.0,
+        "nearest_waterway": "Ajegunle Creek",
+        "waterway_distance_m_estimate": 161.16,
+        "homes_exposed_is_estimate": true,
+        "criticality_method": "building-footprint proxy within provisional D8 catchment and relative-elevation threshold"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.360771,
+          6.4900869
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-OSM-91273485",
+        "name": "Basheer Augusto Street / Ishau Adewale Street junction (OSM drainage candidate)",
+        "severity": null,
+        "blockage_type": "none",
+        "confidence": 0.0,
+        "homes_exposed": 0,
+        "criticality": 0.0,
+        "catchment_id": null,
+        "status": "unverified",
+        "last_report_at": null,
+        "mock": false,
+        "source": "osm_waterway_and_road_junctions",
+        "verification_status": "provisional_osm_derived",
+        "candidate_type": "street_junction",
+        "osm_node_id": "91273485",
+        "osm_url": "https://www.openstreetmap.org/node/91273485",
+        "osm_way_ids": [
+          "10561271",
+          "10561273"
+        ],
+        "street_names": [
+          "Basheer Augusto Street",
+          "Ishau Adewale Street"
+        ],
+        "dem_elevation_m_estimate": 6.0,
+        "nearest_waterway": "Ajegunle Creek",
+        "waterway_distance_m_estimate": 362.19,
+        "homes_exposed_is_estimate": true,
+        "criticality_method": "building-footprint proxy within provisional D8 catchment and relative-elevation threshold"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.3586755,
+          6.4905736
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-OSM-1472585342",
+        "name": "Bode Thomas Street / Eric Moore Road junction (OSM drainage candidate)",
+        "severity": null,
+        "blockage_type": "none",
+        "confidence": 0.0,
+        "homes_exposed": 0,
+        "criticality": 0.0,
+        "catchment_id": null,
+        "status": "unverified",
+        "last_report_at": null,
+        "mock": false,
+        "source": "osm_waterway_and_road_junctions",
+        "verification_status": "provisional_osm_derived",
+        "candidate_type": "street_junction",
+        "osm_node_id": "1472585342",
+        "osm_url": "https://www.openstreetmap.org/node/1472585342",
+        "osm_way_ids": [
+          "133797417",
+          "280398140"
+        ],
+        "street_names": [
+          "Bode Thomas Street",
+          "Eric Moore Road"
+        ],
+        "dem_elevation_m_estimate": 6.0,
+        "nearest_waterway": "Ajegunle Canal",
+        "waterway_distance_m_estimate": 489.59,
+        "homes_exposed_is_estimate": true,
+        "criticality_method": "building-footprint proxy within provisional D8 catchment and relative-elevation threshold"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.3527921,
+          6.4896555
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-OSM-6307385471",
+        "name": "Bode Thomas Street / Eric Moore Road junction (OSM drainage candidate)",
+        "severity": null,
+        "blockage_type": "none",
+        "confidence": 0.0,
+        "homes_exposed": 0,
+        "criticality": 0.0,
+        "catchment_id": null,
+        "status": "unverified",
+        "last_report_at": null,
+        "mock": false,
+        "source": "osm_waterway_and_road_junctions",
+        "verification_status": "provisional_osm_derived",
+        "candidate_type": "street_junction",
+        "osm_node_id": "6307385471",
+        "osm_url": "https://www.openstreetmap.org/node/6307385471",
+        "osm_way_ids": [
+          "280398140",
+          "673524763"
+        ],
+        "street_names": [
+          "Bode Thomas Street",
+          "Eric Moore Road"
+        ],
+        "dem_elevation_m_estimate": 6.0,
+        "nearest_waterway": "Ajegunle Canal",
+        "waterway_distance_m_estimate": 496.52,
+        "homes_exposed_is_estimate": true,
+        "criticality_method": "building-footprint proxy within provisional D8 catchment and relative-elevation threshold"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.3529305,
+          6.48972
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-OSM-5187309384",
+        "name": "Adeniran Ogunsanya Street / Modupe Johnson Cresent junction (OSM drainage candidate)",
+        "severity": null,
+        "blockage_type": "none",
+        "confidence": 0.0,
+        "homes_exposed": 0,
+        "criticality": 0.0,
+        "catchment_id": null,
+        "status": "unverified",
+        "last_report_at": null,
+        "mock": false,
+        "source": "osm_waterway_and_road_junctions",
+        "verification_status": "provisional_osm_derived",
+        "candidate_type": "street_junction",
+        "osm_node_id": "5187309384",
+        "osm_url": "https://www.openstreetmap.org/node/5187309384",
+        "osm_way_ids": [
+          "10219985",
+          "10636727"
+        ],
+        "street_names": [
+          "Adeniran Ogunsanya Street",
+          "Modupe Johnson Cresent"
+        ],
+        "dem_elevation_m_estimate": 6.0,
+        "nearest_waterway": "Ajegunle Creek",
+        "waterway_distance_m_estimate": 622.66,
+        "homes_exposed_is_estimate": true,
+        "criticality_method": "building-footprint proxy within provisional D8 catchment and relative-elevation threshold"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.3566214,
+          6.4917362
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-OSM-1047195709",
+        "name": "Itolo Street / Oyediran Street junction (OSM drainage candidate)",
+        "severity": null,
+        "blockage_type": "none",
+        "confidence": 0.0,
+        "homes_exposed": 148,
+        "criticality": 0.8087,
+        "catchment_id": "CAT-001",
+        "status": "unverified",
+        "last_report_at": null,
+        "mock": false,
+        "source": "osm_waterway_and_road_junctions",
+        "verification_status": "provisional_osm_derived",
+        "candidate_type": "street_junction",
+        "osm_node_id": "1047195709",
+        "osm_url": "https://www.openstreetmap.org/node/1047195709",
+        "osm_way_ids": [
+          "281439187",
+          "90288313"
+        ],
+        "street_names": [
+          "Itolo Street",
+          "Oyediran Street"
+        ],
+        "dem_elevation_m_estimate": 6.0,
+        "nearest_waterway": "Ajegunle Canal",
+        "waterway_distance_m_estimate": 704.12,
+        "homes_exposed_is_estimate": true,
+        "criticality_method": "building-footprint proxy within provisional D8 catchment and relative-elevation threshold"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.3534104,
+          6.4875849
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-OSM-1472585362",
+        "name": "Eric Moore Road / Itolo Street junction (OSM drainage candidate)",
+        "severity": null,
+        "blockage_type": "none",
+        "confidence": 0.0,
+        "homes_exposed": 0,
+        "criticality": 0.0,
+        "catchment_id": null,
+        "status": "unverified",
+        "last_report_at": null,
+        "mock": false,
+        "source": "osm_waterway_and_road_junctions",
+        "verification_status": "provisional_osm_derived",
+        "candidate_type": "street_junction",
+        "osm_node_id": "1472585362",
+        "osm_url": "https://www.openstreetmap.org/node/1472585362",
+        "osm_way_ids": [
+          "133797417",
+          "1394158112",
+          "90288313"
+        ],
+        "street_names": [
+          "Eric Moore Road",
+          "Itolo Street"
+        ],
+        "dem_elevation_m_estimate": 6.0,
+        "nearest_waterway": "Ajegunle Canal",
+        "waterway_distance_m_estimate": 707.18,
+        "homes_exposed_is_estimate": true,
+        "criticality_method": "building-footprint proxy within provisional D8 catchment and relative-elevation threshold"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.3540272,
+          6.4880968
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-OSM-2853944906",
+        "name": "Bode Thomas Street / Oyediran Street junction (OSM drainage candidate)",
+        "severity": null,
+        "blockage_type": "none",
+        "confidence": 0.0,
+        "homes_exposed": 166,
+        "criticality": 0.9071,
+        "catchment_id": "CAT-001",
+        "status": "unverified",
+        "last_report_at": null,
+        "mock": false,
+        "source": "osm_waterway_and_road_junctions",
+        "verification_status": "provisional_osm_derived",
+        "candidate_type": "street_junction",
+        "osm_node_id": "2853944906",
+        "osm_url": "https://www.openstreetmap.org/node/2853944906",
+        "osm_way_ids": [
+          "280398140",
+          "281439187"
+        ],
+        "street_names": [
+          "Bode Thomas Street",
+          "Oyediran Street"
+        ],
+        "dem_elevation_m_estimate": 7.0,
+        "nearest_waterway": "Ajegunle Canal",
+        "waterway_distance_m_estimate": 463.93,
+        "homes_exposed_is_estimate": true,
+        "criticality_method": "building-footprint proxy within provisional D8 catchment and relative-elevation threshold"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.3521591,
+          6.4893664
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-OSM-1047196449",
+        "name": "Idita Street / Oyediran Street junction (OSM drainage candidate)",
+        "severity": null,
+        "blockage_type": "none",
+        "confidence": 0.0,
+        "homes_exposed": 166,
+        "criticality": 0.9071,
+        "catchment_id": "CAT-001",
+        "status": "unverified",
+        "last_report_at": null,
+        "mock": false,
+        "source": "osm_waterway_and_road_junctions",
+        "verification_status": "provisional_osm_derived",
+        "candidate_type": "street_junction",
+        "osm_node_id": "1047196449",
+        "osm_url": "https://www.openstreetmap.org/node/1047196449",
+        "osm_way_ids": [
+          "281439187",
+          "90288306"
+        ],
+        "street_names": [
+          "Idita Street",
+          "Oyediran Street"
+        ],
+        "dem_elevation_m_estimate": 7.0,
+        "nearest_waterway": "Ajegunle Canal",
+        "waterway_distance_m_estimate": 613.3,
+        "homes_exposed_is_estimate": true,
+        "criticality_method": "building-footprint proxy within provisional D8 catchment and relative-elevation threshold"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.3528981,
+          6.4882271
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-OSM-1472585363",
+        "name": "Eric Moore Road / Itolo Street junction (OSM drainage candidate)",
+        "severity": null,
+        "blockage_type": "none",
+        "confidence": 0.0,
+        "homes_exposed": 0,
+        "criticality": 0.0,
+        "catchment_id": null,
+        "status": "unverified",
+        "last_report_at": null,
+        "mock": false,
+        "source": "osm_waterway_and_road_junctions",
+        "verification_status": "provisional_osm_derived",
+        "candidate_type": "street_junction",
+        "osm_node_id": "1472585363",
+        "osm_url": "https://www.openstreetmap.org/node/1472585363",
+        "osm_way_ids": [
+          "1394158112",
+          "673524763"
+        ],
+        "street_names": [
+          "Eric Moore Road",
+          "Itolo Street"
+        ],
+        "dem_elevation_m_estimate": 7.0,
+        "nearest_waterway": "Ajegunle Canal",
+        "waterway_distance_m_estimate": 710.9,
+        "homes_exposed_is_estimate": true,
+        "criticality_method": "building-footprint proxy within provisional D8 catchment and relative-elevation threshold"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.3541435,
+          6.4881683
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-OSM-2158182181",
+        "name": "Adebola Ojomu Street / Olatunde Onimole Street junction near Ajegunle Canal (OSM drainage candidate)",
+        "severity": null,
+        "blockage_type": "none",
+        "confidence": 0.0,
+        "homes_exposed": 0,
+        "criticality": 0.0,
+        "catchment_id": null,
+        "status": "unverified",
+        "last_report_at": null,
+        "mock": false,
+        "source": "osm_waterway_and_road_junctions",
+        "verification_status": "provisional_osm_derived",
+        "candidate_type": "street_junction",
+        "osm_node_id": "2158182181",
+        "osm_url": "https://www.openstreetmap.org/node/2158182181",
+        "osm_way_ids": [
+          "114912320",
+          "206277503"
+        ],
+        "street_names": [
+          "Adebola Ojomu Street",
+          "Olatunde Onimole Street"
+        ],
+        "dem_elevation_m_estimate": 8.0,
+        "nearest_waterway": "Ajegunle Canal",
+        "waterway_distance_m_estimate": 49.37,
+        "homes_exposed_is_estimate": true,
+        "criticality_method": "building-footprint proxy within provisional D8 catchment and relative-elevation threshold"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.3476382,
+          6.4915684
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-OSM-2166708459",
+        "name": "Adenuga Street / Yisa Braimoh Close junction near Ajegunle Canal (OSM drainage candidate)",
+        "severity": null,
+        "blockage_type": "none",
+        "confidence": 0.0,
+        "homes_exposed": 116,
+        "criticality": 0.6339,
+        "catchment_id": "CAT-003",
+        "status": "unverified",
+        "last_report_at": null,
+        "mock": false,
+        "source": "osm_waterway_and_road_junctions",
+        "verification_status": "provisional_osm_derived",
+        "candidate_type": "street_junction",
+        "osm_node_id": "2166708459",
+        "osm_url": "https://www.openstreetmap.org/node/2166708459",
+        "osm_way_ids": [
+          "1432708066",
+          "206634554"
+        ],
+        "street_names": [
+          "Adenuga Street",
+          "Yisa Braimoh Close"
+        ],
+        "dem_elevation_m_estimate": 8.0,
+        "nearest_waterway": "Ajegunle Canal",
+        "waterway_distance_m_estimate": 54.85,
+        "homes_exposed_is_estimate": true,
+        "criticality_method": "building-footprint proxy within provisional D8 catchment and relative-elevation threshold"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.3471313,
+          6.4911413
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-OSM-2166708445",
+        "name": "Adenuga Street / Tade Aramolate Close / Williams Close junction near Ajegunle Canal (OSM drainage candidate)",
+        "severity": null,
+        "blockage_type": "none",
+        "confidence": 0.0,
+        "homes_exposed": 0,
+        "criticality": 0.0,
+        "catchment_id": null,
+        "status": "unverified",
+        "last_report_at": null,
+        "mock": false,
+        "source": "osm_waterway_and_road_junctions",
+        "verification_status": "provisional_osm_derived",
+        "candidate_type": "street_junction",
+        "osm_node_id": "2166708445",
+        "osm_url": "https://www.openstreetmap.org/node/2166708445",
+        "osm_way_ids": [
+          "206634547",
+          "206634554",
+          "206634570"
+        ],
+        "street_names": [
+          "Adenuga Street",
+          "Tade Aramolate Close",
+          "Williams Close"
+        ],
+        "dem_elevation_m_estimate": 8.0,
+        "nearest_waterway": "Ajegunle Canal",
+        "waterway_distance_m_estimate": 126.6,
+        "homes_exposed_is_estimate": true,
+        "criticality_method": "building-footprint proxy within provisional D8 catchment and relative-elevation threshold"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.3467263,
+          6.491653
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-OSM-2162793203",
+        "name": "Babs Animashaun Street / Census Close junction near Ajegunle Canal (OSM drainage candidate)",
+        "severity": null,
+        "blockage_type": "none",
+        "confidence": 0.0,
+        "homes_exposed": 116,
+        "criticality": 0.6339,
+        "catchment_id": "CAT-003",
+        "status": "unverified",
+        "last_report_at": null,
+        "mock": false,
+        "source": "osm_waterway_and_road_junctions",
+        "verification_status": "provisional_osm_derived",
+        "candidate_type": "street_junction",
+        "osm_node_id": "2162793203",
+        "osm_url": "https://www.openstreetmap.org/node/2162793203",
+        "osm_way_ids": [
+          "206277502",
+          "280398137"
+        ],
+        "street_names": [
+          "Babs Animashaun Street",
+          "Census Close"
+        ],
+        "dem_elevation_m_estimate": 8.0,
+        "nearest_waterway": "Ajegunle Canal",
+        "waterway_distance_m_estimate": 193.37,
+        "homes_exposed_is_estimate": true,
+        "criticality_method": "building-footprint proxy within provisional D8 catchment and relative-elevation threshold"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.3486006,
+          6.4894377
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-OSM-111776648",
+        "name": "Basheer Augusto Street / Eric Manuel Cresent junction (OSM drainage candidate)",
+        "severity": null,
+        "blockage_type": "none",
+        "confidence": 0.0,
+        "homes_exposed": 122,
+        "criticality": 0.6667,
+        "catchment_id": "CAT-002",
+        "status": "unverified",
+        "last_report_at": null,
+        "mock": false,
+        "source": "osm_waterway_and_road_junctions",
+        "verification_status": "provisional_osm_derived",
+        "candidate_type": "street_junction",
+        "osm_node_id": "111776648",
+        "osm_url": "https://www.openstreetmap.org/node/111776648",
+        "osm_way_ids": [
+          "10561273",
+          "10561274"
+        ],
+        "street_names": [
+          "Basheer Augusto Street",
+          "Eric Manuel Cresent"
+        ],
+        "dem_elevation_m_estimate": 8.0,
+        "nearest_waterway": "Ajegunle Creek",
+        "waterway_distance_m_estimate": 308.89,
+        "homes_exposed_is_estimate": true,
+        "criticality_method": "building-footprint proxy within provisional D8 catchment and relative-elevation threshold"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.3591856,
+          6.4904557
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-OSM-84640365",
+        "name": "Ishau Adewale Street / Modupe Johnson Cresent junction (OSM drainage candidate)",
+        "severity": null,
+        "blockage_type": "none",
+        "confidence": 0.0,
+        "homes_exposed": 0,
+        "criticality": 0.0,
+        "catchment_id": null,
+        "status": "unverified",
+        "last_report_at": null,
+        "mock": false,
+        "source": "osm_waterway_and_road_junctions",
+        "verification_status": "provisional_osm_derived",
+        "candidate_type": "street_junction",
+        "osm_node_id": "84640365",
+        "osm_url": "https://www.openstreetmap.org/node/84640365",
+        "osm_way_ids": [
+          "10219985",
+          "10561271"
+        ],
+        "street_names": [
+          "Ishau Adewale Street",
+          "Modupe Johnson Cresent"
+        ],
+        "dem_elevation_m_estimate": 8.0,
+        "nearest_waterway": "Ajegunle Creek",
+        "waterway_distance_m_estimate": 437.96,
+        "homes_exposed_is_estimate": true,
+        "criticality_method": "building-footprint proxy within provisional D8 catchment and relative-elevation threshold"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.3586729,
+          6.491621
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-OSM-2162793159",
+        "name": "Adedamola Ojoma Close / Bode Thomas Street junction (OSM drainage candidate)",
+        "severity": null,
+        "blockage_type": "none",
+        "confidence": 0.0,
+        "homes_exposed": 183,
+        "criticality": 1.0,
+        "catchment_id": "CAT-001",
+        "status": "unverified",
+        "last_report_at": null,
+        "mock": false,
+        "source": "osm_waterway_and_road_junctions",
+        "verification_status": "provisional_osm_derived",
+        "candidate_type": "street_junction",
+        "osm_node_id": "2162793159",
+        "osm_url": "https://www.openstreetmap.org/node/2162793159",
+        "osm_way_ids": [
+          "206277498",
+          "280398140"
+        ],
+        "street_names": [
+          "Adedamola Ojoma Close",
+          "Bode Thomas Street"
+        ],
+        "dem_elevation_m_estimate": 8.0,
+        "nearest_waterway": "Ajegunle Canal",
+        "waterway_distance_m_estimate": 447.78,
+        "homes_exposed_is_estimate": true,
+        "criticality_method": "building-footprint proxy within provisional D8 catchment and relative-elevation threshold"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.3513974,
+          6.4889866
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-OSM-1047196572",
+        "name": "Animashaun Street / Kernel Street junction (OSM drainage candidate)",
+        "severity": null,
+        "blockage_type": "none",
+        "confidence": 0.0,
+        "homes_exposed": 183,
+        "criticality": 1.0,
+        "catchment_id": "CAT-001",
+        "status": "unverified",
+        "last_report_at": null,
+        "mock": false,
+        "source": "osm_waterway_and_road_junctions",
+        "verification_status": "provisional_osm_derived",
+        "candidate_type": "street_junction",
+        "osm_node_id": "1047196572",
+        "osm_url": "https://www.openstreetmap.org/node/1047196572",
+        "osm_way_ids": [
+          "90288328",
+          "90288419"
+        ],
+        "street_names": [
+          "Animashaun Street",
+          "Kernel Street"
+        ],
+        "dem_elevation_m_estimate": 8.0,
+        "nearest_waterway": "Ajegunle Canal",
+        "waterway_distance_m_estimate": 592.16,
+        "homes_exposed_is_estimate": true,
+        "criticality_method": "building-footprint proxy within provisional D8 catchment and relative-elevation threshold"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.3501944,
+          6.4859498
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-OSM-1047196330",
+        "name": "Bode Thomas Street / Johnson Street junction (OSM drainage candidate)",
+        "severity": null,
+        "blockage_type": "none",
+        "confidence": 0.0,
+        "homes_exposed": 0,
+        "criticality": 0.0,
+        "catchment_id": null,
+        "status": "unverified",
+        "last_report_at": null,
+        "mock": false,
+        "source": "osm_waterway_and_road_junctions",
+        "verification_status": "provisional_osm_derived",
+        "candidate_type": "street_junction",
+        "osm_node_id": "1047196330",
+        "osm_url": "https://www.openstreetmap.org/node/1047196330",
+        "osm_way_ids": [
+          "280398140",
+          "90288340"
+        ],
+        "street_names": [
+          "Bode Thomas Street",
+          "Johnson Street"
+        ],
+        "dem_elevation_m_estimate": 9.0,
+        "nearest_waterway": "Ajegunle Canal",
+        "waterway_distance_m_estimate": 307.77,
+        "homes_exposed_is_estimate": true,
+        "criticality_method": "building-footprint proxy within provisional D8 catchment and relative-elevation threshold"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.3493102,
+          6.4886843
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-OSM-84671428",
+        "name": "Adebola Street / Rasaq Balogun Street junction (OSM drainage candidate)",
+        "severity": null,
+        "blockage_type": "none",
+        "confidence": 0.0,
+        "homes_exposed": 0,
+        "criticality": 0.0,
+        "catchment_id": null,
+        "status": "unverified",
+        "last_report_at": null,
+        "mock": false,
+        "source": "osm_waterway_and_road_junctions",
+        "verification_status": "provisional_osm_derived",
+        "candidate_type": "street_junction",
+        "osm_node_id": "84671428",
+        "osm_url": "https://www.openstreetmap.org/node/84671428",
+        "osm_way_ids": [
+          "10221514",
+          "10221517"
+        ],
+        "street_names": [
+          "Adebola Street",
+          "Rasaq Balogun Street"
+        ],
+        "dem_elevation_m_estimate": 9.0,
+        "nearest_waterway": "Ajegunle Creek",
+        "waterway_distance_m_estimate": 342.53,
+        "homes_exposed_is_estimate": true,
+        "criticality_method": "building-footprint proxy within provisional D8 catchment and relative-elevation threshold"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.3608709,
+          6.4921127
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-OSM-5624600323",
+        "name": "Babs Animashaun Street / Taoridi Street junction near Ajegunle Canal (OSM drainage candidate)",
+        "severity": null,
+        "blockage_type": "none",
+        "confidence": 0.0,
+        "homes_exposed": 118,
+        "criticality": 0.6448,
+        "catchment_id": "CAT-003",
+        "status": "unverified",
+        "last_report_at": null,
+        "mock": false,
+        "source": "osm_waterway_and_road_junctions",
+        "verification_status": "provisional_osm_derived",
+        "candidate_type": "street_junction",
+        "osm_node_id": "5624600323",
+        "osm_url": "https://www.openstreetmap.org/node/5624600323",
+        "osm_way_ids": [
+          "169080012",
+          "280398137"
+        ],
+        "street_names": [
+          "Babs Animashaun Street",
+          "Taoridi Street"
+        ],
+        "dem_elevation_m_estimate": 10.0,
+        "nearest_waterway": "Ajegunle Canal",
+        "waterway_distance_m_estimate": 242.89,
+        "homes_exposed_is_estimate": true,
+        "criticality_method": "building-footprint proxy within provisional D8 catchment and relative-elevation threshold"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.3486073,
+          6.4888174
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-OSM-84627290",
+        "name": "Bode Thomas Street / Ishau Adewale Street junction (OSM drainage candidate)",
+        "severity": null,
+        "blockage_type": "none",
+        "confidence": 0.0,
+        "homes_exposed": 128,
+        "criticality": 0.6995,
+        "catchment_id": "CAT-002",
+        "status": "unverified",
+        "last_report_at": null,
+        "mock": false,
+        "source": "osm_waterway_and_road_junctions",
+        "verification_status": "provisional_osm_derived",
+        "candidate_type": "street_junction",
+        "osm_node_id": "84627290",
+        "osm_url": "https://www.openstreetmap.org/node/84627290",
+        "osm_way_ids": [
+          "10561271",
+          "280398140"
+        ],
+        "street_names": [
+          "Bode Thomas Street",
+          "Ishau Adewale Street"
+        ],
+        "dem_elevation_m_estimate": 10.0,
+        "nearest_waterway": "Ajegunle Creek",
+        "waterway_distance_m_estimate": 293.37,
+        "homes_exposed_is_estimate": true,
+        "criticality_method": "building-footprint proxy within provisional D8 catchment and relative-elevation threshold"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.3586366,
+          6.4891292
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-OSM-84622397",
+        "name": "Babs Animashaun Street / Bode Thomas Street junction (OSM drainage candidate)",
+        "severity": null,
+        "blockage_type": "none",
+        "confidence": 0.0,
+        "homes_exposed": 118,
+        "criticality": 0.6448,
+        "catchment_id": "CAT-003",
+        "status": "unverified",
+        "last_report_at": null,
+        "mock": false,
+        "source": "osm_waterway_and_road_junctions",
+        "verification_status": "provisional_osm_derived",
+        "candidate_type": "street_junction",
+        "osm_node_id": "84622397",
+        "osm_url": "https://www.openstreetmap.org/node/84622397",
+        "osm_way_ids": [
+          "10219989",
+          "280398140",
+          "535066076"
+        ],
+        "street_names": [
+          "Babs Animashaun Street",
+          "Bode Thomas Street"
+        ],
+        "dem_elevation_m_estimate": 12.0,
+        "nearest_waterway": "Ajegunle Canal",
+        "waterway_distance_m_estimate": 253.79,
+        "homes_exposed_is_estimate": true,
+        "criticality_method": "building-footprint proxy within provisional D8 catchment and relative-elevation threshold"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.3485937,
+          6.4886661
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "DRN-OSM-2845881810",
+        "name": "Eric Moore Road / Imam Dauda Street junction (OSM drainage candidate)",
+        "severity": null,
+        "blockage_type": "none",
+        "confidence": 0.0,
+        "homes_exposed": 0,
+        "criticality": 0.0,
+        "catchment_id": null,
+        "status": "unverified",
+        "last_report_at": null,
+        "mock": false,
+        "source": "osm_waterway_and_road_junctions",
+        "verification_status": "provisional_osm_derived",
+        "candidate_type": "street_junction",
+        "osm_node_id": "2845881810",
+        "osm_url": "https://www.openstreetmap.org/node/2845881810",
+        "osm_way_ids": [
+          "133797417",
+          "280477075"
+        ],
+        "street_names": [
+          "Eric Moore Road",
+          "Imam Dauda Street"
+        ],
+        "dem_elevation_m_estimate": 13.0,
+        "nearest_waterway": "Ajegunle Creek",
+        "waterway_distance_m_estimate": 573.2,
+        "homes_exposed_is_estimate": true,
+        "criticality_method": "building-footprint proxy within provisional D8 catchment and relative-elevation threshold"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          3.355135,
+          6.4866203
+        ]
+      }
+    }
+  ],
+  "criticality_method": "building-footprint proxy within provisional D8 catchment and relative-elevation threshold",
+  "relative_elevation_threshold_m_estimate": 2.0,
+  "building_footprints_sampled": 1414,
+  "building_elevation_samples_skipped": 26
+}

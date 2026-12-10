@@ -7,6 +7,12 @@ Quick recovery steps during live testing or judging (`QA-02`).
 The repository includes a Render blueprint for the API (`render.yaml`) and a Vercel
 configuration for the Vite frontend (`frontend/vercel.json`).
 
+The Render blueprint runs in live mode and requires the committed
+`data/processed/drains.geojson` and `data/processed/zones.geojson` outputs. They
+contain provisional OSM-derived candidates and heuristic zones, not field-verified
+inlets or validated watersheds. At startup, the API seeds these records into
+SQLite; live-mode routes exclude any stale mock records left in that database.
+
 1. Import the repository into Render as a Blueprint and create the `drainwatch-api`
    web service. Set `CORS_ORIGINS` to the frontend's Vercel origin (no trailing slash),
    then redeploy the API.

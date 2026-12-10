@@ -9,13 +9,14 @@ from sqlalchemy.orm import Session
 from app.db import get_db
 from app.models import CleanupJob, Drain
 from app.schemas import CleanupCreateIn, CleanupOut
+from app.services.data_scope import query_visible_cleanup_jobs, query_visible_drains
 
 router = APIRouter(prefix="/api/cleanups", tags=["cleanups"])
 
 
 @router.post("", response_model=CleanupOut)
 def create_cleanup(body: CleanupCreateIn, db: Session = Depends(get_db)) -> CleanupOut:
-    drain = db.query(Drain).filter(Drain.id == body.drain_id).first()
+    drain = query_visible_drains(db).filter(Drain.id == body.drain_id).first()
     if not drain:
         raise HTTPException(status_code=404, detail="Drain not found")
 
@@ -47,7 +48,7 @@ async def complete_cleanup(
     after_image: UploadFile | None = File(default=None),
     db: Session = Depends(get_db),
 ) -> CleanupOut:
-    job = db.query(CleanupJob).filter(CleanupJob.id == cleanup_id).first()
+    job = query_visible_cleanup_jobs(db).filter(CleanupJob.id == cleanup_id).first()
     if not job:
         raise HTTPException(status_code=404, detail="Cleanup job not found")
 
@@ -55,7 +56,7 @@ async def complete_cleanup(
     job.completed_at = datetime.now(UTC)
     job.verified = after_image is not None
 
-    drain = db.query(Drain).filter(Drain.id == job.drain_id).first()
+    drain = query_visible_drains(db).filter(Drain.id == job.drain_id).first()
     if drain:
         drain.status = "cleared"
 
