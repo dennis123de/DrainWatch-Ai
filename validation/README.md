@@ -51,3 +51,23 @@ The reproducible outputs are `validation/backtest_figure.svg` and
 `validation/backtest_results.json`. The figure and Slide 6 in the pitch draft
 show this no-go result and its limitations; do not describe it as evidence that
 DrainWatch's ranking is consistent with the event or as statistical accuracy.
+
+## DATA-01 photo-label audit
+
+The metadata-only copy of Jabarii's DATA-01 package is in `validation/data01/`.
+It inventories **15 photos**, below the original 30-photo target; the raw images
+are excluded from Git per the source instructions and repository policy. The
+package has 14 user-supplied photos and one attributed Wikimedia reference.
+
+The labels contain **0/15** completed consensus rows. Both independent reviewer
+worksheets and the reconciliation sheet have **0** completed rows, so human
+agreement, model accuracy, and image-rejection rates are **not estimable**. The
+existing `eval/run_eval.py` run loaded 15 rows but confirmed that it is still a
+TODO stub; it does not call a vision provider or compute metrics. No image
+inference was run or presented as a baseline.
+
+Only PHOTO-015 has embedded GPS. It is an Onitsha camera location, not a
+surveyed drain, and is outside the Bode Thomas AOI. It is not a 28 June 2026
+flood observation and cannot be counted in the historical backtest. The
+backtest remains not estimable because there are no verified in-AOI event
+locations.

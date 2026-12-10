@@ -10,10 +10,10 @@ of the issue's original 30-photo target and is not yet a human-labelled test set
 are blank and `label_status=pending_review`. `mock=false` means the photo is
 real; it does not mean its label has been reviewed.
 
-The local share package is `data/raw/data01/DrainWatch-DATA01.zip`. Its contents
-are also in `data/raw/data01/selected/`. Raw photos, previews, the source
-manifest and reviewer working sheets remain ignored by Git. The user will
-share the package; no shared-drive upload has been performed.
+The source package is supplied separately and has not been uploaded to a shared
+drive. A metadata-only snapshot (manifest, labels, reviewer worksheets,
+reconciliation, credits and source README) is committed in `validation/data01/`.
+Raw photos and the photo gallery remain excluded from Git.
 
 ## Locations
 
@@ -53,6 +53,9 @@ AI-generated suggestions cannot stand in for independent human labels.
 ## Evaluation status
 
 `python eval/run_eval.py --labels eval/labels.csv` currently only counts records.
-It is the AI-02 stub, not a working scorer or evidence of accuracy. Evaluation
-must exclude records without agreed human labels. No accuracy metrics have
-been calculated for this set.
+It is the AI-02 stub, not a working scorer or evidence of accuracy. The supplied
+15-row labels file has 0 completed consensus labels; both reviewer sheets and
+the reconciliation file also have 0 completed rows. Exact accuracy,
+inter-reviewer agreement, and rejection rates are therefore not estimable. No
+vision inference was run. Evaluation must exclude records without agreed human
+labels.

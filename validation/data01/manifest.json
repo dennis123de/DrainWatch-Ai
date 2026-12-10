@@ -1,0 +1,224 @@
+[
+  {
+    "source": "user_supplied",
+    "location": "Annex-B, Gashua, Yobe State, Nigeria",
+    "latitude": null,
+    "longitude": null,
+    "gps_source": null,
+    "location_basis": "user supplied general location; exact capture coordinates unknown",
+    "photo_id": "PHOTO-001",
+    "file": "photos/PHOTO-001.jpeg",
+    "original_filename": "1.jpeg",
+    "sha256": "73a1469ccdf7b39365af9e359262d5e495cc3a9eb5256358252ca712c45c76b2",
+    "label_status": "pending_two_independent_human_reviews"
+  },
+  {
+    "source": "user_supplied",
+    "location": "Annex-B, Gashua, Yobe State, Nigeria",
+    "latitude": null,
+    "longitude": null,
+    "gps_source": null,
+    "location_basis": "user supplied general location; exact capture coordinates unknown",
+    "photo_id": "PHOTO-002",
+    "file": "photos/PHOTO-002.jpeg",
+    "original_filename": "2.jpeg",
+    "sha256": "1e38ad3724c34b5777057dd6887348e5343cbb0e69b1bff839694b209fdab80a",
+    "label_status": "pending_two_independent_human_reviews"
+  },
+  {
+    "source": "user_supplied",
+    "location": "Annex-B, Gashua, Yobe State, Nigeria",
+    "latitude": null,
+    "longitude": null,
+    "gps_source": null,
+    "location_basis": "user supplied general location; exact capture coordinates unknown",
+    "photo_id": "PHOTO-003",
+    "file": "photos/PHOTO-003.jpeg",
+    "original_filename": "3.jpeg",
+    "sha256": "782afcb6f113c82d4cb07b4d84efeee9b3101fadf5878d952401cf5f7e1765be",
+    "label_status": "pending_two_independent_human_reviews"
+  },
+  {
+    "source": "user_supplied",
+    "location": "Annex-B, Gashua, Yobe State, Nigeria",
+    "latitude": null,
+    "longitude": null,
+    "gps_source": null,
+    "location_basis": "user supplied general location; exact capture coordinates unknown",
+    "photo_id": "PHOTO-004",
+    "file": "photos/PHOTO-004.jpeg",
+    "original_filename": "4.jpeg",
+    "sha256": "3e15dc20bdf23523950d7021f25ff4d02d3288c1ae815ae789e9c3e5b262962c",
+    "label_status": "pending_two_independent_human_reviews"
+  },
+  {
+    "source": "user_supplied",
+    "location": "Annex-B, Gashua, Yobe State, Nigeria",
+    "latitude": null,
+    "longitude": null,
+    "gps_source": null,
+    "location_basis": "user supplied general location; exact capture coordinates unknown",
+    "photo_id": "PHOTO-005",
+    "file": "photos/PHOTO-005.jpeg",
+    "original_filename": "5.jpeg",
+    "sha256": "c3fd6e92575af400f998062c285c95766f3930ca4862446ca277b126eefced47",
+    "label_status": "pending_two_independent_human_reviews"
+  },
+  {
+    "source": "user_supplied",
+    "location": "Annex-B, Gashua, Yobe State, Nigeria",
+    "latitude": null,
+    "longitude": null,
+    "gps_source": null,
+    "location_basis": "user supplied general location; exact capture coordinates unknown",
+    "photo_id": "PHOTO-006",
+    "file": "photos/PHOTO-006.jpeg",
+    "original_filename": "7.jpeg",
+    "sha256": "32051a5580b9ed513396eec6474df031e9d5c742dd3cde12ca259b986512cea5",
+    "label_status": "pending_two_independent_human_reviews"
+  },
+  {
+    "source": "user_supplied",
+    "location": "Annex-B, Gashua, Yobe State, Nigeria",
+    "latitude": null,
+    "longitude": null,
+    "gps_source": null,
+    "location_basis": "user supplied general location; exact capture coordinates unknown",
+    "photo_id": "PHOTO-007",
+    "file": "photos/PHOTO-007.jpeg",
+    "original_filename": "8.jpeg",
+    "sha256": "4ad747673764fc15a9e721504b7e61a14d5363f71fb456a8c778e895a605b1f1",
+    "label_status": "pending_two_independent_human_reviews"
+  },
+  {
+    "source": "user_supplied",
+    "location": "Annex-B, Gashua, Yobe State, Nigeria",
+    "latitude": null,
+    "longitude": null,
+    "gps_source": null,
+    "location_basis": "user supplied general location; exact capture coordinates unknown",
+    "photo_id": "PHOTO-008",
+    "file": "photos/PHOTO-008.jpeg",
+    "original_filename": "9.jpeg",
+    "sha256": "bc35bb920bb4f9557fd110b4b745e4062332491b065f03d05fe286130798ec3d",
+    "label_status": "pending_two_independent_human_reviews"
+  },
+  {
+    "source": "user_supplied",
+    "location": "Annex-B, Gashua, Yobe State, Nigeria",
+    "latitude": null,
+    "longitude": null,
+    "gps_source": null,
+    "location_basis": "user supplied general location; exact capture coordinates unknown",
+    "photo_id": "PHOTO-009",
+    "file": "photos/PHOTO-009.jpeg",
+    "original_filename": "10.jpeg",
+    "sha256": "ad759edce5dcb5cdc368af8fa7c0c048b89bcdf9193acc389d293cdd062334e7",
+    "label_status": "pending_two_independent_human_reviews"
+  },
+  {
+    "source": "user_supplied",
+    "location": "Lagos, Nigeria",
+    "latitude": null,
+    "longitude": null,
+    "gps_source": null,
+    "location_basis": "user supplied general location; exact capture coordinates unknown",
+    "photo_id": "PHOTO-010",
+    "file": "photos/PHOTO-010.jpeg",
+    "original_filename": "11.jpeg",
+    "sha256": "72dfaaf6ee3cc455b452e7d54751c8982f729a56c3757995ef611523e1228a77",
+    "label_status": "pending_two_independent_human_reviews"
+  },
+  {
+    "source": "user_supplied",
+    "location": "Lagos, Nigeria",
+    "latitude": null,
+    "longitude": null,
+    "gps_source": null,
+    "location_basis": "user supplied general location; exact capture coordinates unknown",
+    "photo_id": "PHOTO-011",
+    "file": "photos/PHOTO-011.jpeg",
+    "original_filename": "12.jpeg",
+    "sha256": "63e9a0f61861ded0776e9ac204b3122b41f88b71f31be7b70aa1d6ad9bf6bc54",
+    "label_status": "pending_two_independent_human_reviews"
+  },
+  {
+    "source": "user_supplied",
+    "location": "Lagos, Nigeria",
+    "latitude": null,
+    "longitude": null,
+    "gps_source": null,
+    "location_basis": "user supplied general location; exact capture coordinates unknown",
+    "photo_id": "PHOTO-012",
+    "file": "photos/PHOTO-012.jpeg",
+    "original_filename": "13.jpeg",
+    "sha256": "062539640a7104e00970001b90ac777356b4f08a673057924e275645557c926d",
+    "label_status": "pending_two_independent_human_reviews"
+  },
+  {
+    "source": "user_supplied",
+    "location": "Lagos, Nigeria",
+    "latitude": null,
+    "longitude": null,
+    "gps_source": null,
+    "location_basis": "user supplied general location; exact capture coordinates unknown",
+    "photo_id": "PHOTO-013",
+    "file": "photos/PHOTO-013.jpeg",
+    "original_filename": "14.jpeg",
+    "sha256": "0beb6bce8405ee3fe93b54cc3e6d5b29171ba3c31412f2ff9c7dc17d315f02ff",
+    "label_status": "pending_two_independent_human_reviews"
+  },
+  {
+    "source": "user_supplied",
+    "location": "Annex-B, Gashua, Yobe State, Nigeria",
+    "latitude": null,
+    "longitude": null,
+    "gps_source": null,
+    "location_basis": "user supplied general location; exact capture coordinates unknown",
+    "photo_id": "PHOTO-014",
+    "file": "photos/PHOTO-014.jpeg",
+    "original_filename": "WhatsApp Image 2026-12-10 at 2.20.02 PM.jpeg",
+    "sha256": "f7faf8036b03106328c39bd6df8d3af4e0fd437f331f401add6432e5df5f5400",
+    "label_status": "pending_two_independent_human_reviews"
+  },
+  {
+    "source": "supplemental_reference",
+    "title": "File:A filled gutter at Onitsha Anambra state.jpg",
+    "latitude": 6.145366666666667,
+    "longitude": 6.781688888888889,
+    "gps_source": "embedded_exif",
+    "selection_note": "Visible mixed rubbish in open gutter",
+    "source_page": "https://commons.wikimedia.org/wiki/File:A_filled_gutter_at_Onitsha_Anambra_state.jpg",
+    "original_url": "https://upload.wikimedia.org/wikipedia/commons/d/df/A_filled_gutter_at_Onitsha_Anambra_state.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "attribution_metadata": {
+      "Artist": {
+        "value": "<a href=\"//commons.wikimedia.org/wiki/User:AmarachukwuEbo\" title=\"User:AmarachukwuEbo\">AmarachukwuEbo</a>",
+        "source": "commons-desc-page"
+      },
+      "Credit": {
+        "value": "<span class=\"int-own-work\" lang=\"en\">Own work</span>",
+        "source": "commons-desc-page"
+      },
+      "Attribution": null,
+      "LicenseShortName": {
+        "value": "CC BY-SA 4.0",
+        "source": "commons-desc-page",
+        "hidden": ""
+      },
+      "LicenseUrl": {
+        "value": "https://creativecommons.org/licenses/by-sa/4.0",
+        "source": "commons-desc-page"
+      },
+      "UsageTerms": {
+        "value": "Creative Commons Attribution-Share Alike 4.0",
+        "source": "commons-desc-page"
+      }
+    },
+    "review_note": "Selected for visible blockage; no faces, number plates or private compound interiors observed",
+    "photo_id": "PHOTO-015",
+    "file": "photos/PHOTO-015.jpg",
+    "original_filename": "GPS-001.jpg",
+    "sha256": "1a8d74c7a7ff3e073ee5b60a023786a5e77ab6395027fc9e304375c6736e6837",
+    "label_status": "pending_two_independent_human_reviews"
+  }
+]
