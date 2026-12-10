@@ -100,22 +100,27 @@ are estimates. Keep the offline fallback ready.
 
 ---
 
-## Slide 6 — Validation: evidence and an open check
+## Slide 6 — Validation: event coverage is not estimable
 
 **On slide**
 
-- A June 2026 report documents flooding in several Lagos areas.
-- The reported affected streets have **not** been verified inside the
-  provisional Bode Thomas study area.
-- The historical backtest and random-baseline comparison are still pending.
+- **0 verified event locations** inside the provisional Bode Thomas AOI.
+- Top-1 overlap: **N/A**; random-zone baseline: **N/A** (no eligible events).
+- An approximate Fashoro Street geocode is **2.85 km outside** the AOI and
+  conflicts with the report's Surulere label.
+- The outside-AOI diagnostic is **0/1 vs. 0/1** for top-1 and random zone; this
+  is an area-coverage mismatch, not evidence for or against the ranking.
 
-**Visual placeholder:** Add the predeclared top-risk vs. random-baseline figure
-only after issue #25 is complete. Until then, show a simple “Backtest pending”
-status and the event-source map.
+**Visual:** [Exploratory event-coverage figure](../../validation/backtest_figure.svg).
+The result is a no-go for a quantitative in-AOI backtest, not a positive
+consistency finding.
 
-**Speaker note:** The event is regional context, not proof that the study area
-flooded. If a valid spatial comparison is completed, say “consistent with” and
-do not report statistical prediction accuracy. See [validation notes](../../validation/README.md).
+**Speaker note:** The Premium Times report is regional context; no source-backed
+event point is verified inside the AOI. A separate Pulse report calls Bode
+Thomas flood-prone but does not locate a specific segment or tie it to the
+28 June event. This comparison is exploratory because zone risks were already
+inspected during GEO-05. Do not claim consistency or statistical prediction
+accuracy. See [validation notes](../../validation/README.md).
 
 ---
 
