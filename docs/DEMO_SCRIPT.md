@@ -2,6 +2,8 @@
 
 For the cross-device report-to-simulator validation steps, use the [QA-01 checklist](QA_CHECKLIST.md).
 
+For the offline backup recording, use the [DEMO-05 recording plan](pitch/BACKUP_VIDEO_RECORDING.md).
+
 | Time | Speaker / Operator | Action & Talking Points | Fallback if Live Step Fails |
 | --- | --- | --- | --- |
 | **0:00 – 0:30** | Presenter | **Problem in one sentence:** Lagos drains choke on plastic and sediment, and cleanup happens *after* floods instead of before. DrainWatch AI tells crews which drains to clear first. | Slide deck |
