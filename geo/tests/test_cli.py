@@ -14,8 +14,12 @@ def test_cli_help() -> None:
     assert "criticality" in result.stdout
 
 
-def test_remaining_cli_subcommands_run() -> None:
-    for cmd in ["flow", "criticality", "export"]:
+def test_remaining_cli_subcommands_run(monkeypatch) -> None:
+    from drainwatch_geo import cli
+
+    monkeypatch.setattr(cli, "_compute_flow", lambda *args: print("[STUB]"))
+    monkeypatch.setattr(cli, "_compute_exposure_proxy", lambda *args: print("[STUB]"))
+    for cmd in ["flow", "exposure-proxy", "criticality", "export"]:
         result = runner.invoke(app, [cmd])
         assert result.exit_code == 0
         assert "[STUB]" in result.stdout

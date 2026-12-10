@@ -19,6 +19,8 @@ spatial = [
     "shapely>=2.0.0",
     "numpy>=1.26.0",
     "pysheds>=0.4",
+    "pyproj>=3.6.0",
+    "Pillow>=10.0.0",
 ]
 dev = [
     "pytest>=8.0.0",
