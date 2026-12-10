@@ -95,6 +95,7 @@ npm --prefix frontend run build
 - [API Contract](docs/API_CONTRACT.md)
 - [Data Model](docs/DATA_MODEL.md)
 - [Risk Model](docs/RISK_MODEL.md)
+- [Gemini Vision Setup and Rubric](docs/VISION.md)
 - [Data Sources](docs/DATA_SOURCES.md)
 - [Photo and Location Privacy](docs/PRIVACY.md)
 - [Honest Limitations](docs/LIMITATIONS.md)

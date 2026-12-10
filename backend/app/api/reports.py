@@ -9,6 +9,7 @@ from io import BytesIO
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Request, UploadFile
 from PIL import Image, UnidentifiedImageError
 from sqlalchemy.orm import Session
+from starlette.concurrency import run_in_threadpool
 
 from app.config import get_settings
 from app.db import get_db
@@ -19,6 +20,7 @@ from app.services.rainfall import fetch_rainfall
 from app.services.rate_limit import check_upload_rate_limit
 from app.services.risk import compute_risk
 from app.services.vision import get_vision_provider
+from app.services.vision.base import VisionUnavailable
 
 router = APIRouter(prefix="/api/reports", tags=["reports"])
 
@@ -58,6 +60,7 @@ def _rank_map(drains: list[Drain], rain_24h_mm: float) -> dict[str, int]:
         413: {"description": "Uploaded image exceeds the configured size limit."},
         415: {"description": "Uploaded file is not a valid image."},
         429: {"description": "Too many report uploads from this IP."},
+        503: {"description": "Vision assessment unavailable; report was not saved."},
     },
 )
 async def create_report(
@@ -90,8 +93,11 @@ async def create_report(
     if use_lat is None or use_lon is None:
         raise HTTPException(status_code=422, detail="Location (lat/lon or EXIF GPS) is required")
 
-    provider = get_vision_provider()
-    result = provider.score(raw_bytes)
+    try:
+        provider = get_vision_provider()
+        result = await run_in_threadpool(provider.score, raw_bytes)
+    except VisionUnavailable as exc:
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
 
     rain = fetch_rainfall(use_lat, use_lon)
     all_drains = db.query(Drain).all()
@@ -130,7 +136,7 @@ async def create_report(
     new_risk = 0.0
     rank_after = None
 
-    if nearest_drain:
+    if nearest_drain and not result.needs_review:
         nearest_drain.severity = result.severity
         nearest_drain.blockage_type = result.blockage_type
         nearest_drain.confidence = result.confidence
@@ -146,7 +152,12 @@ async def create_report(
         )
     else:
         db.commit()
-        new_risk, _ = compute_risk(result.severity, 0.5, rain.total_24h_mm)
+        if nearest_drain:
+            effective = 0.0 if nearest_drain.status == "cleared" else nearest_drain.severity
+            new_risk, _ = compute_risk(effective, nearest_drain.criticality, rain.total_24h_mm)
+            rank_after = rank_before
+        else:
+            new_risk, _ = compute_risk(result.severity, 0.5, rain.total_24h_mm)
 
     return ReportCreateOut(
         report_id=report_id,
@@ -159,7 +170,7 @@ async def create_report(
         new_risk=new_risk,
         rank_before=rank_before,
         rank_after=rank_after,
-        mock=settings.DEMO_MODE == "mock",
+        mock=result.raw.get("provider") == "mock",
     )
 
 
