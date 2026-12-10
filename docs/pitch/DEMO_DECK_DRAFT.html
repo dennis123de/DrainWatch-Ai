@@ -44,6 +44,13 @@
       .step strong { color:var(--slate); font-size:clamp(16px,1.55vw,21px); }
       .placeholder { display:grid; min-height:150px; place-items:center; padding:24px; border:2px dashed #9ab5ad; border-radius:18px; background:#edf4f1; color:#42645c; font-size:18px; font-weight:750; text-align:center; }
       .status { padding:22px; border-left:7px solid var(--amber); border-radius:10px; background:#fff3d4; color:#704600; font-size:clamp(19px,2vw,27px); font-weight:800; }
+      .validation-figure { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:12px; background:#fff; }
+      .validation-copy { margin:0; padding-left:22px; }
+      .validation-slide h2 { max-width:none; margin-bottom:16px; font-size:clamp(30px,3.8vw,48px); }
+      .validation-slide .status { padding:16px 18px; font-size:clamp(16px,1.5vw,21px); }
+      .validation-slide .validation-figure { max-height:300px; object-fit:contain; }
+      .validation-slide .card { padding:20px; }
+      .validation-slide li { font-size:clamp(15px,1.3vw,18px); line-height:1.35; }
       .risk { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; }
       .risk span { padding:8px 12px; border-radius:999px; color:#fff; font-size:14px; font-weight:800; }
       .risk .critical { background:var(--plum); } .risk .high { background:var(--orange); } .risk .moderate { background:var(--blue); } .risk .low { background:var(--green); }
@@ -121,11 +128,14 @@
         <details class="notes"><summary>Speaker notes</summary><p>Capture screenshots or a screen recording after the cross-device QA run. Keep homes-protected and risk-change figures labeled as estimates.</p></details><span class="slide-no">05</span>
       </section>
 
-      <section class="slide" aria-labelledby="s6-title">
-        <p class="eyebrow">Validation · current status</p><h2 id="s6-title">The regional flood report is context, not proof for this study area.</h2>
-        <div class="status">Backtest and random-baseline comparison pending.</div>
-        <div class="grid two" style="margin-top:20px"><article class="card"><h3>What is documented</h3><p>A June 2026 report names flooded areas across Lagos. Rainfall archive values are gridded estimates, not local rain-gauge readings.</p></article><article class="card"><h3>What is not verified</h3><p>No reported affected street has been confirmed inside the provisional Bode Thomas study area.</p></article></div>
-        <details class="notes"><summary>Speaker notes</summary><p>Only add the top-risk vs. random-baseline chart after issue #25 is complete. If a valid spatial comparison is available, say “consistent with,” not prediction accuracy.</p></details><span class="slide-no">06</span>
+      <section class="slide validation-slide" aria-labelledby="s6-title">
+        <p class="eyebrow">Validation · exploratory diagnostic</p><h2 id="s6-title">No verified event point is inside this AOI.</h2>
+        <div class="status">No eligible in-AOI event points (n=0); overlap metrics are not estimable.</div>
+        <div class="grid two" style="grid-template-columns:1fr 1fr;align-items:start;margin-top:14px">
+          <figure style="margin:0"><img class="validation-figure" src="../../validation/backtest_figure.svg" alt="Map showing the approximate Fashoro Street geocode outside the Bode Thomas study area, with top-zone and random-baseline overlap both not estimable." /><figcaption style="margin-top:8px;color:var(--muted);font-size:13px">Approximate Fashoro point is excluded; see source and limitations in the validation notes.</figcaption></figure>
+          <article class="card"><h3>What the comparison says</h3><ul class="validation-copy"><li>Fashoro is approximately 2.85 km outside the AOI and its geocoded location conflicts with the report's Surulere label.</li><li>The 0/1 vs. 0/1 outside-AOI diagnostic is forced by geography.</li><li>This is not evidence for or against the risk ranking; no accuracy claim is made.</li></ul></article>
+        </div>
+        <details class="notes"><summary>Speaker notes</summary><p>The event is regional context, not proof the Bode Thomas AOI flooded. Pulse mentions Bode Thomas as generally flood-prone but supplies no precise event segment for 28 June. This is an exploratory no-go result: zone risks were already inspected for GEO-05. Do not claim consistency or statistical prediction accuracy.</p></details><span class="slide-no">06</span>
       </section>
 
       <section class="slide" aria-labelledby="s7-title">
