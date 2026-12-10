@@ -5,6 +5,7 @@ import {
   MOCK_ZONES,
 } from "../mock/data";
 import type {
+  CleanupResponse,
   Drain,
   ImpactResponse,
   OptimiseResponse,
@@ -143,4 +144,69 @@ export async function runSimulate(
 
 export async function getImpact(): Promise<{ data: ImpactResponse; usingMock: boolean }> {
   return fetchWithFallback("/api/impact", undefined, MOCK_IMPACT);
+}
+
+export async function listCleanups(): Promise<{ data: CleanupResponse[]; usingMock: boolean }> {
+  return fetchWithFallback("/api/cleanups", undefined, []);
+}
+
+export async function createCleanup(
+  drainId: string,
+  crew?: string,
+): Promise<{ data: CleanupResponse; usingMock: boolean }> {
+  const fallback: CleanupResponse = {
+    id: `CLN-MOCK-${drainId}`,
+    drain_id: drainId,
+    crew_name: crew ?? "Crew 1",
+    status: "scheduled",
+    verified: false,
+    created_at: new Date().toISOString(),
+    completed_at: null,
+    mock: true,
+  };
+  return fetchWithFallback(
+    "/api/cleanups",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ drain_id: drainId, crew: crew ?? "Crew 1" }),
+    },
+    fallback,
+  );
+}
+
+export async function completeCleanup(
+  cleanupId: string,
+  drainId: string,
+  afterImage?: File,
+): Promise<{ data: CleanupResponse; usingMock: boolean }> {
+  const form = new FormData();
+  if (afterImage) form.append("after_image", afterImage);
+  const fallback: CleanupResponse = {
+    id: cleanupId,
+    drain_id: drainId,
+    crew_name: "Crew 1",
+    status: afterImage ? "completed" : "completed",
+    verified: Boolean(afterImage),
+    created_at: new Date().toISOString(),
+    completed_at: new Date().toISOString(),
+    needs_review: false,
+    after_severity: afterImage ? 0 : null,
+    after_blockage_type: afterImage ? "none" : null,
+    after_confidence: afterImage ? 0.9 : null,
+    after_reason: afterImage
+      ? "MOCK demo fixture: after-cleanup photo shows clear drain."
+      : "Completed without after-photo.",
+    new_risk: 0,
+    mock: true,
+  };
+  return fetchWithFallback(
+    `/api/cleanups/${encodeURIComponent(cleanupId)}/complete`,
+    afterImage ? { method: "PATCH", body: form } : { method: "PATCH" },
+    fallback,
+  );
+}
+
+export function getCleanupReportPdfUrl(): string {
+  return `${BASE_URL}/api/cleanups/report.pdf`;
 }

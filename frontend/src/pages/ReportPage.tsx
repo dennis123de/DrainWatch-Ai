@@ -366,6 +366,16 @@ function ResultCard({ result, onReset }: { result: ReportResult; onReset: () => 
         )}
       </div>
 
+      {report.is_duplicate && (
+        <p className="rounded-lg border border-sky-200 bg-sky-50 px-3 py-2 text-xs font-medium text-sky-900">
+          Duplicate photo detected and merged with earlier report {report.duplicate_of_report_id ?? ""}. Existing drain priority was preserved.
+        </p>
+      )}
+      {report.suspicious && (
+        <p className="rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-900">
+          Flagged as suspicious ({(report.spam_flags ?? []).join(", ") || "consistency check"}) and routed to review.
+        </p>
+      )}
       {report.needs_review && <p className="rounded-lg border border-amber-200 bg-amber-100 px-3 py-2 text-xs font-medium text-amber-900">This report needs a field review before the result is treated as confirmed.</p>}
 
       <button type="button" onClick={onReset} className="inline-flex min-h-11 items-center gap-2 rounded-lg px-2 text-sm font-semibold text-teal-900 hover:bg-white/70 focus:outline-none focus:ring-2 focus:ring-teal-600 focus:ring-offset-2">

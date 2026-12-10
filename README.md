@@ -9,8 +9,9 @@ Brand palette: deep teal `#0F766E`, slate `#0F172A`, and amber `#F2B84B`. Risk c
 > [!NOTE]
 > Built for **Green Shift Hacks**. All risk scores, homes-protected counts, and waste-removed figures are **heuristic estimates** for prioritisation, not hydraulic modelling.
 
-<!-- Screenshot placeholder: replace with real mobile & desktop screenshots on Day 3 -->
-![DrainWatch AI Demo Screenshot Placeholder](docs/pitch/screenshot-placeholder.png)
+![DrainWatch AI Risk Map](docs/pitch/screenshot-map.png)
+
+*Pitch deck:* [DrainWatch-AI-Pitch-Deck.pdf](docs/pitch/DrainWatch-AI-Pitch-Deck.pdf) · [Interactive HTML Deck](docs/pitch/DEMO_DECK_DRAFT.html) · *Demo walkthrough:* [3-Minute Demo Script](docs/DEMO_SCRIPT.md)
 
 ## How It Works
 
@@ -18,7 +19,7 @@ Brand palette: deep teal `#0F766E`, slate `#0F172A`, and amber `#F2B84B`. Risk c
 2. **Understand:** Geospatial terrain analysis maps the drain to its catchment and counts downstream, low-lying buildings (**criticality**).
 3. **Predict:** Severity + criticality + 24h rainfall forecast combine into a **flood-risk index** (0–100) per drain and per zone.
 4. **Decide:** Given `N` crews and `H` hours, a greedy route optimiser recommends which drains to clear and in what order to protect the most homes.
-5. **Simulate & Verify:** A what-if rainfall slider shows zone risk with vs. without cleanup, and (stretch) after-photos verify completion.
+5. **Simulate & Verify:** A what-if rainfall slider shows zone risk with vs. without cleanup, before/after photo verification confirms cleared drains (`STR-01`), perceptual `dhash` + GPS consistency checks flag duplicate/spam reports (`STR-02`), and teams can download a PDF cleanup report or use the mobile crew work-order checklist (`STR-03`).
 
 ## Quickstart
 
@@ -118,11 +119,9 @@ npm --prefix frontend run build
 
 ## Team
 
-- *Geo Lead* — `role:geo` (AOI, DEM, catchments, criticality, backtest)
-- *AI Lead* — `role:ai` (vision schema, prompt, eval, bad-image handling)
-- *Backend Lead* — `role:backend` (FastAPI, SQLite, risk engine, optimiser, deploy)
-- *Frontend Lead* — `role:frontend` (React + Leaflet mobile-first UI)
-- *Product / Field Lead* — `role:product` (photo collection, flood event research, pitch & demo)
+- `@dennis123de` — Backend, Geo & Deployment (`role:backend`, `role:geo`)
+- `@Jabarii-dev` — AI Vision, Report Flow & QA (`role:ai`, `role:backend`)
+- `@Anorak100` — Frontend UI, Field Research & Pitch (`role:frontend`, `role:product`)
 
 ## License
 

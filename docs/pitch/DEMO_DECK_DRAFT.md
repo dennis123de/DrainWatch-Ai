@@ -1,11 +1,9 @@
-# DrainWatch AI — First Pitch Deck Draft
+# DrainWatch AI — Pitch Deck (`DEMO-03`)
 
-**Status:** First-draft slide content for the shared presentation. Move these
-slides into the team deck and replace the marked placeholders after the backtest
-and demo screenshots are ready. Do not present placeholder values as results.
-
-**Presentable browser deck:** [Open DEMO_DECK_DRAFT.html](DEMO_DECK_DRAFT.html).
-The external shared presentation is not connected in this workspace.
+**Status:** Finalised repository deck with live app screenshots, checked sample-dataset
+planner metrics, business model, and roadmap. Exported PDF:
+[DrainWatch-AI-Pitch-Deck.pdf](DrainWatch-AI-Pitch-Deck.pdf) · Interactive HTML:
+[DEMO_DECK_DRAFT.html](DEMO_DECK_DRAFT.html).
 
 **Branding:** Use the [DrainWatch AI mark](../../frontend/public/drainwatch-mark.svg),
 deep teal `#0F766E`, slate `#0F172A`, and amber `#F2B84B`. Keep written labels
@@ -75,8 +73,11 @@ that an image classifier cannot provide. The current score is heuristic.
 3. See drains ranked on the map with their risk factors.
 4. Generate a crew route and explore a rainfall scenario.
 
-**Visual:** Four screenshots from the actual app: report result, risk map, crew
-planner, simulator. **Placeholder:** Capture current build screenshots.
+**Visual:** Four screenshots from the running app:
+- [Mobile report](screenshot-report-mobile.png)
+- [Risk map](screenshot-map.png)
+- [Crew plan & verification](screenshot-plan.png)
+- [What-if simulator](screenshot-simulate.png)
 
 **Speaker note:** The report scorer can use the deterministic demo fallback.
 Describe fallback results as sample/demo output when that mode is active.
@@ -92,8 +93,7 @@ Describe fallback results as sample/demo output when that mode is active.
 - Set **3 crews** and **8 hours** in the crew planner.
 - Change rainfall and compare the simulator with and without cleanup.
 
-**Visual:** One annotated screenshot or short screen recording of the flow.
-**Placeholder:** Add screenshots after the cross-device QA run.
+**Visual:** [Risk map](screenshot-map.png) and [Crew planner](screenshot-plan.png) from the current build.
 
 **Speaker note:** All homes-protected and risk-change figures shown by the demo
 are estimates. Keep the offline fallback ready.
@@ -133,9 +133,10 @@ accuracy. See [validation notes](../../validation/README.md).
   indicators.
 - Keep assumptions visible so teams can challenge the estimates.
 
-**Visual placeholder:** Capture the planner output and its assumptions from the
-current build. Do not add a numeric headline until the displayed value and its
-assumptions are checked for the demo dataset.
+**Checked sample-dataset planner metrics (3 crews, 8 hours):**
+- `~769 homes protected` (heuristic exposure estimate across 7 assigned stops)
+- `362.4` cumulative drain risk reduction
+- Explicit assumptions: `15.0 km/h` travel speed, `30 min` base + up to `90 min` severity cleanup time
 
 **Speaker note:** The prototype supports prioritisation; it does not prove that
 a specific number of homes was protected or waste removed.

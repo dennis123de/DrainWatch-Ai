@@ -3,12 +3,9 @@
 import asyncio
 import json
 import uuid
-import warnings
 from datetime import UTC, datetime
-from io import BytesIO
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Request, UploadFile
-from PIL import Image, UnidentifiedImageError
 from sqlalchemy.orm import Session
 
 from app.config import get_settings
@@ -20,28 +17,12 @@ from app.services.matching import extract_exif_gps, haversine_km, resolve_coordi
 from app.services.rainfall import fetch_rainfall
 from app.services.rate_limit import check_upload_rate_limit
 from app.services.risk import compute_risk
+from app.services.spam_detection import assess_report_authenticity, parse_spam_flags
+from app.services.uploads import read_and_validate_image
 from app.services.vision import get_vision_provider
 from app.services.vision.base import VisionUnavailable
 
 router = APIRouter(prefix="/api/reports", tags=["reports"])
-
-
-def _validate_image(raw_bytes: bytes) -> None:
-    try:
-        with warnings.catch_warnings():
-            warnings.simplefilter("error", Image.DecompressionBombWarning)
-            with Image.open(BytesIO(raw_bytes)) as uploaded_image:
-                uploaded_image.verify()
-    except (
-        EOFError,
-        Image.DecompressionBombError,
-        Image.DecompressionBombWarning,
-        OSError,
-        SyntaxError,
-        UnidentifiedImageError,
-        ValueError,
-    ) as exc:
-        raise HTTPException(status_code=415, detail="Uploaded file must be a valid image") from exc
 
 
 def _rank_map(drains: list[Drain], rain_24h_mm: float) -> dict[str, int]:
@@ -71,6 +52,7 @@ async def create_report(
     lat: float | None = Form(default=None),
     lon: float | None = Form(default=None),
     note: str | None = Form(default=None),
+    reporter_id: str | None = Form(default=None),
     db: Session = Depends(get_db),
 ) -> ReportCreateOut:
     client_ip = request.client.host if request.client is not None else "unknown"
@@ -83,11 +65,7 @@ async def create_report(
         )
 
     settings = get_settings()
-    max_bytes = settings.UPLOAD_MAX_MB * 1024 * 1024
-    raw_bytes = await image.read(max_bytes + 1)
-    if len(raw_bytes) > max_bytes:
-        raise HTTPException(status_code=413, detail="Uploaded image exceeds size limit")
-    _validate_image(raw_bytes)
+    raw_bytes = await read_and_validate_image(image, settings.UPLOAD_MAX_MB)
 
     exif_lat, exif_lon = extract_exif_gps(raw_bytes)
     try:
@@ -121,12 +99,28 @@ async def create_report(
             best_dist_m = dist_m
             nearest_drain = d
 
+    matched_drain_id = nearest_drain.id if nearest_drain else None
+    authenticity = assess_report_authenticity(
+        db,
+        raw_bytes=raw_bytes,
+        use_lat=use_lat,
+        use_lon=use_lon,
+        exif_lat=exif_lat,
+        exif_lon=exif_lon,
+        matched_drain_id=matched_drain_id,
+        reporter_id=reporter_id,
+        client_ip=client_ip,
+        gps_mismatch_m=settings.GPS_MISMATCH_M,
+        dhash_max_distance=settings.DHASH_MAX_DISTANCE,
+    )
+
     report_id = f"RPT-{uuid.uuid4().hex[:24].upper()}"
     now = datetime.now(UTC)
+    needs_review = result.needs_review or nearest_drain is None or authenticity.suspicious
 
     report = Report(
         id=report_id,
-        drain_id=nearest_drain.id if nearest_drain else None,
+        drain_id=matched_drain_id,
         lat=use_lat,
         lon=use_lon,
         exif_lat=exif_lat,
@@ -137,7 +131,14 @@ async def create_report(
         confidence=result.confidence,
         reason=result.reason,
         raw_ai_output=json.dumps(result.raw),
-        needs_review=result.needs_review or nearest_drain is None,
+        needs_review=needs_review,
+        image_sha256=authenticity.image_sha256,
+        image_dhash=authenticity.image_dhash,
+        reporter_key=authenticity.reporter_key,
+        duplicate_of_report_id=authenticity.duplicate_of_report_id,
+        is_duplicate=authenticity.is_duplicate,
+        suspicious=authenticity.suspicious,
+        spam_flags=json.dumps(authenticity.spam_flags),
         created_at=now,
     )
     db.add(report)
@@ -146,7 +147,12 @@ async def create_report(
     new_risk = 0.0
     rank_after = None
 
-    if nearest_drain and not result.needs_review:
+    should_update_drain = (
+        nearest_drain is not None
+        and not needs_review
+        and not authenticity.is_duplicate
+    )
+    if should_update_drain and nearest_drain is not None:
         nearest_drain.severity = result.severity
         nearest_drain.blockage_type = result.blockage_type
         nearest_drain.confidence = result.confidence
@@ -174,7 +180,7 @@ async def create_report(
 
     return ReportCreateOut(
         report_id=report_id,
-        drain_id=nearest_drain.id if nearest_drain else None,
+        drain_id=matched_drain_id,
         severity=result.severity,
         blockage_type=result.blockage_type,
         confidence=result.confidence,
@@ -183,7 +189,33 @@ async def create_report(
         new_risk=new_risk,
         rank_before=rank_before,
         rank_after=rank_after,
+        is_duplicate=authenticity.is_duplicate,
+        duplicate_of_report_id=authenticity.duplicate_of_report_id,
+        suspicious=authenticity.suspicious,
+        spam_flags=authenticity.spam_flags,
+        reporter_reputation=authenticity.reporter_reputation,
         mock=result.raw.get("provider") == "mock",
+    )
+
+
+def to_report_out(r: Report) -> ReportOut:
+    """Map a Report ORM row to the API schema."""
+    return ReportOut(
+        id=r.id,
+        drain_id=r.drain_id,
+        lat=r.lat,
+        lon=r.lon,
+        note=r.note,
+        severity=r.severity,
+        blockage_type=r.blockage_type,  # type: ignore[arg-type]
+        confidence=r.confidence,
+        reason=r.reason,
+        needs_review=r.needs_review,
+        is_duplicate=bool(r.is_duplicate),
+        duplicate_of_report_id=r.duplicate_of_report_id,
+        suspicious=bool(r.suspicious),
+        spam_flags=parse_spam_flags(r.spam_flags),
+        created_at=r.created_at,
     )
 
 
@@ -196,19 +228,4 @@ def list_reports(
     if drain_id:
         query = query.filter(Report.drain_id == drain_id)
     rows = query.order_by(Report.created_at.desc()).limit(100).all()
-    return [
-        ReportOut(
-            id=r.id,
-            drain_id=r.drain_id,
-            lat=r.lat,
-            lon=r.lon,
-            note=r.note,
-            severity=r.severity,
-            blockage_type=r.blockage_type,  # type: ignore[arg-type]
-            confidence=r.confidence,
-            reason=r.reason,
-            needs_review=r.needs_review,
-            created_at=r.created_at,
-        )
-        for r in rows
-    ]
+    return [to_report_out(r) for r in rows]

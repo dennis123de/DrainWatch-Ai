@@ -34,6 +34,13 @@ Follow [Photo and Location Privacy](PRIVACY.md) when collecting field photos.
 | Failure | Symptom | One-Step Recovery |
 | --- | --- | --- |
 | **No Wi-Fi / Internet down** | Open-Meteo or Vision API times out | Set `DEMO_MODE=mock` and `VISION_PROVIDER=mock` in `.env` and restart backend; frontend automatically falls back to `src/mock/` with a "demo data" badge. |
-| **Vision API rate limit / error** | `POST /api/reports` slow or 502 | Switch `VISION_PROVIDER=mock` in `.env` (deterministic offline scorer). |
-| **Corrupted / messy demo DB** | Too many test reports or cleared drains | Run `make reset-demo` (or `bash scripts/reset_demo.sh`) to wipe SQLite and re-seed sample data in <10 seconds. |
-| **Backend unreachable from phone** | Frontend shows network error | Verify `CORS_ORIGINS` includes the frontend URL and `VITE_API_URL` points to the public backend URL. |
+| **Vision API rate limit / error** | `POST /api/reports` or cleanup verify returns 502/503/504 | Switch `VISION_PROVIDER=mock` in `.env` (deterministic offline scorer) and retry; no partial DB write occurs on 503/504. |
+| **Upload rate-limit hit** | `POST /api/reports` returns HTTP 429 | Wait `Retry-After` seconds (limit is 10 uploads/min per IP) or switch client network/reset process. |
+| **Missing real geo outputs** | Backend fails at startup in `DEMO_MODE=live` | Run `drainwatch_geo` to generate `data/processed/drains.geojson` and `zones.geojson`, or switch `DEMO_MODE=mock` for offline recovery. |
+| **Corrupted / messy demo DB** | Too many test reports or unverified cleanups | Run `make reset-demo` (or `bash scripts/reset_demo.sh`) to wipe SQLite and re-seed sample data (verified locally in ~3.1s). |
+| **Backend unreachable from phone** | Frontend shows network error / demo badge | Verify `CORS_ORIGINS` includes the frontend URL and `VITE_API_URL` points to the public backend URL. |
+
+## Verified Drill & Performance Snapshot (`QA-02`)
+
+- **Reset drill (`scripts/reset_demo.sh`):** Wiped SQLite and re-seeded 8 mock drains in **3.10s** (`< 1 min` acceptance met).
+- **Local API latency (mock/offline mode):** Verified in automated test & local smoke runs (`< 5s` report scoring, `< 3s` map drains/zones fetch). Note: live Gemini latency over mobile data depends on external network + Render cold-start wake-up.

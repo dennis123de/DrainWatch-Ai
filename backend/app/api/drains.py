@@ -3,9 +3,10 @@
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
+from app.api.reports import to_report_out
 from app.db import get_db
 from app.models import Drain
-from app.schemas import DrainDetailOut, DrainOut, ReportOut
+from app.schemas import DrainDetailOut, DrainOut
 from app.services.data_scope import query_visible_drains
 from app.services.rainfall import fetch_rainfall
 from app.services.risk import compute_risk
@@ -60,19 +61,7 @@ def get_drain(drain_id: str, db: Session = Depends(get_db)) -> DrainDetailOut:
     rain = fetch_rainfall(drain.lat, drain.lon)
     base = _to_drain_out(drain, rain.total_24h_mm)
     reports = [
-        ReportOut(
-            id=r.id,
-            drain_id=r.drain_id,
-            lat=r.lat,
-            lon=r.lon,
-            note=r.note,
-            severity=r.severity,
-            blockage_type=r.blockage_type,  # type: ignore[arg-type]
-            confidence=r.confidence,
-            reason=r.reason,
-            needs_review=r.needs_review,
-            created_at=r.created_at,
-        )
+        to_report_out(r)
         for r in sorted(drain.reports, key=lambda x: x.created_at, reverse=True)
     ]
     return DrainDetailOut(**base.model_dump(), reports=reports)

@@ -50,6 +50,13 @@ class Report(Base):
     reason: Mapped[str] = mapped_column(Text, default="")
     raw_ai_output: Mapped[str] = mapped_column(Text, default="{}")
     needs_review: Mapped[bool] = mapped_column(Boolean, default=False)
+    image_sha256: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    image_dhash: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    reporter_key: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    duplicate_of_report_id: Mapped[str | None] = mapped_column(String(32), nullable=True)
+    is_duplicate: Mapped[bool] = mapped_column(Boolean, default=False)
+    suspicious: Mapped[bool] = mapped_column(Boolean, default=False)
+    spam_flags: Mapped[str] = mapped_column(Text, default="[]")
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
     drain: Mapped["Drain | None"] = relationship(back_populates="reports")

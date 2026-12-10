@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Clock3, MapPin, Route, Users } from "lucide-react";
+import { Camera, CheckCircle2, ClipboardCheck, Clock3, FileDown, MapPin, Printer, Route, ShieldAlert, Users } from "lucide-react";
 import L from "leaflet";
-import { runOptimise } from "../api/client";
-import type { Drain, OptimiseResponse } from "../api/types";
+import { completeCleanup, createCleanup, getCleanupReportPdfUrl, runOptimise } from "../api/client";
+import type { CleanupResponse, Drain, OptimiseResponse } from "../api/types";
 import { toValidLatLng } from "../lib/mapCoordinates";
 
 interface GeneratedPlan {
@@ -18,7 +18,7 @@ function escapeHtml(value: unknown) {
   );
 }
 
-export function CrewPlanner({ drains }: { drains: Drain[] }) {
+export function CrewPlanner({ drains, onVerified }: { drains: Drain[]; onVerified?: () => void }) {
   const [crews, setCrews] = useState(3);
   const [hours, setHours] = useState(8);
   const [plan, setPlan] = useState<GeneratedPlan | null>(null);
@@ -62,19 +62,67 @@ export function CrewPlanner({ drains }: { drains: Drain[] }) {
         {error && <p role="alert" className="text-sm text-rose-700 sm:col-span-3">{error}</p>}
       </form>
 
-      {plan && <PlanResults plan={plan} drains={drains} />}
+      {plan && <PlanResults plan={plan} drains={drains} onVerified={onVerified} />}
     </section>
   );
 }
 
-function PlanResults({ plan, drains }: { plan: GeneratedPlan; drains: Drain[] }) {
+function PlanResults({
+  plan,
+  drains,
+  onVerified,
+}: {
+  plan: GeneratedPlan;
+  drains: Drain[];
+  onVerified?: () => void;
+}) {
+  const [workOrderStatus, setWorkOrderStatus] = useState<Record<string, CleanupResponse>>({});
+  const [busyStop, setBusyStop] = useState<string | null>(null);
+  const totalStops = plan.data.plan.reduce((total, crew) => total + crew.order.length, 0);
+  const doneCount = Object.values(workOrderStatus).filter((item) => item.verified || item.status === "completed").length;
+
+  async function handleStopVerify(crewName: string, drainId: string, file?: File) {
+    setBusyStop(drainId);
+    try {
+      const created = await createCleanup(drainId, crewName);
+      const completed = await completeCleanup(created.data.id, drainId, file);
+      setWorkOrderStatus((prev) => ({ ...prev, [drainId]: completed.data }));
+      onVerified?.();
+    } finally {
+      setBusyStop(null);
+    }
+  }
+
   return (
     <div className="space-y-4">
       {plan.usingMock && <p role="status" className="rounded-xl border border-amber-200 bg-amber-50 px-3 py-2.5 text-xs font-medium text-amber-900">Demo plan · optimiser API unavailable, showing sample routes.</p>}
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
         <div className="rounded-xl border border-teal-200 bg-teal-50 p-3"><p className="text-[10px] font-semibold uppercase tracking-wide text-teal-800">Homes protected</p><p className="mt-1 text-xl font-bold text-teal-950">~{plan.data.homes_protected_estimate}</p></div>
         <div className="rounded-xl border border-slate-200 bg-white p-3"><p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">Risk reduction</p><p className="mt-1 text-xl font-bold text-slate-950">{plan.data.risk_reduced.toFixed(1)}</p></div>
-        <div className="col-span-2 rounded-xl border border-slate-200 bg-white p-3 sm:col-span-1"><p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">Stops assigned</p><p className="mt-1 text-xl font-bold text-slate-950">{plan.data.plan.reduce((total, crew) => total + crew.order.length, 0)}</p></div>
+        <div className="col-span-2 rounded-xl border border-slate-200 bg-white p-3 sm:col-span-1"><p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">Stops assigned</p><p className="mt-1 text-xl font-bold text-slate-950">{totalStops}</p></div>
+      </div>
+
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+        <div className="flex items-center gap-2 text-xs font-semibold text-slate-700">
+          <ClipboardCheck className="h-4 w-4 text-teal-700" aria-hidden="true" />
+          <span>Crew work-order checklist · {doneCount}/{totalStops} stops completed</span>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          <a
+            href={getCleanupReportPdfUrl()}
+            download="drainwatch-cleanup-report.pdf"
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-teal-800 px-3 text-xs font-bold text-white hover:bg-teal-900"
+          >
+            <FileDown className="h-4 w-4" aria-hidden="true" /> Download PDF report
+          </a>
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+          >
+            <Printer className="h-4 w-4" aria-hidden="true" /> Print checklist
+          </button>
+        </div>
       </div>
 
       <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]">
@@ -85,13 +133,54 @@ function PlanResults({ plan, drains }: { plan: GeneratedPlan; drains: Drain[] })
               <section key={crew.crew} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
                 <h4 className="mb-3 flex items-center gap-2 text-sm font-bold text-slate-900"><span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: color }} />{crew.crew}<span className="ml-auto text-xs font-medium text-slate-500">{crew.order.length} stops</span></h4>
                 {crew.order.length === 0 ? <p className="text-xs text-slate-500">No stops assigned.</p> : (
-                  <ol className="space-y-2">
+                  <ol className="space-y-2.5">
                     {crew.order.map((stop, stopIndex) => {
                       const drain = drains.find((item) => item.id === stop.drain_id);
-                      return <li key={`${crew.crew}-${stop.drain_id}`} className="flex items-start gap-2.5 text-xs">
-                        <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold text-white" style={{ backgroundColor: color }}>{stopIndex + 1}</span>
-                        <span className="min-w-0 flex-1"><b className="block truncate text-slate-800">{drain?.name || stop.drain_id}</b><span className="text-slate-500">ETA {stop.eta_min} min · {stop.duration_min} min work</span></span>
-                      </li>;
+                      const status = workOrderStatus[stop.drain_id];
+                      const isBusy = busyStop === stop.drain_id;
+                      return (
+                        <li key={`${crew.crew}-${stop.drain_id}`} className="rounded-xl border border-slate-100 bg-slate-50/80 p-2.5 text-xs">
+                          <div className="flex items-start gap-2.5">
+                            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold text-white" style={{ backgroundColor: color }}>{stopIndex + 1}</span>
+                            <div className="min-w-0 flex-1">
+                              <b className="block truncate text-slate-800">{drain?.name || stop.drain_id}</b>
+                              <span className="text-slate-500">ETA {stop.eta_min} min · {stop.duration_min} min work · ~{drain?.homes_exposed ?? 0} homes</span>
+                            </div>
+                            {status ? (
+                              <span className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold ${status.verified ? "bg-emerald-100 text-emerald-900" : status.needs_review ? "bg-amber-100 text-amber-900" : "bg-slate-200 text-slate-800"}`}>
+                                {status.verified ? <><CheckCircle2 className="h-3 w-3" /> Verified</> : status.needs_review ? <><ShieldAlert className="h-3 w-3" /> Review</> : "Cleared"}
+                              </span>
+                            ) : (
+                              <span className="shrink-0 rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-slate-500 ring-1 ring-slate-200">Pending</span>
+                            )}
+                          </div>
+                          <div className="mt-2 flex flex-wrap items-center gap-2 pl-7">
+                            <label className="inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-lg border border-teal-200 bg-white px-2.5 text-[11px] font-semibold text-teal-800 hover:bg-teal-50">
+                              <Camera className="h-3.5 w-3.5" aria-hidden="true" />
+                              <span>{isBusy ? "Scoring…" : "After-photo verify"}</span>
+                              <input
+                                type="file"
+                                accept="image/*"
+                                capture="environment"
+                                disabled={isBusy}
+                                onChange={(event) => {
+                                  const file = event.currentTarget.files?.[0];
+                                  if (file) void handleStopVerify(crew.crew, stop.drain_id, file);
+                                }}
+                                className="sr-only"
+                              />
+                            </label>
+                            <button
+                              type="button"
+                              disabled={isBusy}
+                              onClick={() => void handleStopVerify(crew.crew, stop.drain_id)}
+                              className="inline-flex min-h-9 items-center rounded-lg border border-slate-200 bg-white px-2.5 text-[11px] font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-60"
+                            >
+                              Mark done
+                            </button>
+                          </div>
+                        </li>
+                      );
                     })}
                   </ol>
                 )}
