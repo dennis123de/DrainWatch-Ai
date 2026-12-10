@@ -3,6 +3,7 @@
 from fastapi import APIRouter, Depends
 from sqlalchemy.orm import Session
 
+from app.config import get_settings
 from app.db import get_db
 from app.models import Drain
 from app.services.geo_loader import load_zones_geojson
@@ -45,5 +46,8 @@ def build_zones_geojson(
 @router.get("")
 def get_zones(db: Session = Depends(get_db)) -> dict:
     rain = fetch_rainfall()
-    drains = db.query(Drain).all()
+    query = db.query(Drain)
+    if get_settings().DEMO_MODE != "mock":
+        query = query.filter(Drain.mock.is_(False))
+    drains = query.all()
     return build_zones_geojson(drains, rain.total_24h_mm)
