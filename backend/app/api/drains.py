@@ -40,7 +40,7 @@ def list_drains(
     db: Session = Depends(get_db),
 ) -> list[DrainOut]:
     rain = fetch_rainfall()
-    drains = db.query(Drain).all()
+    drains = db.query(Drain).order_by(Drain.id).all()
     items = [_to_drain_out(d, rain.total_24h_mm) for d in drains]
     if sort == "severity":
         items.sort(key=lambda x: x.severity or 0.0, reverse=True)
