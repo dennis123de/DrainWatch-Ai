@@ -155,9 +155,15 @@ Request: `{ "rainfall_mm": 60.0, "cleaned_drain_ids": ["DRN-004", "DRN-001"] }`
 Response: `{ "zones_before": <FeatureCollection>, "zones_after": <FeatureCollection>, "summary": { "avg_risk_before": 62.4, "avg_risk_after": 31.8, "homes_protected_estimate": 307, "note": "Heuristic estimate" } }`
 Unknown or non-visible drain IDs in `cleaned_drain_ids` return `404`.
 
-## `POST /api/cleanups` & `PATCH /api/cleanups/{id}/complete`
-- `POST /api/cleanups`: `{ "drain_id": "DRN-004", "crew": "Crew 1" }` → returns cleanup job record.
-- `PATCH /api/cleanups/{id}/complete`: optional multipart `after_image` → marks cleanup completed, updates `verified` state, lowers drain risk.
+## `POST /api/cleanups` & `PATCH /api/cleanups/{id}/complete` & `GET /api/cleanups/report.pdf`
+- `GET /api/cleanups?drain_id=`: lists visible cleanup jobs ordered newest first.
+- `POST /api/cleanups`: `{ "drain_id": "DRN-004", "crew": "Crew 1" }` → returns cleanup job record (`before_report_id` populated from latest report if present).
+- `PATCH /api/cleanups/{id}/complete`: optional multipart `after_image` → if omitted, marks completed (`verified=false`) and clears drain; if `after_image` is attached (`STR-01`), scores with `VisionProvider.score()`: confident clear assessments (`confidence >= 0.7`, `needs_review=false`, `severity <= 15`) set `verified=true`, `status="completed"`, and drop drain risk to `0`; low-confidence or still-blocked after-photos route to `status="needs_review"` (`drain.status="unverified"`) without dropping risk.
+- `GET /api/cleanups/report.pdf` (`STR-03`): returns a downloadable `application/pdf` cleanup & priority summary report.
+
+### Duplicate & Spam Detection (`STR-02`)
+- `POST /api/reports` accepts optional `reporter_id` and returns additive fields `is_duplicate`, `duplicate_of_report_id`, `suspicious`, `spam_flags`, and `reporter_reputation`.
+- Repeat photos at the same drain (`<= 500 m`) are merged (`is_duplicate=true`, `duplicate_photo_merged`) without overwriting drain severity; EXIF/manual GPS mismatches `> 500 m` (`exif_manual_gps_mismatch`), recycled photos `> 500 m` away (`recycled_image_far_location`), and high-frequency/repeat-flagged reporters (`low_reporter_reputation`) are flagged `suspicious=true` and `needs_review=true`. See [LIMITATIONS.md](LIMITATIONS.md) for false-positive behavior.
 
 ## `GET /api/impact`
 ```json

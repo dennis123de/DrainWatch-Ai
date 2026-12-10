@@ -44,6 +44,8 @@ class Settings(BaseSettings):
     TRAVEL_SPEED_KMH: float = 15.0
     DRAIN_VOLUME_ASSUMPTION_KG: float = 75.0
     MATCH_RADIUS_M: float = Field(default=150.0, ge=0, le=10000, allow_inf_nan=False)
+    GPS_MISMATCH_M: float = Field(default=500.0, ge=0, le=100000, allow_inf_nan=False)
+    DHASH_MAX_DISTANCE: int = Field(default=6, ge=0, le=64)
     REPORT_ANALYSIS_TIMEOUT_SECONDS: float = Field(default=7.0, gt=0, le=30)
 
     DATA_DIR: Path = ROOT_DIR / "data"

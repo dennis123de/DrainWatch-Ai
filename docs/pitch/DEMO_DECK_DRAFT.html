@@ -42,6 +42,14 @@
       .step { padding:18px; border-top:5px solid var(--teal); border-radius:12px; background:#fff; }
       .step em { display:block; margin-bottom:10px; color:var(--teal); font-size:16px; font-style:normal; font-weight:850; }
       .step strong { color:var(--slate); font-size:clamp(16px,1.55vw,21px); }
+      .shot-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:4px; }
+      .shot { margin:0; padding:8px; border:1px solid var(--line); border-radius:12px; background:#fff; }
+      .shot img { display:block; width:100%; height:180px; object-fit:cover; object-position:top; border-radius:8px; border:1px solid #e2e8f0; }
+      .shot figcaption { margin-top:6px; color:var(--muted); font-size:12px; font-weight:700; text-align:center; }
+      .metric-bar { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:16px; }
+      .metric-box { padding:16px 18px; border:1px solid #bdd5cf; border-radius:14px; background:#e6f1ee; }
+      .metric-box b { display:block; color:var(--teal-dark); font-size:28px; }
+      .metric-box small { color:var(--muted); font-size:13px; }
       .placeholder { display:grid; min-height:150px; place-items:center; padding:24px; border:2px dashed #9ab5ad; border-radius:18px; background:#edf4f1; color:#42645c; font-size:18px; font-weight:750; text-align:center; }
       .status { padding:22px; border-left:7px solid var(--amber); border-radius:10px; background:#fff3d4; color:#704600; font-size:clamp(19px,2vw,27px); font-weight:800; }
       .validation-figure { display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:12px; background:#fff; }
@@ -78,7 +86,11 @@
         @page { size:13.333in 7.5in; margin:0; }
         body { background:#fff; }
         .stage { display:block; min-height:0; padding:0; }
-        .slide,.slide.active { display:flex !important; width:13.333in; height:7.5in; min-height:0; max-height:none; aspect-ratio:auto; overflow:hidden; padding:.7in; border-radius:0; box-shadow:none; break-after:page; page-break-after:always; }
+        .slide,.slide.active { display:flex !important; flex-direction:column; width:13.333in; height:7.5in; min-height:0; max-height:none; aspect-ratio:auto; overflow:hidden; padding:.55in .65in; border-radius:0; box-shadow:none; break-after:page; page-break-after:always; }
+        .grid { grid-template-columns:repeat(3,minmax(0,1fr)) !important; }
+        .grid.two { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+        .roadmap { flex-direction:row !important; }
+        .arrow { transform:none !important; }
         .controls,#progress { display:none !important; }
         details.notes { display:none; }
       }
@@ -88,7 +100,7 @@
     <div id="progress" aria-hidden="true"></div>
     <main class="stage" aria-label="DrainWatch AI pitch deck">
       <section class="slide hero active" aria-labelledby="s1-title">
-        <div class="brand"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#0f766e"/><path d="M24 7c-3.1 4.1-5 7.1-5 10a5 5 0 0 0 10 0c0-2.9-1.9-5.9-5-10Z" fill="#f2b84b"/><path d="M12 23h24M12 30h24M17 20v12M24 20v12M31 20v12" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="2.4"/><path d="M10 38c3-2 5-2 8 0s5 2 8 0 5-2 8 0 5 2 8 0" fill="none" stroke="#bfe9df" stroke-linecap="round" stroke-width="2.4"/></svg> GREEN SHIFT HACKS</div>
+        <div class="brand"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#0f766e"/><path d="M24 7c-3.1 4.1-5 7.1-5 10a5 5 0 0 0 10 0c0-2.9-1.9-5.9-5-10Z" fill="#f2b84b"/><path d="M12 23h24M12 30h24M17 20v12M24 20v12M31 20v12" fill="none" stroke="#fff" stroke-linecap="round" stroke-width="2.4"/><path d="M10 38c3-2 5-2 8 0s5 2 8 0 5-2 8 0 5 2 8 0" fill="none" stroke="#bfe9df" stroke-linecap="round" stroke-width="2.4"/></svg> GREEN SHIFT HACKS · @dennis123de · @Jabarii-dev · @Anorak100</div>
         <p class="eyebrow">A field decision-support demo for Surulere, Lagos</p>
         <h1 id="s1-title">Clear the right drains before the rain.</h1>
         <p class="hook">DrainWatch AI helps city teams decide which blocked drains to clear first.</p>
@@ -116,9 +128,14 @@
 
       <section class="slide" aria-labelledby="s4-title">
         <p class="eyebrow">How it works</p><h2 id="s4-title">From a field report to a crew plan.</h2>
-        <div class="steps"><div class="step"><em>01 · REPORT</em><strong>Photo + location</strong></div><div class="step"><em>02 · ASSESS</em><strong>Severity + blockage type</strong></div><div class="step"><em>03 · PRIORITISE</em><strong>Exposure + rainfall → risk</strong></div><div class="step"><em>04 · DISPATCH</em><strong>Ranked map + crew route</strong></div></div>
-        <div class="placeholder">Screenshot placeholders: report result · risk map · crew planner · rainfall simulator</div>
-        <details class="notes"><summary>Speaker notes</summary><p>Replace the placeholder with screenshots from the current build. The report scorer can use deterministic demo fallback; clearly identify sample output when that mode is active.</p></details><span class="slide-no">04</span>
+        <div class="steps"><div class="step"><em>01 · REPORT</em><strong>Photo + GPS + spam check</strong></div><div class="step"><em>02 · ASSESS</em><strong>Severity + blockage type</strong></div><div class="step"><em>03 · PRIORITISE</em><strong>Exposure + rainfall → risk</strong></div><div class="step"><em>04 · DISPATCH</em><strong>Work-order + after-verify</strong></div></div>
+        <div class="shot-grid">
+          <figure class="shot"><img src="screenshot-report-mobile.png" alt="Mobile report upload form" /><figcaption>1. Mobile report</figcaption></figure>
+          <figure class="shot"><img src="screenshot-map.png" alt="Ranked drain risk map" /><figcaption>2. Risk map</figcaption></figure>
+          <figure class="shot"><img src="screenshot-plan.png" alt="Crew planner and verification" /><figcaption>3. Plan &amp; verify</figcaption></figure>
+          <figure class="shot"><img src="screenshot-simulate.png" alt="What-if rainfall simulator" /><figcaption>4. Simulator</figcaption></figure>
+        </div>
+        <details class="notes"><summary>Speaker notes</summary><p>Screenshots captured from the running local build. The report scorer can use deterministic demo fallback; clearly identify sample output when that mode is active.</p></details><span class="slide-no">04</span>
       </section>
 
       <section class="slide" aria-labelledby="s5-title">
@@ -140,9 +157,13 @@
 
       <section class="slide" aria-labelledby="s7-title">
         <p class="eyebrow">Operational impact</p><h2 id="s7-title">Make limited crew time count.</h2>
-        <div class="grid three"><article class="card"><h3>Ranked work</h3><p>Turn reports into an ordered list for a chosen crew count and shift.</p></article><article class="card"><h3>Visible assumptions</h3><p>Show the risk factors behind the order so teams can challenge the estimate.</p></article><article class="card"><h3>Scenario planning</h3><p>Compare risk estimates with and without assumed cleanup.</p></article></div>
-        <div class="placeholder" style="margin-top:20px">Impact metric placeholder — insert only values checked against the current demo data and assumptions.</div>
-        <details class="notes"><summary>Speaker notes</summary><p>The prototype supports prioritisation; it does not prove a specific number of homes was protected or waste removed.</p></details><span class="slide-no">07</span>
+        <div class="grid three"><article class="card"><h3>Ranked work</h3><p>Turn reports into an ordered checklist and downloadable PDF report for <code>N</code> crews and <code>H</code> hours.</p></article><article class="card"><h3>Before/after proof</h3><p>After-photos verify cleared drains via AI; low-confidence images route to <code>needs_review</code>.</p></article><article class="card"><h3>Scenario planning</h3><p>Compare heuristic zone risk with and without assumed cleanup under storm scenarios.</p></article></div>
+        <div class="metric-bar">
+          <div class="metric-box"><b>~769 homes</b><small>Heuristic exposure estimate (3 crews, 8h, sample seed)</small></div>
+          <div class="metric-box"><b>362.4 pts</b><small>Cumulative drain risk reduction across 7 stops</small></div>
+          <div class="metric-box"><b>15 km/h</b><small>Explicit travel + 30–120 min cleanup assumptions</small></div>
+        </div>
+        <details class="notes"><summary>Speaker notes</summary><p>Checked on the 8-drain sample dataset (3 crews, 8 hours). The prototype supports prioritisation; it does not prove a specific number of homes was protected or waste removed.</p></details><span class="slide-no">07</span>
       </section>
 
       <section class="slide" aria-labelledby="s8-title">
@@ -152,9 +173,9 @@
       </section>
 
       <section class="slide" aria-labelledby="s9-title">
-        <p class="eyebrow">Potential users · roadmap</p><h2 id="s9-title">Start with one catchment. Validate with crews. Expand carefully.</h2>
-        <div class="roadmap"><article class="card"><h3>Prototype</h3><p>Ranked map and cleanup plan for one study area.</p></article><span class="arrow">→</span><article class="card"><h3>Field pilot</h3><p>Validate exposure data and workflow with drainage teams.</p></article><span class="arrow">→</span><article class="card"><h3>Future options</h3><p>WhatsApp/Pidgin reporting, recycler coordination, more catchments.</p></article></div>
-        <p><strong>Potential users:</strong> city drainage teams and estate managers. Insurers and climate funders are partners to validate, not secured customers.</p>
+        <p class="eyebrow">Business model · roadmap</p><h2 id="s9-title">Start with one catchment. Validate with crews. Expand carefully.</h2>
+        <div class="roadmap"><article class="card"><h3>Prototype (Now)</h3><p>Ranked map, work-order PDF, duplicate checks &amp; after-photo verify for one study area.</p></article><span class="arrow">→</span><article class="card"><h3>Field Pilot (B2G / B2B)</h3><p>SaaS / pilot contracts with state drainage agencies, estate managers &amp; flood insurers.</p></article><span class="arrow">→</span><article class="card"><h3>Scale (Roadmap)</h3><p>WhatsApp + Pidgin reporting, waste-picker / recycler payouts per kg &amp; multi-city rollout.</p></article></div>
+        <p><strong>Honest framing:</strong> Target buyers, insurer partnerships, and WhatsApp/recycler channels are planned post-validation roadmap items.</p>
         <details class="notes"><summary>Speaker notes</summary><p>Mark all roadmap items as future work. Close with the decision-support value: clear the right drains before the rain.</p></details><span class="slide-no">09</span>
       </section>
     </main>

@@ -50,6 +50,10 @@ class ReportOut(BaseModel):
     confidence: float
     reason: str
     needs_review: bool
+    is_duplicate: bool = False
+    duplicate_of_report_id: str | None = None
+    suspicious: bool = False
+    spam_flags: list[str] = Field(default_factory=list)
     created_at: datetime
 
     @computed_field
@@ -73,6 +77,11 @@ class ReportCreateOut(BaseModel):
     new_risk: float
     rank_before: int | None
     rank_after: int | None
+    is_duplicate: bool = False
+    duplicate_of_report_id: str | None = None
+    suspicious: bool = False
+    spam_flags: list[str] = Field(default_factory=list)
+    reporter_reputation: float = 1.0
     mock: bool = True
 
     @computed_field
@@ -150,6 +159,15 @@ class CleanupOut(BaseModel):
     verified: bool
     created_at: datetime
     completed_at: datetime | None = None
+    before_report_id: str | None = None
+    after_report_id: str | None = None
+    needs_review: bool = False
+    after_severity: float | None = None
+    after_blockage_type: BlockageType | None = None
+    after_confidence: float | None = None
+    after_reason: str | None = None
+    new_risk: float | None = None
+    mock: bool = False
 
 
 class ImpactOut(BaseModel):
