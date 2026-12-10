@@ -1,17 +1,19 @@
 """Database seed script using sample GeoJSON data."""
 
-from datetime import UTC, datetime
+from datetime import datetime
 
 from sqlalchemy.orm import Session
 
+from app.config import get_settings
 from app.db import SessionLocal, init_db
 from app.models import Crew, Drain
 from app.services.geo_loader import load_drains_geojson
 
 
 def seed_database(db: Session, force: bool = False) -> int:
-    """Seed drains and default crews from geo_loader if empty (or when force=True)."""
-    if not force and db.query(Drain).count() > 0:
+    """Seed mock data once or insert missing real AOI drains in non-mock modes."""
+    settings = get_settings()
+    if not force and settings.DEMO_MODE == "mock" and db.query(Drain).count() > 0:
         return 0
 
     if force:
@@ -20,16 +22,15 @@ def seed_database(db: Session, force: bool = False) -> int:
         db.commit()
 
     geojson = load_drains_geojson()
+    existing_ids = {drain_id for (drain_id,) in db.query(Drain.id).all()}
     count = 0
     for feat in geojson.get("features", []):
         props = feat.get("properties", {})
+        if props["id"] in existing_ids:
+            continue
         coords = feat.get("geometry", {}).get("coordinates", [0.0, 0.0])
         last_rep = props.get("last_report_at")
-        parsed_dt = (
-            datetime.fromisoformat(last_rep)
-            if isinstance(last_rep, str)
-            else datetime.now(UTC)
-        )
+        parsed_dt = datetime.fromisoformat(last_rep) if isinstance(last_rep, str) else None
         drain = Drain(
             id=props["id"],
             lon=float(coords[0]),
@@ -46,10 +47,14 @@ def seed_database(db: Session, force: bool = False) -> int:
             mock=bool(props.get("mock", True)),
         )
         db.add(drain)
+        existing_ids.add(drain.id)
         count += 1
 
+    existing_crew_ids = {crew_id for (crew_id,) in db.query(Crew.id).all()}
     for idx in range(1, 4):
-        db.add(Crew(id=f"CREW-{idx}", name=f"Crew {idx}", active=True))
+        crew_id = f"CREW-{idx}"
+        if crew_id not in existing_crew_ids:
+            db.add(Crew(id=crew_id, name=f"Crew {idx}", active=True))
 
     db.commit()
     return count

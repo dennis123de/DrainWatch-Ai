@@ -37,6 +37,10 @@ make dev
 - **Geo CLI:** `make geo-help`
 
 By default `.env.example` runs with `DEMO_MODE=mock` and `VISION_PROVIDER=mock` so the entire app works offline with seeded sample data from `data/sample/`.
+For `DEMO_MODE` values other than `mock`, generate the real AOI files
+`data/processed/drains.geojson` and `data/processed/zones.geojson` before starting
+the backend. The backend deliberately fails rather than falling back to sample
+GeoJSON when either required real layer is missing.
 
 ### Windows PowerShell (without `make`)
 
