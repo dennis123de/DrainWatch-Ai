@@ -15,9 +15,24 @@
   font-size: 24px !important;
 }
 
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  -webkit-tap-highlight-color: transparent;
+}
+
 /* Keep the fixed navigation clear of the home indicator on modern phones. */
 nav[aria-label="Primary navigation"] {
   padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+@media print {
+  .leaflet-control-zoom,
+  .leaflet-control-attribution {
+    display: none !important;
+  }
 }
 
 .report-pin-icon {

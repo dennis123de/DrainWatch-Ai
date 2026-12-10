@@ -21,8 +21,8 @@ const NAV_ITEMS: { key: PageKey; label: string; icon: typeof Map }[] = [
 
 export function Layout({ activePage, onNavigate, usingMock, children }: LayoutProps) {
   return (
-    <div className="flex min-h-screen flex-col bg-slate-50">
-      <header className="sticky top-0 z-[500] flex items-center justify-between border-b border-slate-200/80 bg-white/95 px-4 py-3 shadow-sm backdrop-blur">
+    <div className="flex min-h-dvh w-full max-w-full flex-col overflow-x-clip bg-slate-50">
+      <header className="sticky top-0 z-[500] flex w-full items-center justify-between gap-2 border-b border-slate-200/80 bg-white/95 px-3 py-2.5 shadow-sm backdrop-blur sm:px-4 sm:py-3 print:hidden">
         <div className="flex items-center gap-2">
           <img src="/drainwatch-mark.svg" alt="" className="h-9 w-9 shrink-0" />
           <div>
@@ -40,11 +40,11 @@ export function Layout({ activePage, onNavigate, usingMock, children }: LayoutPr
         </div>
       </header>
 
-      <main className="flex-1 pb-24">{children}</main>
+      <main className="w-full min-w-0 flex-1 pb-[calc(5.5rem+env(safe-area-inset-bottom))] print:pb-4">{children}</main>
 
       <nav
         aria-label="Primary navigation"
-        className="fixed bottom-0 left-0 right-0 z-[500] flex justify-around border-t border-slate-200 bg-white/95 px-1 pt-2 shadow-[0_-8px_24px_rgba(15,23,42,0.08)] backdrop-blur"
+        className="fixed inset-x-0 bottom-0 z-[500] grid w-full grid-cols-5 border-t border-slate-200 bg-white/95 px-1 pt-1.5 shadow-[0_-8px_24px_rgba(15,23,42,0.08)] backdrop-blur print:hidden"
       >
         {NAV_ITEMS.map(({ key, label, icon: Icon }) => {
           const active = activePage === key;

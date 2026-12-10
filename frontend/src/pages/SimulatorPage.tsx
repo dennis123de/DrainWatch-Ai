@@ -58,7 +58,7 @@ export function SimulatorPage({ drains }: SimulatorPageProps) {
         </span>
       </header>
 
-      <section className="grid gap-3 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+      <section className="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
         <div className="space-y-5 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
           <div>
             <div className="mb-2 flex items-end justify-between gap-3">
@@ -118,7 +118,7 @@ export function SimulatorPage({ drains }: SimulatorPageProps) {
           </div>
 
           {usingMock && <p role="status" className="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-900">Demo simulation · estimates update offline.</p>}
-          <div className="grid gap-2 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
             {visibleZones.map((zone) => {
               const before = beforeZones.find((feature) => feature.properties.id === zone.properties.id)?.properties.risk ?? zone.properties.risk;
               const after = afterZones.find((feature) => feature.properties.id === zone.properties.id)?.properties.risk ?? zone.properties.risk;
@@ -158,5 +158,5 @@ export function SimulatorPage({ drains }: SimulatorPageProps) {
 }
 
 function EstimateTile({ label, value, detail }: { label: string; value: string; detail: string }) {
-  return <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm"><p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">{label} · estimate</p><p className="mt-1 text-lg font-bold text-slate-900">{value}</p><p className="mt-0.5 text-[10px] text-slate-500">{detail}</p></div>;
+  return <div className="min-w-0 rounded-xl border border-slate-200 bg-white p-3 shadow-sm"><p className="truncate text-[10px] font-semibold uppercase tracking-wide text-slate-500">{label} · estimate</p><p className="mt-1 text-lg font-bold text-slate-900">{value}</p><p className="mt-0.5 text-[10px] text-slate-500">{detail}</p></div>;
 }
