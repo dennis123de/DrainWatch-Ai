@@ -1,0 +1,14 @@
+{
+  "event_date": "2026-06-28",
+  "primary_source": "https://www.premiumtimesng.com/regional/ssouth-west/891405-heavy-rainfall-floods-lagos-communities-disrupts-airport-operations.html",
+  "locations": [
+    {
+      "id": "fashoro-street",
+      "reported_name": "Fashoro Street, Surulere",
+      "coordinates_lon_lat": [3.3621, 6.5184],
+      "geocode_source": "https://nominatim.openstreetmap.org/search?street=Fashoro%20Street&city=Lagos&country=Nigeria&format=jsonv2&limit=5",
+      "verification_status": "approximate_unverified",
+      "exclusion_reason": "Approximate OSM geocode is outside the AOI and conflicts with the report's Surulere label."
+    }
+  ]
+}

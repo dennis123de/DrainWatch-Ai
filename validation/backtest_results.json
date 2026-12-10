@@ -1,0 +1,37 @@
+{
+  "event_date": "2026-06-28",
+  "method": {
+    "top_k": 1,
+    "ranking": "zones.geojson properties.risk descending; zone id ascending tie-break",
+    "metric": "fraction of verified in-AOI event points intersecting the top-K zones",
+    "random_baseline": "exact expected fraction for a uniform random K-zone subset",
+    "retrospective_note": "Zone risks were generated and inspected for GEO-05 before this method was written."
+  },
+  "zone_count": 4,
+  "top_zones": [
+    {
+      "id": "CAT-001",
+      "risk": 87.9
+    }
+  ],
+  "eligible_event_locations": 0,
+  "top_k_overlap_rate": null,
+  "random_baseline_expected_overlap_rate": null,
+  "status": "not_estimable",
+  "outside_aoi_diagnostic": {
+    "location_id": "fashoro-street",
+    "verification_status": "approximate_unverified",
+    "inside_aoi": false,
+    "distance_to_aoi_m": 2852.1,
+    "top_k_hits": 0,
+    "random_zone_expected_hits": 0.0,
+    "random_zone_count": 4,
+    "interpretation": "Excluded from backtest; zero overlap is forced by the AOI mismatch."
+  },
+  "limitations": [
+    "No source-backed, geocoded affected location is verified inside the AOI.",
+    "The Fashoro Street coordinate is an approximate OSM geocode with a location-name discrepancy.",
+    "The exported zone risk is a static criticality heuristic, not a flood prediction.",
+    "The outside-AOI diagnostic is not evidence for or against model ranking."
+  ]
+}

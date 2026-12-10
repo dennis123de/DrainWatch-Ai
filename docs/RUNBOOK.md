@@ -7,6 +7,12 @@ Quick recovery steps during live testing or judging (`QA-02`).
 The repository includes a Render blueprint for the API (`render.yaml`) and a Vercel
 configuration for the Vite frontend (`frontend/vercel.json`).
 
+The Render blueprint runs in live mode and requires the committed
+`data/processed/drains.geojson` and `data/processed/zones.geojson` outputs. They
+contain provisional OSM-derived candidates and heuristic zones, not field-verified
+inlets or validated watersheds. At startup, the API seeds these records into
+SQLite; live-mode routes exclude any stale mock records left in that database.
+
 1. Import the repository into Render as a Blueprint and create the `drainwatch-api`
    web service. Set `CORS_ORIGINS` to the frontend's Vercel origin (no trailing slash),
    then redeploy the API.
@@ -15,9 +21,9 @@ configuration for the Vite frontend (`frontend/vercel.json`).
    QR code uses the active frontend origin; set `VITE_PUBLIC_URL` to the canonical
    public frontend origin when you need QR links to use a specific deployed domain.
    The `/report` path is rewritten to the single-page app and opens the report form.
-3. Both services default to mock mode. Configure any provider key in the hosting
-   dashboard or team password manager; never commit it. The external vision provider
-   is currently a stub, so a key alone does not enable real vision scoring.
+3. The Render API runs in live mode; use `DEMO_MODE=mock` only for local/offline
+   recovery. `VISION_PROVIDER=mock` remains the default because the external vision
+   provider is currently a stub; a key alone does not enable real vision scoring.
 
 The free Render service may sleep when idle, so its first request can take longer.
 

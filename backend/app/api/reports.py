@@ -15,6 +15,7 @@ from app.config import get_settings
 from app.db import get_db
 from app.models import Drain, Report
 from app.schemas import ReportCreateOut, ReportOut
+from app.services.data_scope import query_visible_drains, query_visible_reports
 from app.services.matching import extract_exif_gps, haversine_km, resolve_coordinates
 from app.services.rainfall import fetch_rainfall
 from app.services.rate_limit import check_upload_rate_limit
@@ -109,7 +110,7 @@ async def create_report(
         raise HTTPException(status_code=504, detail="Analysis timed out; please retry") from exc
 
     # Use the same regional forecast and deterministic tie order as GET /api/drains.
-    all_drains = db.query(Drain).order_by(Drain.id).all()
+    all_drains = query_visible_drains(db).order_by(Drain.id).all()
     ranks_before = _rank_map(all_drains, rain.total_24h_mm)
 
     nearest_drain: Drain | None = None
@@ -191,7 +192,7 @@ def list_reports(
     drain_id: str | None = Query(default=None),
     db: Session = Depends(get_db),
 ) -> list[ReportOut]:
-    query = db.query(Report)
+    query = query_visible_reports(db)
     if drain_id:
         query = query.filter(Report.drain_id == drain_id)
     rows = query.order_by(Report.created_at.desc()).limit(100).all()

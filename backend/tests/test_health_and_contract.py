@@ -93,19 +93,45 @@ def test_all_contract_endpoints() -> None:
         assert r.status_code == 200
         sim = r.json()
         assert "zones_before" in sim and "zones_after" in sim
+        assert sim["zones_before"]["type"] == "FeatureCollection"
+        assert sim["zones_after"]["type"] == "FeatureCollection"
+        before_zone_risk = sum(
+            feature["properties"]["risk"] for feature in sim["zones_before"]["features"]
+        )
+        after_zone_risk = sum(
+            feature["properties"]["risk"] for feature in sim["zones_after"]["features"]
+        )
+        assert after_zone_risk < before_zone_risk
+        assert sim["summary"]["cleaned_count"] == 1
+        assert sim["summary"]["homes_protected_estimate"] > 0
+        assert "heuristic" in sim["summary"]["note"].lower()
 
         # 10. Cleanups create & complete
+        risk_before_cleanup = client.get(f"/api/drains/{first_id}").json()["risk"]
+        assert risk_before_cleanup > 0
         r = client.post("/api/cleanups", json={"drain_id": first_id, "crew": "Crew 1"})
         assert r.status_code == 200
-        cleanup_id = r.json()["id"]
+        scheduled = r.json()
+        assert scheduled["status"] == "scheduled"
+        assert scheduled["verified"] is False
+        cleanup_id = scheduled["id"]
 
         r = client.patch(f"/api/cleanups/{cleanup_id}/complete")
         assert r.status_code == 200
-        assert r.json()["status"] == "completed"
+        completed = r.json()
+        assert completed["status"] == "completed"
+        assert completed["verified"] is False
+        assert completed["completed_at"] is not None
+        drain_after_cleanup = client.get(f"/api/drains/{first_id}").json()
+        assert drain_after_cleanup["status"] == "cleared"
+        assert drain_after_cleanup["risk"] == 0
 
         # 11. Impact
         r = client.get("/api/impact")
         assert r.status_code == 200
         imp = r.json()
         assert imp["drains_cleared"] >= 1
+        assert imp["homes_protected_estimate"] > 0
+        assert imp["waste_removed_kg_estimate"] > 0
         assert "assumptions" in imp
+        assert "heuristic" in imp["assumptions"]["note"].lower()

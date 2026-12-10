@@ -19,7 +19,8 @@
    - Source: Google Open Buildings v3 or Microsoft Global ML Building Footprints.
    - Clip to the AOI bounding box/polygon into `data/processed/buildings.geojson`.
 4. **Waterways & Drains:**
-   - OpenStreetMap via Overpass / `osmnx` (`waterway=drain|canal|ditch|stream`) + field survey points.
+   - After installing `geo` with its spatial dependencies, run `drainwatch-geo fetch-drains` to fetch OSM street junctions and mapped waterway crossings. The generated `data/processed/drains.geojson` contains provisional candidates, not field-verified drains; validate them on foot before operational use.
+   - OSM currently has no explicitly tagged drain/culvert nodes in the Bode Thomas AOI. Do not treat every road junction as a confirmed inlet.
 5. **Rainfall:**
    - Fetched live from Open-Meteo (`https://api.open-meteo.com/v1/forecast`, no API key required).
 

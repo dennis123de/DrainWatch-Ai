@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session
 
 from app.db import get_db
 from app.models import Drain
+from app.services.data_scope import query_visible_drains
 from app.services.geo_loader import load_zones_geojson
 from app.services.rainfall import fetch_rainfall
 from app.services.risk import compute_risk
@@ -45,5 +46,5 @@ def build_zones_geojson(
 @router.get("")
 def get_zones(db: Session = Depends(get_db)) -> dict:
     rain = fetch_rainfall()
-    drains = db.query(Drain).all()
+    drains = query_visible_drains(db).all()
     return build_zones_geojson(drains, rain.total_24h_mm)
