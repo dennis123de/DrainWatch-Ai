@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Camera, CheckCircle2, ImageOff, MapPin, ShieldAlert } from "lucide-react";
 import { completeCleanup, createCleanup } from "../api/client";
 import type { CleanupResponse, Drain } from "../api/types";
@@ -9,6 +9,7 @@ type SortKey = "risk" | "severity" | "homes" | "rainfall";
 export function DrainPriorityPanel({ drains, onVerified }: { drains: Drain[]; onVerified?: () => void }) {
   const [sortBy, setSortBy] = useState<SortKey>("risk");
   const [selectedDrainId, setSelectedDrainId] = useState<string | null>(drains[0]?.id ?? null);
+  const detailRef = useRef<HTMLDivElement | null>(null);
 
   const rankedDrains = useMemo(() => {
     const getValue = (drain: Drain) => {
@@ -39,7 +40,7 @@ export function DrainPriorityPanel({ drains, onVerified }: { drains: Drain[]; on
         </div>
         <label className="flex items-center gap-2 text-xs font-medium text-slate-600">
           Sort by
-          <select value={sortBy} onChange={(event) => setSortBy(event.target.value as SortKey)} className="min-h-11 rounded-lg border border-slate-300 bg-white px-2.5 text-sm text-slate-800 outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100">
+          <select value={sortBy} onChange={(event) => setSortBy(event.target.value as SortKey)} className="min-h-11 rounded-lg border border-slate-300 bg-white px-2.5 text-base text-slate-800 outline-none focus:border-teal-600 focus:ring-2 focus:ring-teal-100 sm:text-sm">
             <option value="risk">Risk score</option>
             <option value="severity">Severity</option>
             <option value="homes">Homes exposed</option>
@@ -48,8 +49,8 @@ export function DrainPriorityPanel({ drains, onVerified }: { drains: Drain[]; on
         </label>
       </div>
 
-      <div className="grid gap-3 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
-        <div className="max-h-[460px] space-y-2 overflow-y-auto rounded-2xl border border-slate-200 bg-slate-100/70 p-2" role="list" aria-label="Ranked drains">
+      <div className="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+        <div className="max-h-[270px] space-y-2 overflow-y-auto rounded-2xl border border-slate-200 bg-slate-100/70 p-2 lg:max-h-[460px]" role="list" aria-label="Ranked drains">
           {rankedDrains.length === 0 && <p className="p-4 text-sm text-slate-500">No drain locations are available.</p>}
           {rankedDrains.map((drain, index) => {
             const active = selectedDrainId === drain.id;
@@ -59,8 +60,15 @@ export function DrainPriorityPanel({ drains, onVerified }: { drains: Drain[]; on
                 type="button"
                 role="listitem"
                 aria-pressed={active}
-                onClick={() => setSelectedDrainId(drain.id)}
-                className={`flex min-h-[72px] w-full items-center gap-3 rounded-xl border p-3 text-left transition ${active ? "border-teal-300 bg-white shadow-sm ring-1 ring-teal-100" : "border-transparent bg-white/70 hover:border-slate-300 hover:bg-white"}`}
+                onClick={() => {
+                  setSelectedDrainId(drain.id);
+                  if (window.innerWidth < 1024) {
+                    window.requestAnimationFrame(() =>
+                      detailRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" }),
+                    );
+                  }
+                }}
+                className={`flex min-h-[68px] w-full items-center gap-2.5 rounded-xl border p-2.5 text-left transition sm:gap-3 sm:p-3 ${active ? "border-teal-300 bg-white shadow-sm ring-1 ring-teal-100" : "border-transparent bg-white/70 hover:border-slate-300 hover:bg-white"}`}
               >
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold text-white" style={{ backgroundColor: riskColor(drain.risk) }}>{index + 1}</span>
                 <span className="min-w-0 flex-1">
@@ -76,15 +84,17 @@ export function DrainPriorityPanel({ drains, onVerified }: { drains: Drain[]; on
           })}
         </div>
 
-        {selectedDrain ? (
-          <DrainDetail
-            drain={selectedDrain}
-            rank={rankedDrains.findIndex((drain) => drain.id === selectedDrain.id) + 1}
-            onVerified={onVerified}
-          />
-        ) : (
-          <div className="flex min-h-56 items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white p-5 text-center text-sm text-slate-500">Select a drain to view its risk details.</div>
-        )}
+        <div ref={detailRef} className="min-w-0">
+          {selectedDrain ? (
+            <DrainDetail
+              drain={selectedDrain}
+              rank={rankedDrains.findIndex((drain) => drain.id === selectedDrain.id) + 1}
+              onVerified={onVerified}
+            />
+          ) : (
+            <div className="flex min-h-56 items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white p-5 text-center text-sm text-slate-500">Select a drain to view its risk details.</div>
+          )}
+        </div>
       </div>
     </section>
   );
@@ -187,12 +197,12 @@ function DrainDetail({ drain, rank, onVerified }: { drain: Drain; rank: number; 
               className="sr-only"
             />
           </label>
-          <div className="flex flex-wrap gap-2">
+          <div className="grid grid-cols-1 gap-2 sm:flex sm:flex-wrap">
             <button
               type="button"
               disabled={verifying || !afterFile}
               onClick={() => handleVerify(true)}
-              className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-lg bg-teal-800 px-3 text-xs font-bold text-white hover:bg-teal-900 disabled:cursor-not-allowed disabled:bg-slate-300"
+              className="inline-flex min-h-11 flex-1 items-center justify-center gap-1.5 rounded-lg bg-teal-800 px-3 text-xs font-bold text-white hover:bg-teal-900 disabled:cursor-not-allowed disabled:bg-slate-300"
             >
               <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
               {verifying ? "Verifying…" : "Verify with photo"}
@@ -201,7 +211,7 @@ function DrainDetail({ drain, rank, onVerified }: { drain: Drain; rank: number; 
               type="button"
               disabled={verifying}
               onClick={() => handleVerify(false)}
-              className="inline-flex min-h-10 items-center justify-center rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-60"
+              className="inline-flex min-h-11 items-center justify-center rounded-lg border border-slate-300 bg-white px-3 text-xs font-semibold text-slate-700 hover:bg-slate-100 disabled:opacity-60"
             >
               Mark cleared
             </button>
