@@ -1,5 +1,16 @@
-image_id,lat,lon,consensus_level,consensus_severity,blockage_type,notes,mock
-MOCK-001,6.4972,3.3521,severe,85,plastic,PLACEHOLDER row - replace with real DATA-01 labels,true
-MOCK-002,6.4945,3.3568,moderate,60,mixed,PLACEHOLDER row - replace with real DATA-01 labels,true
-MOCK-003,6.5021,3.3492,low,25,sediment,PLACEHOLDER row - replace with real DATA-01 labels,true
-MOCK-004,6.4988,3.3618,none,0,none,PLACEHOLDER row - replace with real DATA-01 labels,true
+image_id,lat,lon,consensus_level,consensus_severity,blockage_type,notes,mock,image_file,location,gps_source,label_status
+PHOTO-001,,,,,,Awaiting two independent human reviews,false,photos/PHOTO-001.jpeg,"Annex-B, Gashua, Yobe State, Nigeria",unknown,pending_review
+PHOTO-002,,,,,,Awaiting two independent human reviews,false,photos/PHOTO-002.jpeg,"Annex-B, Gashua, Yobe State, Nigeria",unknown,pending_review
+PHOTO-003,,,,,,Awaiting two independent human reviews,false,photos/PHOTO-003.jpeg,"Annex-B, Gashua, Yobe State, Nigeria",unknown,pending_review
+PHOTO-004,,,,,,Awaiting two independent human reviews,false,photos/PHOTO-004.jpeg,"Annex-B, Gashua, Yobe State, Nigeria",unknown,pending_review
+PHOTO-005,,,,,,Awaiting two independent human reviews,false,photos/PHOTO-005.jpeg,"Annex-B, Gashua, Yobe State, Nigeria",unknown,pending_review
+PHOTO-006,,,,,,Awaiting two independent human reviews,false,photos/PHOTO-006.jpeg,"Annex-B, Gashua, Yobe State, Nigeria",unknown,pending_review
+PHOTO-007,,,,,,Awaiting two independent human reviews,false,photos/PHOTO-007.jpeg,"Annex-B, Gashua, Yobe State, Nigeria",unknown,pending_review
+PHOTO-008,,,,,,Awaiting two independent human reviews,false,photos/PHOTO-008.jpeg,"Annex-B, Gashua, Yobe State, Nigeria",unknown,pending_review
+PHOTO-009,,,,,,Awaiting two independent human reviews,false,photos/PHOTO-009.jpeg,"Annex-B, Gashua, Yobe State, Nigeria",unknown,pending_review
+PHOTO-010,,,,,,Awaiting two independent human reviews,false,photos/PHOTO-010.jpeg,"Lagos, Nigeria",unknown,pending_review
+PHOTO-011,,,,,,Awaiting two independent human reviews,false,photos/PHOTO-011.jpeg,"Lagos, Nigeria",unknown,pending_review
+PHOTO-012,,,,,,Awaiting two independent human reviews,false,photos/PHOTO-012.jpeg,"Lagos, Nigeria",unknown,pending_review
+PHOTO-013,,,,,,Awaiting two independent human reviews,false,photos/PHOTO-013.jpeg,"Lagos, Nigeria",unknown,pending_review
+PHOTO-014,,,,,,Awaiting two independent human reviews,false,photos/PHOTO-014.jpeg,"Annex-B, Gashua, Yobe State, Nigeria",unknown,pending_review
+PHOTO-015,6.145366666666667,6.781688888888889,,,,Awaiting two independent human reviews,false,photos/PHOTO-015.jpg,"Onitsha, Anambra State, Nigeria",embedded_exif,pending_review

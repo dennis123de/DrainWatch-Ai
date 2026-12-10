@@ -1,16 +1,58 @@
-# Vision Evaluation (`eval/`)
+# Drain photo evaluation
 
-Evaluate the vision severity scorer against the human-labelled drain photo dataset (`labels.csv`).
+## Current dataset
 
-## Setup (DATA-01 & AI-02)
-1. Store real drain photos in a shared drive (never commit raw photo sets to git).
-2. Two team members label each photo on the 4-level severity scale (`none`, `low`, `moderate`, `severe`) and record consensus in `eval/labels.csv`.
-3. Run `python eval/run_eval.py --labels eval/labels.csv` (uses `VISION_PROVIDER` from `.env`).
+DATA-01 uses the 15 available Nigerian photos, as requested: 14 user-supplied
+photos and one Onitsha gutter reference. Collection has stopped. This is short
+of the issue's original 30-photo target and is not yet a human-labelled test set.
 
-## Results (PLACEHOLDER — populate in AI-02)
-| Metric | Value | Notes |
+`labels.csv` contains one real-photo record per selected image. Consensus fields
+are blank and `label_status=pending_review`. `mock=false` means the photo is
+real; it does not mean its label has been reviewed.
+
+The local share package is `data/raw/data01/DrainWatch-DATA01.zip`. Its contents
+are also in `data/raw/data01/selected/`. Raw photos, previews, the source
+manifest and reviewer working sheets remain ignored by Git. The user will
+share the package; no shared-drive upload has been performed.
+
+## Locations
+
+The user identified photos originally numbered 11–14 as Lagos and the other
+user-supplied photos as Annex-B, Gashua, Yobe State. These photos have no EXIF
+GPS; their `lat` and `lon` fields remain blank. Only PHOTO-015 has embedded GPS.
+Its coordinates describe the recorded camera location, not a surveyed drain.
+The package's `manifest.json` maps filenames to originals, preserves SHA-256
+hashes, and records source and licence attribution.
+
+## Independent review
+
+1. Give two people the photos and their own `reviewer_1.csv` or `reviewer_2.csv`.
+   Keep the other person's answers hidden until both finish.
+2. Each person records their name, visible obstruction score, level, blockage
+   type, evidence, review date and whether the photo needs further review.
+3. Compare answers in `reconciliation.csv`. Discuss disagreements and record
+   who resolved them and why. Do not average scores automatically.
+4. Copy agreed values into `labels.csv`, set `label_status=reviewed`, and update
+   `eval/labels.csv` with those completed records. Leave disputed or
+   unassessable images pending; an unknown scene is not a clear drain.
+
+Use the same rubric as `backend/app/services/vision/provider.py`:
+
+| Level | Score | Visible obstruction |
 | --- | --- | --- |
-| Sample size | PLACEHOLDER | Target 30+ labelled photos |
-| Exact 4-level agreement | PLACEHOLDER | |
-| Within-1-level agreement | PLACEHOLDER | |
-| Bad-image rejection rate | PLACEHOLDER | Dark / blurry / not-a-drain |
+| none | 0 | Clear |
+| low | greater than 0, below 34 | Minor |
+| moderate | 34, below 67 | Substantial partial blockage |
+| severe | 67–100 | Mostly or completely blocked |
+
+Blockage types: `plastic`, `sediment`, `vegetation`, `mixed`, `none`.
+Use `none` only for score 0. Judge visible obstruction, not flood probability
+or water depth. Flag blur, darkness and unclear boundaries for review.
+AI-generated suggestions cannot stand in for independent human labels.
+
+## Evaluation status
+
+`python eval/run_eval.py --labels eval/labels.csv` currently only counts records.
+It is the AI-02 stub, not a working scorer or evidence of accuracy. Evaluation
+must exclude records without agreed human labels. No accuracy metrics have
+been calculated for this set.
