@@ -15,4 +15,5 @@ class GeoConfig(BaseModel):
     target_crs: str = "EPSG:32631"  # UTM Zone 31N (Lagos)
     flow_accum_threshold: int = 100
     rel_elevation_threshold_m: float = 2.0
+    channel_distance_threshold_m: float = 250.0
     output_dir: Path = REPOSITORY_ROOT / "data" / "processed"
